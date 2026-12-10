@@ -1,15 +1,15 @@
 import { isRole, type Role } from "./roles.ts";
 
 export const pages = {
-  dashboard: { label: "داشبورد", icon: "home" },
+  dashboard: { label: "میز کار من", icon: "home" },
   chat: { label: "از هوژان بپرس", icon: "chat" },
-  "team-qa": { label: "پل دانش", icon: "users" },
-  docs: { label: "کتابخانه دانش", icon: "book" },
-  extract: { label: "تجربه‌نگار", icon: "spark" },
-  code: { label: "هوش سورس‌کد", icon: "code" },
-  lifecycle: { label: "نسخه‌ها و تغییرات", icon: "refresh" },
-  reports: { label: "گزارش کیفیت دانش", icon: "chart" },
-  onboard: { label: "مسیر من", icon: "compass" },
+  "team-qa": { label: "تعامل درون سازمانی", icon: "users" },
+  docs: { label: "مستندات سازمانی", icon: "book" },
+  extract: { label: "اشتراک تجربه", icon: "spark" },
+  code: { label: "پرسش از سورس کد", icon: "code" },
+  lifecycle: { label: "تاریخچه مستندات", icon: "refresh" },
+  reports: { label: "گزارش کیفیت پاسخ‌ها", icon: "chart" },
+  onboard: { label: "مسیر یادگیری من", icon: "compass" },
   mentor: { label: "آن‌بوردینگ نیروها", icon: "compass" },
   "mentor-reports": { label: "گزارش پیشرفت", icon: "chart" },
   manager: { label: "داشبورد مدیریت", icon: "home" },

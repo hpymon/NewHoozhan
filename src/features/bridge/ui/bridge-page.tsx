@@ -28,7 +28,7 @@ function Stat({ icon: Icon, label, value, tone }: { icon: LucideIcon; label: str
 }
 function NewQuestion({ onDone }: { onDone: () => void }) {
   const [open, setOpen] = useState(false);
-  return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button variant="primary"><Plus size={19} aria-hidden="true" /> پرسش جدید</Button></DialogTrigger><DialogContent title="پل دانش" description="پرسش را برای تیم مرتبط ثبت کن."><TeamQuestionForm onDone={() => { setOpen(false); onDone(); }} onCancel={() => setOpen(false)} /></DialogContent></Dialog>;
+  return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button variant="primary"><Plus size={19} aria-hidden="true" /> پرسش جدید</Button></DialogTrigger><DialogContent title="تعامل درون سازمانی" description="پرسش را برای تیم مرتبط ثبت کن."><TeamQuestionForm onDone={() => { setOpen(false); onDone(); }} onCancel={() => setOpen(false)} /></DialogContent></Dialog>;
 }
 function AnswerForm({ item, person, onDone }: { item: TeamQuestion; person: Person; onDone: () => void }) {
   const [answer, setAnswer] = useState("");
@@ -69,10 +69,10 @@ export function BridgePage() {
   if (query.isError || !person) return <ErrorState onRetry={() => { void query.refetch(); }} />;
   const { counts, shown } = bridgeView(query.data.teamQuestions, team, filter);
   return <div className="bridge-page">
-    <header className="bridge-heading"><div><h1>پل دانش</h1><p className="muted">سؤال‌هایی که در دانش منتشرشده پاسخ کافی ندارند به تیم مرتبط ارجاع بده؛ پاسخ مفید می‌تواند به دانش سازمانی تبدیل شود.</p></div><NewQuestion onDone={() => setFilter("all")} /></header>
+    <header className="bridge-heading"><div><h1>تعامل درون سازمانی</h1><p className="muted">سؤال‌هایی که در دانش منتشرشده پاسخ کافی ندارند به تیم مرتبط ارجاع بده؛ پاسخ مفید می‌تواند به دانش سازمانی تبدیل شود.</p></div><NewQuestion onDone={() => setFilter("all")} /></header>
     <section className="card bridge-team"><div><h3>صندوق آزمایشی · {person.name} · تیم {team}</h3><p className="mini">انتخاب کاربر نمونه فقط صندوق آزمایشی را تغییر می‌دهد، نه حساب و نقش ورود را.</p></div><label className="knowledge-field bridge-select">کاربر نمایشی<select value={personId} onChange={(event) => { setPerson(event.target.value); setFilter("all"); }}>{demoTeamPeople.map((member) => <option key={member.id} value={member.id}>{member.name} · {member.team}</option>)}</select></label></section>
     <section className="bridge-stats" aria-label="خلاصه پرسش‌ها"><Stat icon={Clock3} label="در انتظار پاسخ" value={counts.open} tone="gold" /><Stat icon={MessageCircle} label="پاسخ داده شده" value={counts.answered} tone="blue" /><Stat icon={CheckCircle2} label="بسته شده" value={counts.closed} tone="teal" /></section>
-    <section className="card bridge-inbox"><div><h2>صندوق پرسش‌های پل دانش</h2><p className="mini">فقط پرسش‌های ارسال‌شده یا دریافت‌شده توسط تیم کاربر فعلی.</p></div><div className="bridge-filters">{bridgeFilters.map((entry) => <Button key={entry.id} size="sm" variant={filter === entry.id ? "primary" : "secondary"} aria-pressed={filter === entry.id} onClick={() => setFilter(entry.id)}>{entry.label}</Button>)}</div><div className="bridge-list">{shown.length ? shown.map((item) => <QuestionCard key={`${personId}:${item.id}`} item={item} person={person} />) : <p className="bridge-empty">هنوز پرسشی در این بخش نیست.</p>}</div></section>
+    <section className="card bridge-inbox"><div><h2>صندوق پرسش‌های تعامل درون سازمانی</h2><p className="mini">فقط پرسش‌های ارسال‌شده یا دریافت‌شده توسط تیم کاربر فعلی.</p></div><div className="bridge-filters">{bridgeFilters.map((entry) => <Button key={entry.id} size="sm" variant={filter === entry.id ? "primary" : "secondary"} aria-pressed={filter === entry.id} onClick={() => setFilter(entry.id)}>{entry.label}</Button>)}</div><div className="bridge-list">{shown.length ? shown.map((item) => <QuestionCard key={`${personId}:${item.id}`} item={item} person={person} />) : <p className="bridge-empty">هنوز پرسشی در این بخش نیست.</p>}</div></section>
     <div className="notice bridge-notice"><CircleHelp size={17} aria-hidden="true" /><span>ارسال و پاسخ داخل مرورگر انجام می‌شود؛ پیام یا اعلان واقعی به تیم‌ها ارسال نمی‌شود.</span></div>
   </div>;
 }

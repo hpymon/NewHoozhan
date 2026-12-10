@@ -4,7 +4,7 @@ This update is based on the previous Hoozhan-main-auth-roles source and the back
 
 ## Run locally
 
-Open the extracted Hoozhan-main folder in VS Code, then run `npm.cmd ci` and `npm.cmd run dev`. Use http://localhost:5173. The development Vite proxy already forwards `/api` to `https://api.hoozhan-ekm.ir`.
+Open the extracted Hoozhan-main folder in VS Code, then run `npm.cmd ci` and `npm.cmd run dev`. Use http://localhost:5173. The frontend calls `https://api.hoozhan-ekm.ir/api` directly by default, so the API address does not change with the frontend deployment domain. The Vite `/api` proxy remains available for local deployments configured with `VITE_API_BASE_URL=/api`.
 
 ## Required backend contract
 

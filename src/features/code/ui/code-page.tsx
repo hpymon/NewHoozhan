@@ -68,13 +68,11 @@ export function CodePage() {
   function changeMode(mode: CodeMode) { setDraft({ ...draft, mode }); save.reset(); }
 
   return <div className="code-page stack">
-    <header className="code-page-head">
-      <div><span className="overline">هوژان / عضو تیم</span><h1>هوش سورس‌کد</h1></div>
-    </header>
-    <section className="capture-modes code-two-modes" aria-label="روش تعامل با هوژان">
-      {modes.map(({ id, title, description, icon: Icon, tone }) => <button key={id} type="button" className={`capture-mode ${draft.mode === id ? "active" : ""}`} aria-pressed={draft.mode === id} disabled={busy} onClick={() => changeMode(id)}>
-        <span className={`icon-bg ${tone}`}><Icon size={24} aria-hidden="true" /></span><span><strong>{title}</strong><small>{description}</small></span>
-      </button>)}
+    <header className="code-page-head"><div><span className="overline">هوژان / عضو تیم</span><h1>پرسش از سورس کد</h1><p>به‌جای پنل پیچیده تحلیل کد، سؤال بپرس و در صورت نیاز فایل و متد منبع را باز کن.</p></div><span className="pill code-gold">خروجی نمونه</span></header>
+    <section className="code-hero"><span className="code-hero-icon"><CodeXml size={27} aria-hidden="true" /></span><div className="code-hero-copy"><h2>کد چه کاری انجام می‌دهد؟</h2><p>پرسش ساده، پاسخ قابل‌فهم، و یک دکمه برای دیدن شواهد فنی.</p></div></section>
+    <section className="card pad-lg"><div className="card-head"><div><h2 className="code-section-title"><MessageCircle size={20} aria-hidden="true" /> چه چیزی از کد می‌خواهی بدانی؟</h2><p className="code-section-hint">یکی از نمونه‌ها را انتخاب کن؛ تحلیل واقعی پس از اتصال Git در Agent Studio فعال خواهد شد.</p></div></div>
+      <div className="code-chips">{scenarios.map((scenario) => <button type="button" className={`code-chip ${state.scenario === scenario ? "active" : ""}`} aria-pressed={state.scenario === scenario} key={scenario} onClick={() => select(scenario)}>{codeCases[scenario].name}</button>)}</div>
+      <form className="code-question-form" onSubmit={analyze}><input aria-label="سؤال از کد" value={draft} onChange={(event) => setDraft(event.target.value)} /><Button variant="primary" type="submit"><Sparkles size={18} aria-hidden="true" /> تحلیل نمونه</Button></form>
     </section>
     {draft.mode === "chat" ? <div className="code-chat-fullwidth"><ChatDraftPage embedded /></div>
       : <section className="card capture-panel code-fullwidth-panel" key={`file-${resetKey}`}>

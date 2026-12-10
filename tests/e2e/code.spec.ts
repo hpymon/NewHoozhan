@@ -4,7 +4,7 @@ const question = (page: Page) => page.getByRole("textbox", { name: "سؤال ا�
 const analyze = (page: Page) => page.getByRole("button", { name: "تحلیل نمونه", exact: true });
 const answer = (page: Page) => page.getByRole("region", { name: "پاسخ کوتاه و قابل فهم" });
 const showEvidence = (page: Page) => page.getByRole("button", { name: "نمایش جزئیات فنی" });
-test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/code"); await expect(page.getByRole("heading", { name: "هوش سورس‌کد", exact: true })).toBeVisible(); });
+test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/code"); await expect(page.getByRole("heading", { name: "پرسش از سورس کد", exact: true })).toBeVisible(); });
 
 test("presets display exact sample reference and technical details", async ({ page }) => {
   await expect(answer(page)).toContainText("a7f3c9d");

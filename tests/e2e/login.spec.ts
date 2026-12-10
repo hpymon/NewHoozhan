@@ -22,13 +22,13 @@ for (const path of ["/", "/dashboard", "/manager", "/onboard", "/docs", "/paths"
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.getByRole("heading", { name: "ورود به حساب" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "منوی اصلی" })).toHaveCount(0);
-    await expect(page.getByRole("link", { name: /داشبورد/ })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /داشبورد|میز کار من/ })).toHaveCount(0);
   });
 }
 const cases = [
-  { role: "owner", home: "/manager", denied: "/chat", allowed: "/roster", menu: ["مسیر شغلی", "پیشرفت نیروها", "بررسی نسخه‌ها", "فهرست تیم", "کتابخانه دانش", "هوش سورس‌کد", "گزارش کیفیت دانش"] },
-  { role: "trainee", home: "/onboard", denied: "/docs", allowed: "/code", menu: ["مسیر من", "از هوژان بپرس", "هوش سورس‌کد", "پل دانش", "تجربه‌نگار"] },
-  { role: "member", home: "/dashboard", denied: "/manager-reports", allowed: "/docs", menu: ["کتابخانه دانش", "از هوژان بپرس", "هوش سورس‌کد", "پل دانش", "تجربه‌نگار", "نسخه‌ها و تغییرات", "گزارش کیفیت دانش"] },
+  { role: "owner", home: "/manager", denied: "/chat", allowed: "/roster", menu: ["مسیر شغلی", "پیشرفت نیروها", "بررسی نسخه‌ها", "فهرست تیم", "مستندات سازمانی", "پرسش از سورس کد", "گزارش کیفیت پاسخ‌ها"] },
+  { role: "trainee", home: "/onboard", denied: "/docs", allowed: "/code", menu: ["مسیر یادگیری من", "از هوژان بپرس", "پرسش از سورس کد", "تعامل درون سازمانی", "اشتراک تجربه"] },
+  { role: "member", home: "/dashboard", denied: "/manager-reports", allowed: "/docs", menu: ["مستندات سازمانی", "از هوژان بپرس", "پرسش از سورس کد", "تعامل درون سازمانی", "اشتراک تجربه", "تاریخچه مستندات", "گزارش کیفیت پاسخ‌ها"] },
 ];
 for (const entry of cases) test(`${entry.role}: correct dashboard, exact sidebar, denied routes, and protected reload`, async ({ page }, testInfo) => {
   await mockLogin(page, [org(entry.role)]);
@@ -55,18 +55,52 @@ test("allowed deep link resumes after login and forbidden one returns to home", 
 });
 test("logout revokes the token and removes workspace access", async ({ page }) => {
   await mockLogin(page, [org("member")]);
-  let revoked = false;
+  let revoked = 0;
   await page.route("**/api/v1/auth/logout", async (route) => {
     expect(route.request().method()).toBe("POST");
     expect(route.request().headers().authorization).toBe("Bearer mock-token");
-    revoked = true; await route.fulfill({ status: 204 });
+    revoked += 1; await route.fulfill({ status: 204 });
   });
   await page.goto("/login"); await fillLogin(page);
   await expect(page).toHaveURL(/\/dashboard$/);
-  await page.getByRole("link", { name: "حساب سازمانی" }).click();
-  await page.getByRole("button", { name: "خروج از حساب" }).click();
+  await expect(page.getByRole("link", { name: "حساب سازمانی" })).toHaveCount(0);
+  await visitInsideApp(page, "/docs");
+  await expect(page).toHaveURL(/\/docs$/);
+  await page.getByRole("button", { name: "مشاهده پروفایل من" }).click();
+  const profile = page.getByRole("dialog", { name: "پروفایل من" });
+  await expect(profile.getByRole("heading", { name: "اطلاعات فردی و سازمانی" })).toBeVisible();
+  await expect(profile.getByText("بخش‌های قابل دسترسی", { exact: true })).toHaveCount(0);
+  await expect(profile.locator(".notice")).toHaveCount(0);
+  await expect(profile.getByRole("link", { name: "تغییر سازمان" })).toHaveCount(0);
+  const logoutButton = profile.getByRole("button", { name: "خروج از حساب کاربری", exact: true });
+  const confirmation = page.getByRole("dialog", { name: "از حساب کاربری خارج می‌شوید؟" });
+  await logoutButton.click();
+  await expect(confirmation).toContainText("برای دسترسی مجدد به هوژان، لازم است دوباره وارد حساب کاربری خود شوید.");
+  expect(revoked).toBe(0);
+  await expect(page).toHaveURL(/\/docs$/);
+  await confirmation.getByRole("button", { name: "انصراف", exact: true }).click();
+  await expect(confirmation).toHaveCount(0);
+  await expect(profile).toBeVisible();
+  await expect(logoutButton).toBeFocused();
+  await expect(page).toHaveURL(/\/docs$/);
+  expect(revoked).toBe(0);
+  await logoutButton.click();
+  await page.keyboard.press("Escape");
+  await expect(confirmation).toHaveCount(0);
+  await expect(profile).toBeVisible();
+  expect(revoked).toBe(0);
+  await logoutButton.click();
+  await confirmation.getByRole("button", { name: "بستن پنجره" }).click();
+  await expect(confirmation).toHaveCount(0);
+  await expect(profile).toBeVisible();
+  await expect(logoutButton).toBeFocused();
+  await expect(page).toHaveURL(/\/docs$/);
+  expect(revoked).toBe(0);
+  await logoutButton.click();
+  await confirmation.getByRole("button", { name: "خروج از حساب", exact: true }).click();
+  await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole("button", { name: "ورود به هوژان" })).toBeEnabled();
-  expect(revoked).toBe(true);
+  await expect.poll(() => revoked).toBe(1);
   await page.goBack(); await expect(page).toHaveURL(/\/login$/);
 });
 test("organization selection uses that organization's role", async ({ page }) => {
@@ -79,6 +113,12 @@ test("organization selection uses that organization's role", async ({ page }) =>
   await page.getByRole("button", { name: "ادامه به داشبورد" }).click();
   await expect(page).toHaveURL(/\/onboard$/);
   await visitInsideApp(page, "/manager"); await expect(page).toHaveURL(/\/onboard$/);
+  await page.getByRole("button", { name: "مشاهده پروفایل من" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "تغییر سازمان" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await page.getByRole("combobox", { name: "تغییر سازمان" }).selectOption("2");
+  await page.getByRole("button", { name: "انتخاب سازمان" }).click();
+  await expect(page).toHaveURL(/\/manager$/);
 });
 for (const role of ["admin", "team_manager", "manager", "unknown", ""]) test(`unsupported role (${role || "empty"}) cannot enter`, async ({ page }) => {
   await mockLogin(page, [org(role)]);
