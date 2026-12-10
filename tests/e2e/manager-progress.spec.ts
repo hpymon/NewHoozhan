@@ -1,7 +1,7 @@
 import { gotoWorkspace, reloadWorkspace, switchRole } from "./authenticated-workspace";
 import { expect, test, type Page } from "@playwright/test";
 
-const title = "گزارش پیشرفت نیروها";
+const title = "پیشرفت نیروها";
 const fa = (n: number) => new Intl.NumberFormat("fa-IR").format(n);
 const metric = (page: Page, index: number) => page.locator(".report-kpi").nth(index).locator("strong");
 const rate = (page: Page) => page.getByRole("progressbar", { name: "تکمیل کل فعالیت‌ها" });

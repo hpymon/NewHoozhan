@@ -1,7 +1,6 @@
 import { useAuthStore } from "@/features/session/model/auth-store";
 import { workspaceRoleFor } from "@/features/session/model/workspace-role";
 import { canAccess } from "@/features/session/model/permissions";
-import { roleLabels } from "@/features/session/model/roles";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Check, CircleHelp, ClipboardList, FileText, MessageCircle, Mic, Send, Sparkles, Upload } from "lucide-react";
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
@@ -92,8 +91,7 @@ export function CapturePage() {
   function changeMode(mode: CaptureMode) { if (mode === "task" && draft.mode !== "task" && !issue) setIssue(draft.values[4]); setDraft({ ...draft, mode }); }
   function reset() { resetDraft(); save.reset(); }
   return <div className="capture-page">
-    <header className="capture-heading"><div><span className="overline">هوژان / {role ? roleLabels[role] : "فضای کاری"}</span><h1>اشتراک تجربه</h1><p className="mini">از کاربر نمی‌خواهیم هر بار یک فرم طولانی پر کند؛ تجربه از گفت‌وگو، فایل یا متن تسک جمع‌آوری می‌شود.</p></div><span className="pill purple">دستیار جمع‌آوری تجربه</span></header>
-    <section className="capture-hero"><div className="capture-hero-copy"><span className="capture-hero-icon"><MessageCircle size={27} aria-hidden="true" /></span><div className="capture-hero-text"><h2>تجربه را بگو؛ هوژان مرتبش می‌کند.</h2><p>سؤال‌های ضروری را می‌پرسیم، اطلاعات مسئله و راه‌حل را جدا می‌کنیم و در پایان یک خلاصه برای ثبت می‌سازیم.</p></div></div><span className="pill capture-hero-pill"><Sparkles size={15} aria-hidden="true" /> کمترین ورود دستی</span></section>
+    <header className="capture-heading"><div><h1>اشتراک تجربه</h1></div><span className="pill purple">دستیار جمع‌آوری تجربه</span></header>
     <section className="capture-modes" aria-label="روش ثبت تجربه">{modes.map(({ id, title, description, icon: Icon, tone }) => <button key={id} type="button" className={`capture-mode ${draft.mode === id ? "active" : ""}`} aria-pressed={draft.mode === id} disabled={save.isPending} onClick={() => changeMode(id)}><span className={`icon-bg ${tone}`}><Icon size={24} aria-hidden="true" /></span><span><strong>{title}</strong><small>{description}</small></span></button>)}</section>
     <div className="capture-columns"><section className="card capture-panel" key={`${draft.mode}-${resetKey}`}>{draft.mode === "chat" ? <GuidedChat draft={draft} update={setDraft} busy={save.isPending} onSave={submit} /> : draft.mode === "file" ? <FileMode draft={draft} update={setDraft} busy={save.isPending} note={fileNote} setNote={setFileNote} /> : <TaskMode draft={draft} update={setDraft} busy={save.isPending} text={taskText} setText={setTaskText} issue={issue} setIssue={setIssue} />}</section>
       <div className="stack"><section className="card capture-panel capture-summary"><div><h2 className="row"><FileText size={20} aria-hidden="true" /> خلاصه دانش در حال آماده‌سازی</h2><p className="mini">قبل از ذخیره، ببین چه چیزهایی ثبت شده‌اند.</p></div><ChatSourceField label="پیوست اسناد مرتبط (اختیاری)" value={draft.sources} onChange={(sources) => setDraft((current) => ({ ...current, sources }))} />

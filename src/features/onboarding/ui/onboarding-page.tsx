@@ -99,10 +99,10 @@ export function OnboardingPage() {
   const detail = useRef<HTMLDivElement>(null);
   if (query.isPending) return <LoadingState />;
   if (query.isError || !query.data) return <ErrorState onRetry={() => { void query.refetch(); }} />;
-  if (!query.data.assigned || !query.data.path) return <div className="stack"><h1>مسیر من</h1><p>هنوز مسیر یادگیری به شما تخصیص داده نشده است.</p></div>;
+  if (!query.data.assigned || !query.data.path) return <div className="stack"><h1>مسیر یادگیری من</h1><p>هنوز مسیر یادگیری به شما تخصیص داده نشده است.</p></div>;
   const person=personFor(String(user),accountName??"",query.data.path.job);
   const state=addJourney(emptyState(),person.id,query.data), view=buildJourney(state,person);
-  if (!view.stages.length) return <div className="stack"><h1>مسیر من</h1><p>مرحله‌ای تعریف نشده است.</p></div>;
+  if (!view.stages.length) return <div className="stack"><h1>مسیر یادگیری من</h1><p>مرحله‌ای تعریف نشده است.</p></div>;
   const index = selected !== null && selected >= 0 && selected < view.stages.length ? selected : view.activeIndex;
   const stage = view.stages[index];
   if (!stage) return <div className="card pad">مرحله‌ای تعریف نشده است.</div>;
@@ -119,7 +119,7 @@ export function OnboardingPage() {
     catch(error){toast.error(error instanceof Error?error.message:"ذخیره اطلاعات ناموفق بود.");}
     finally{setBusy(false);}
   }
-  return <div className="journey-page"><header className="journey-page-head"><div><span className="overline">هوژان / فضای یادگیری</span><h1>مسیر من</h1><p>{view?.path?.title}</p></div><span className="journey-page-pill"><Compass size={16} aria-hidden="true" /> مسیر شخصی یادگیری</span></header>
+  return <div className="journey-page"><header className="journey-page-head"><div><h1>مسیر یادگیری من</h1></div><span className="journey-page-pill"><Compass size={16} aria-hidden="true" /> مسیر شخصی یادگیری</span></header>
     <JourneyHero person={person} accountName={accountName ?? person.name} view={view} resume={() => { setSelected(view.activeIndex); detail.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }} />
     <JourneyMap view={view} selected={index} select={setSelected} />
     <div className="journey-detail-grid" id="journey-tasks" ref={detail}><StageDetails stage={stage} state={state} person={person} docs={[]} index={index} length={view.stages.length} select={setSelected} update={update} busy={busy} /><JourneySidebar person={person} view={view} /></div>

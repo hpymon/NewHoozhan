@@ -10,6 +10,7 @@ import { ProfileDialog } from "@/features/session/ui/profile-dialog";
 import { WorkspaceRoleBadge } from "@/features/session/ui/role-switcher";
 import { Dialog, DialogContent, DialogTrigger } from "@/shared/ui/dialog";
 import { formatNumber } from "@/shared/lib/utils";
+import { WelcomeTour } from "@/features/welcome-tour/ui/welcome-tour";
 import { pageIcons } from "./icons";
 
 function SidebarContents({ role, onNavigate }: { role: WorkspaceRole; onNavigate?: () => void }) {
@@ -67,10 +68,10 @@ export function AppLayout({ role }: { role: WorkspaceRole }) {
           <SidebarContents role={role} onNavigate={() => setMobileOpen(false)} />
         </DialogPrimitive.Content></DialogPrimitive.Portal>
       </DialogPrimitive.Root>
-      <div><div className="top-brand">هوژان</div><div className="top-sub">پایگاه دانش و همکاری سازمانی</div></div></div>
+      <div><div className="top-brand">هوژان</div><div className="top-sub">فضای هوشمند دانش، تعامل و یادگیری</div></div></div>
       <div className="top-left">
         <InfoDialog kind="help" role={role} /><InfoDialog kind="notifications" role={role} /><div className="top-divider" /><WorkspaceRoleBadge role={role} /><ProfileDialog role={role} />
       </div>
-    </header><main id="mainContent" className="content" tabIndex={-1}><Outlet context={role} /></main></div>
+    </header><main id="mainContent" className="content" tabIndex={-1}><WelcomeTour role={role}><Outlet context={role} /></WelcomeTour></main></div>
   </div></>;
 }

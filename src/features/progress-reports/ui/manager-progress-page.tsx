@@ -8,5 +8,5 @@ export function ManagerProgressPage(){
   const query=useQuery({queryKey:[...key,'manager'],queryFn:()=>managerSnapshot(org)});
   if(query.isError)return <ErrorState onRetry={()=>{void query.refetch();}}/>;
   if(query.isPending||!query.data)return <LoadingState/>;
-  return <ProgressReportWorkspace title="گزارش پیشرفت نیروها" people={query.data.people} state={query.data.state}/>;
+  return <ProgressReportWorkspace title="پیشرفت نیروها" people={query.data.people} state={query.data.state}/>;
 }

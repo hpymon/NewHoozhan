@@ -8,7 +8,12 @@ const actors = {
   team: { id: 4, name: "مریم محمدی", role: "member" },
 } satisfies Record<WorkspaceRole, { id: number; name: string; role: string }>;
 const currentRole = new WeakMap<Page, WorkspaceRole>();
-export async function gotoWorkspace(page: Page, path: string, role: WorkspaceRole = currentRole.get(page) ?? "team") {
+export async function dismissWelcomeTour(page: Page) {
+  const tour = page.getByTestId("welcome-tour");
+  await tour.getByRole("button", { name: "رد کردن", exact: true }).click();
+  await expect(tour).toHaveCount(0);
+}
+export async function gotoWorkspace(page: Page, path: string, role: WorkspaceRole = currentRole.get(page) ?? "team", options: { dismissTour?: boolean } = {}) {
   currentRole.set(page, role);
   const actor = actors[role];
   await page.unroute("**/api/v1/auth/login");
@@ -22,6 +27,7 @@ export async function gotoWorkspace(page: Page, path: string, role: WorkspaceRol
   await page.getByLabel("رمز عبور", { exact: true }).fill("test-password");
   await page.getByRole("button", { name: "ورود به هوژان" }).click();
   await expect(page).toHaveURL(new URL(destinationFor(role, path), page.url()).href);
+  if (options.dismissTour !== false) await dismissWelcomeTour(page);
 }
 export async function reloadWorkspace(page: Page) {
   const url = new URL(page.url());
