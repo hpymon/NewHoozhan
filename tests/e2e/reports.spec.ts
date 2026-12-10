@@ -1,0 +1,81 @@
+import { gotoWorkspace, reloadWorkspace } from "./authenticated-workspace";
+import { expect, test, type Page } from "@playwright/test";
+import { demoSeed } from "@/features/dashboard/model/demo-data";
+const row = (page: Page) => page.locator(".report-table tbody tr").filter({ hasText: demoSeed.documents.find((doc) => doc.id === "d1")?.title ?? "d1" });
+const metric = (page: Page, index: number) => page.locator(".report-kpi").nth(index).locator("strong");
+const fa = (n: number) => new Intl.NumberFormat("fa-IR").format(n);
+const title = "گزارش کیفیت دانش";
+test.beforeEach(async ({ page }) => {
+  await gotoWorkspace(page, "/reports");
+  await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+});
+test("seed metrics, star distribution, pagination and exact version details match V24", async ({ page }) => {
+  await expect(metric(page, 0)).toHaveText(`${fa(3.8)} / ${fa(5)}`);
+  await expect(metric(page, 1)).toHaveText(fa(8));
+  await expect(metric(page, 2)).toHaveText(fa(5));
+  await expect(metric(page, 3)).toHaveText(fa(2));
+  await expect(page.locator(".report-analysis .report-bar b")).toHaveText([3, 2, 1, 2, 0, 1, 1, 1].map(fa));
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await expect(page.locator(".report-table tbody tr")).toHaveCount(3);
+  await page.getByRole("button", { name: "بعدی", exact: true }).click();
+  await expect(page.locator(".report-table tbody tr")).toHaveCount(1);
+  await page.getByRole("button", { name: "قبلی", exact: true }).click();
+  const trigger = row(page).getByRole("button", { name: /v1\.0/ });
+  await trigger.click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "محتوای ثبت‌شده نسخه" })).toBeVisible();
+  const version = demoSeed.documents.find((doc) => doc.id === "d1")?.versions.find((v) => v.v === "1.0");
+  if (!version) throw new Error("Missing seed revision");
+  await expect(dialog.locator(".doc-body")).toHaveText(version.content);
+  await page.keyboard.press("Escape"); await expect(dialog).toHaveCount(0); await expect(trigger).toBeFocused();
+});
+test("new feedback updates report and dashboard even after clearing conversation", async ({ page }) => {
+  await gotoWorkspace(page, "/chat");
+  await page.getByRole("button", { name: "انتخاب منابع" }).click();
+  const picker = page.getByRole("dialog");
+  const doc = demoSeed.documents.find((item) => item.id === "d1");
+  if (!doc) throw new Error("Missing seed source");
+  await picker.getByRole("textbox", { name: "جست‌وجو در منابع منتشرشده" }).fill(doc.title);
+  await picker.getByRole("checkbox").check();
+  await picker.getByRole("button", { name: /تأیید انتخاب/ }).click();
+  await page.getByRole("textbox", { name: "سؤال", exact: true }).fill(doc.title);
+  await page.getByRole("button", { name: "ارسال سؤال" }).click();
+  await page.getByRole("button", { name: "2 ستاره", exact: true }).click();
+  await page.getByRole("combobox", { name: "دلیل امتیاز" }).selectOption(demoSeed.feedback[3]?.reason ?? "");
+  await page.getByRole("button", { name: "ثبت بازخورد", exact: true }).click();
+  await expect(page.getByText("بازخورد ثبت شد", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "پاک کردن گفت‌وگو", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "پاک کردن گفت‌وگو", exact: true }).click();
+  await expect(page.getByText("گفت‌وگو را از یک سؤال شروع کن")).toBeVisible();
+  await gotoWorkspace(page, "/reports");
+  await expect(metric(page, 1)).toHaveText(fa(9));
+  await expect(metric(page, 3)).toHaveText(fa(3));
+  await expect(row(page).locator("td").nth(2)).toHaveText(fa(3));
+  await reloadWorkspace(page); await expect(metric(page, 1)).toHaveText(fa(9));
+  await gotoWorkspace(page, "/dashboard");
+  await expect(page.locator(".home-signal").filter({ hasText: "بازخورد ثبت‌شده" })).toContainText(fa(9));
+});
+test("archived revision is opened instead of a later published revision", async ({ page }) => {
+  const docs = structuredClone(demoSeed.documents);
+  const doc = docs.find((item) => item.id === "d1");
+  const old = doc?.versions.find((v) => v.v === "1.0");
+  const next = doc?.versions.find((v) => v.v === "1.1");
+  if (!old || !next) throw new Error("Missing V24 sample versions");
+  old.status = "archived"; next.status = "published";
+  await page.evaluate((data) => localStorage.setItem("hoozhan:knowledge:v1:demo", JSON.stringify(data)), docs);
+  await reloadWorkspace(page);
+  await row(page).getByRole("button", { name: /v1\.0/ }).click();
+  await expect(page.getByRole("dialog").locator(".doc-body")).toHaveText(old.content);
+  await expect(page.getByRole("dialog").locator(".status-archived")).toBeVisible();
+});
+for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
+  test(`reports desktop ${viewport.width}x${viewport.height}: no page overflow`, async ({ page }) => {
+    const errors: string[] = []; page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize(viewport); await reloadWorkspace(page);
+    await expect(page.locator(".report-insights")).toBeVisible();
+    await expect(page.locator(".report-table tbody tr")).toHaveCount(viewport.height < 790 ? 3 : 4);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}

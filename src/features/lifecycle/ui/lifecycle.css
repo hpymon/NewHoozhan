@@ -1,0 +1,33 @@
+.lifecycle-page { display: grid; gap: 14px; min-width: 0; }
+.lifecycle-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.lifecycle-heading > div { min-width: 0; }
+.lifecycle-heading > .pill { flex: none; }
+.lifecycle-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.lifecycle-stat { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 19px; min-height: 94px; }
+.lifecycle-stat p { color: var(--muted); font-size: 13px; }
+.lifecycle-stat strong { display: block; color: var(--navy); font-size: 27px; line-height: 1.3; }
+.lifecycle-teal { color: #087c76; background: #dff5ef; }
+.lifecycle-gold { color: #865512; background: #fff1d6; }
+.lifecycle-coral { color: #9c2c41; background: #fce9ec; }
+.lifecycle-blue { color: #326caa; background: #e6effc; border-color: #d2e0f6; }
+.lifecycle-active { color: #12684c; background: #e1f6e8; border-color: #cae9d8; }
+.lifecycle-waiting { color: #865512; background: #fff1d6; border-color: #f3dfb2; }
+.lifecycle-history { display: grid; gap: 10px; padding: 16px 21px; min-width: 0; }
+.lifecycle-history h2 { font-size: 18px; }
+.lifecycle-list { display: grid; align-content: start; max-height: max(180px, calc(100dvh - 435px)); overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.lifecycle-row { display: flex; align-items: center; gap: 10px; padding: 11px 8px; min-width: 0; border-bottom: 1px solid var(--line); }
+.lifecycle-row:last-child { border-bottom: 0; }
+.lifecycle-row > .icon-bg { width: 39px; height: 39px; border-radius: 12px; }
+.lifecycle-document { overflow-wrap: anywhere; }
+.lifecycle-document strong { font-size: 14px; }
+.lifecycle-versions { flex-shrink: 0; max-width: 45%; gap: 6px; }
+.lifecycle-versions .pill { gap: 4px; white-space: nowrap; }
+.lifecycle-row > .btn { flex: none; }
+.lifecycle-empty { text-align: center; color: var(--muted); padding: 32px 10px; }
+.lifecycle-notice { background: #f2efff; border-color: #e4ddff; color: #6853a2; }
+@media (max-height: 879px) {
+  .lifecycle-page { gap: 10px; }
+  .lifecycle-stat { min-height: 84px; padding-block: 10px; }
+  .lifecycle-history { padding-block: 12px; }
+  .lifecycle-row { padding-block: 8px; }
+}

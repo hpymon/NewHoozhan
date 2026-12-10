@@ -1,0 +1,728 @@
+
+> hoozhan-frontend@0.1.0 test:offline
+> node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/domain.node.mjs
+
+TAP version 13
+# Subtest: new: exact navigation and permitted home
+ok 1 - new: exact navigation and permitted home
+  ---
+  duration_ms: 2.9949
+  type: 'test'
+  ...
+# Subtest: new: access to dashboard
+ok 2 - new: access to dashboard
+  ---
+  duration_ms: 0.140822
+  type: 'test'
+  ...
+# Subtest: new: access to chat
+ok 3 - new: access to chat
+  ---
+  duration_ms: 0.065158
+  type: 'test'
+  ...
+# Subtest: new: access to team-qa
+ok 4 - new: access to team-qa
+  ---
+  duration_ms: 0.058158
+  type: 'test'
+  ...
+# Subtest: new: access to docs
+ok 5 - new: access to docs
+  ---
+  duration_ms: 0.073861
+  type: 'test'
+  ...
+# Subtest: new: access to extract
+ok 6 - new: access to extract
+  ---
+  duration_ms: 0.088192
+  type: 'test'
+  ...
+# Subtest: new: access to code
+ok 7 - new: access to code
+  ---
+  duration_ms: 0.05268
+  type: 'test'
+  ...
+# Subtest: new: access to lifecycle
+ok 8 - new: access to lifecycle
+  ---
+  duration_ms: 0.045759
+  type: 'test'
+  ...
+# Subtest: new: access to reports
+ok 9 - new: access to reports
+  ---
+  duration_ms: 0.188153
+  type: 'test'
+  ...
+# Subtest: new: access to onboard
+ok 10 - new: access to onboard
+  ---
+  duration_ms: 0.263567
+  type: 'test'
+  ...
+# Subtest: new: access to mentor
+ok 11 - new: access to mentor
+  ---
+  duration_ms: 0.104407
+  type: 'test'
+  ...
+# Subtest: new: access to mentor-reports
+ok 12 - new: access to mentor-reports
+  ---
+  duration_ms: 0.04599
+  type: 'test'
+  ...
+# Subtest: new: access to manager
+ok 13 - new: access to manager
+  ---
+  duration_ms: 0.071187
+  type: 'test'
+  ...
+# Subtest: new: access to paths
+ok 14 - new: access to paths
+  ---
+  duration_ms: 0.040581
+  type: 'test'
+  ...
+# Subtest: new: access to approvals
+ok 15 - new: access to approvals
+  ---
+  duration_ms: 0.029335
+  type: 'test'
+  ...
+# Subtest: new: access to manager-reports
+ok 16 - new: access to manager-reports
+  ---
+  duration_ms: 0.030577
+  type: 'test'
+  ...
+# Subtest: new: access to roster
+ok 17 - new: access to roster
+  ---
+  duration_ms: 0.028023
+  type: 'test'
+  ...
+# Subtest: new: access to agents
+ok 18 - new: access to agents
+  ---
+  duration_ms: 0.02711
+  type: 'test'
+  ...
+# Subtest: new: access to agent-reports
+ok 19 - new: access to agent-reports
+  ---
+  duration_ms: 0.028723
+  type: 'test'
+  ...
+# Subtest: new: access to security
+ok 20 - new: access to security
+  ---
+  duration_ms: 0.02659
+  type: 'test'
+  ...
+# Subtest: new: access to members
+ok 21 - new: access to members
+  ---
+  duration_ms: 0.02605
+  type: 'test'
+  ...
+# Subtest: mentor: exact navigation and permitted home
+ok 22 - mentor: exact navigation and permitted home
+  ---
+  duration_ms: 0.047842
+  type: 'test'
+  ...
+# Subtest: mentor: access to dashboard
+ok 23 - mentor: access to dashboard
+  ---
+  duration_ms: 0.032028
+  type: 'test'
+  ...
+# Subtest: mentor: access to chat
+ok 24 - mentor: access to chat
+  ---
+  duration_ms: 0.034382
+  type: 'test'
+  ...
+# Subtest: mentor: access to team-qa
+ok 25 - mentor: access to team-qa
+  ---
+  duration_ms: 0.087743
+  type: 'test'
+  ...
+# Subtest: mentor: access to docs
+ok 26 - mentor: access to docs
+  ---
+  duration_ms: 0.057927
+  type: 'test'
+  ...
+# Subtest: mentor: access to extract
+ok 27 - mentor: access to extract
+  ---
+  duration_ms: 0.039359
+  type: 'test'
+  ...
+# Subtest: mentor: access to code
+ok 28 - mentor: access to code
+  ---
+  duration_ms: 0.034261
+  type: 'test'
+  ...
+# Subtest: mentor: access to lifecycle
+ok 29 - mentor: access to lifecycle
+  ---
+  duration_ms: 0.032079
+  type: 'test'
+  ...
+# Subtest: mentor: access to reports
+ok 30 - mentor: access to reports
+  ---
+  duration_ms: 0.04693
+  type: 'test'
+  ...
+# Subtest: mentor: access to onboard
+ok 31 - mentor: access to onboard
+  ---
+  duration_ms: 0.068564
+  type: 'test'
+  ...
+# Subtest: mentor: access to mentor
+ok 32 - mentor: access to mentor
+  ---
+  duration_ms: 0.057226
+  type: 'test'
+  ...
+# Subtest: mentor: access to mentor-reports
+ok 33 - mentor: access to mentor-reports
+  ---
+  duration_ms: 0.036735
+  type: 'test'
+  ...
+# Subtest: mentor: access to manager
+ok 34 - mentor: access to manager
+  ---
+  duration_ms: 0.03277
+  type: 'test'
+  ...
+# Subtest: mentor: access to paths
+ok 35 - mentor: access to paths
+  ---
+  duration_ms: 0.033941
+  type: 'test'
+  ...
+# Subtest: mentor: access to approvals
+ok 36 - mentor: access to approvals
+  ---
+  duration_ms: 0.031358
+  type: 'test'
+  ...
+# Subtest: mentor: access to manager-reports
+ok 37 - mentor: access to manager-reports
+  ---
+  duration_ms: 0.030766
+  type: 'test'
+  ...
+# Subtest: mentor: access to roster
+ok 38 - mentor: access to roster
+  ---
+  duration_ms: 0.031337
+  type: 'test'
+  ...
+# Subtest: mentor: access to agents
+ok 39 - mentor: access to agents
+  ---
+  duration_ms: 0.055644
+  type: 'test'
+  ...
+# Subtest: mentor: access to agent-reports
+ok 40 - mentor: access to agent-reports
+  ---
+  duration_ms: 0.036545
+  type: 'test'
+  ...
+# Subtest: mentor: access to security
+ok 41 - mentor: access to security
+  ---
+  duration_ms: 0.032518
+  type: 'test'
+  ...
+# Subtest: mentor: access to members
+ok 42 - mentor: access to members
+  ---
+  duration_ms: 0.030807
+  type: 'test'
+  ...
+# Subtest: team: exact navigation and permitted home
+ok 43 - team: exact navigation and permitted home
+  ---
+  duration_ms: 0.095343
+  type: 'test'
+  ...
+# Subtest: team: access to dashboard
+ok 44 - team: access to dashboard
+  ---
+  duration_ms: 0.098248
+  type: 'test'
+  ...
+# Subtest: team: access to chat
+ok 45 - team: access to chat
+  ---
+  duration_ms: 0.260472
+  type: 'test'
+  ...
+# Subtest: team: access to team-qa
+ok 46 - team: access to team-qa
+  ---
+  duration_ms: 0.048743
+  type: 'test'
+  ...
+# Subtest: team: access to docs
+ok 47 - team: access to docs
+  ---
+  duration_ms: 0.055083
+  type: 'test'
+  ...
+# Subtest: team: access to extract
+ok 48 - team: access to extract
+  ---
+  duration_ms: 0.037436
+  type: 'test'
+  ...
+# Subtest: team: access to code
+ok 49 - team: access to code
+  ---
+  duration_ms: 0.031777
+  type: 'test'
+  ...
+# Subtest: team: access to lifecycle
+ok 50 - team: access to lifecycle
+  ---
+  duration_ms: 0.03305
+  type: 'test'
+  ...
+# Subtest: team: access to reports
+ok 51 - team: access to reports
+  ---
+  duration_ms: 0.032108
+  type: 'test'
+  ...
+# Subtest: team: access to onboard
+ok 52 - team: access to onboard
+  ---
+  duration_ms: 0.030326
+  type: 'test'
+  ...
+# Subtest: team: access to mentor
+ok 53 - team: access to mentor
+  ---
+  duration_ms: 0.031057
+  type: 'test'
+  ...
+# Subtest: team: access to mentor-reports
+ok 54 - team: access to mentor-reports
+  ---
+  duration_ms: 0.035954
+  type: 'test'
+  ...
+# Subtest: team: access to manager
+ok 55 - team: access to manager
+  ---
+  duration_ms: 0.030876
+  type: 'test'
+  ...
+# Subtest: team: access to paths
+ok 56 - team: access to paths
+  ---
+  duration_ms: 0.032019
+  type: 'test'
+  ...
+# Subtest: team: access to approvals
+ok 57 - team: access to approvals
+  ---
+  duration_ms: 0.030446
+  type: 'test'
+  ...
+# Subtest: team: access to manager-reports
+ok 58 - team: access to manager-reports
+  ---
+  duration_ms: 0.030026
+  type: 'test'
+  ...
+# Subtest: team: access to roster
+ok 59 - team: access to roster
+  ---
+  duration_ms: 0.030466
+  type: 'test'
+  ...
+# Subtest: team: access to agents
+ok 60 - team: access to agents
+  ---
+  duration_ms: 0.032789
+  type: 'test'
+  ...
+# Subtest: team: access to agent-reports
+ok 61 - team: access to agent-reports
+  ---
+  duration_ms: 0.031508
+  type: 'test'
+  ...
+# Subtest: team: access to security
+ok 62 - team: access to security
+  ---
+  duration_ms: 0.030456
+  type: 'test'
+  ...
+# Subtest: team: access to members
+ok 63 - team: access to members
+  ---
+  duration_ms: 0.030005
+  type: 'test'
+  ...
+# Subtest: manager: exact navigation and permitted home
+ok 64 - manager: exact navigation and permitted home
+  ---
+  duration_ms: 0.201012
+  type: 'test'
+  ...
+# Subtest: manager: access to dashboard
+ok 65 - manager: access to dashboard
+  ---
+  duration_ms: 0.044347
+  type: 'test'
+  ...
+# Subtest: manager: access to chat
+ok 66 - manager: access to chat
+  ---
+  duration_ms: 0.036104
+  type: 'test'
+  ...
+# Subtest: manager: access to team-qa
+ok 67 - manager: access to team-qa
+  ---
+  duration_ms: 0.032929
+  type: 'test'
+  ...
+# Subtest: manager: access to docs
+ok 68 - manager: access to docs
+  ---
+  duration_ms: 0.029855
+  type: 'test'
+  ...
+# Subtest: manager: access to extract
+ok 69 - manager: access to extract
+  ---
+  duration_ms: 0.030466
+  type: 'test'
+  ...
+# Subtest: manager: access to code
+ok 70 - manager: access to code
+  ---
+  duration_ms: 0.036615
+  type: 'test'
+  ...
+# Subtest: manager: access to lifecycle
+ok 71 - manager: access to lifecycle
+  ---
+  duration_ms: 0.060992
+  type: 'test'
+  ...
+# Subtest: manager: access to reports
+ok 72 - manager: access to reports
+  ---
+  duration_ms: 0.758192
+  type: 'test'
+  ...
+# Subtest: manager: access to onboard
+ok 73 - manager: access to onboard
+  ---
+  duration_ms: 0.044838
+  type: 'test'
+  ...
+# Subtest: manager: access to mentor
+ok 74 - manager: access to mentor
+  ---
+  duration_ms: 0.030336
+  type: 'test'
+  ...
+# Subtest: manager: access to mentor-reports
+ok 75 - manager: access to mentor-reports
+  ---
+  duration_ms: 0.165409
+  type: 'test'
+  ...
+# Subtest: manager: access to manager
+ok 76 - manager: access to manager
+  ---
+  duration_ms: 0.03364
+  type: 'test'
+  ...
+# Subtest: manager: access to paths
+ok 77 - manager: access to paths
+  ---
+  duration_ms: 0.027692
+  type: 'test'
+  ...
+# Subtest: manager: access to approvals
+ok 78 - manager: access to approvals
+  ---
+  duration_ms: 0.025999
+  type: 'test'
+  ...
+# Subtest: manager: access to manager-reports
+ok 79 - manager: access to manager-reports
+  ---
+  duration_ms: 0.025358
+  type: 'test'
+  ...
+# Subtest: manager: access to roster
+ok 80 - manager: access to roster
+  ---
+  duration_ms: 0.025659
+  type: 'test'
+  ...
+# Subtest: manager: access to agents
+ok 81 - manager: access to agents
+  ---
+  duration_ms: 0.027532
+  type: 'test'
+  ...
+# Subtest: manager: access to agent-reports
+ok 82 - manager: access to agent-reports
+  ---
+  duration_ms: 0.072149
+  type: 'test'
+  ...
+# Subtest: manager: access to security
+ok 83 - manager: access to security
+  ---
+  duration_ms: 0.118709
+  type: 'test'
+  ...
+# Subtest: manager: access to members
+ok 84 - manager: access to members
+  ---
+  duration_ms: 0.036545
+  type: 'test'
+  ...
+# Subtest: admin: exact navigation and permitted home
+ok 85 - admin: exact navigation and permitted home
+  ---
+  duration_ms: 0.050125
+  type: 'test'
+  ...
+# Subtest: admin: access to dashboard
+ok 86 - admin: access to dashboard
+  ---
+  duration_ms: 0.063786
+  type: 'test'
+  ...
+# Subtest: admin: access to chat
+ok 87 - admin: access to chat
+  ---
+  duration_ms: 0.051928
+  type: 'test'
+  ...
+# Subtest: admin: access to team-qa
+ok 88 - admin: access to team-qa
+  ---
+  duration_ms: 0.029505
+  type: 'test'
+  ...
+# Subtest: admin: access to docs
+ok 89 - admin: access to docs
+  ---
+  duration_ms: 0.025999
+  type: 'test'
+  ...
+# Subtest: admin: access to extract
+ok 90 - admin: access to extract
+  ---
+  duration_ms: 0.025659
+  type: 'test'
+  ...
+# Subtest: admin: access to code
+ok 91 - admin: access to code
+  ---
+  duration_ms: 0.025349
+  type: 'test'
+  ...
+# Subtest: admin: access to lifecycle
+ok 92 - admin: access to lifecycle
+  ---
+  duration_ms: 0.025398
+  type: 'test'
+  ...
+# Subtest: admin: access to reports
+ok 93 - admin: access to reports
+  ---
+  duration_ms: 0.026339
+  type: 'test'
+  ...
+# Subtest: admin: access to onboard
+ok 94 - admin: access to onboard
+  ---
+  duration_ms: 0.025288
+  type: 'test'
+  ...
+# Subtest: admin: access to mentor
+ok 95 - admin: access to mentor
+  ---
+  duration_ms: 0.025869
+  type: 'test'
+  ...
+# Subtest: admin: access to mentor-reports
+ok 96 - admin: access to mentor-reports
+  ---
+  duration_ms: 0.024938
+  type: 'test'
+  ...
+# Subtest: admin: access to manager
+ok 97 - admin: access to manager
+  ---
+  duration_ms: 0.02707
+  type: 'test'
+  ...
+# Subtest: admin: access to paths
+ok 98 - admin: access to paths
+  ---
+  duration_ms: 0.024878
+  type: 'test'
+  ...
+# Subtest: admin: access to approvals
+ok 99 - admin: access to approvals
+  ---
+  duration_ms: 0.024928
+  type: 'test'
+  ...
+# Subtest: admin: access to manager-reports
+ok 100 - admin: access to manager-reports
+  ---
+  duration_ms: 0.025148
+  type: 'test'
+  ...
+# Subtest: admin: access to roster
+ok 101 - admin: access to roster
+  ---
+  duration_ms: 0.077737
+  type: 'test'
+  ...
+# Subtest: admin: access to agents
+ok 102 - admin: access to agents
+  ---
+  duration_ms: 0.035543
+  type: 'test'
+  ...
+# Subtest: admin: access to agent-reports
+ok 103 - admin: access to agent-reports
+  ---
+  duration_ms: 0.02612
+  type: 'test'
+  ...
+# Subtest: admin: access to security
+ok 104 - admin: access to security
+  ---
+  duration_ms: 0.025749
+  type: 'test'
+  ...
+# Subtest: admin: access to members
+ok 105 - admin: access to members
+  ---
+  duration_ms: 0.026059
+  type: 'test'
+  ...
+# Subtest: invalid role and inherited property names rejected
+ok 106 - invalid role and inherited property names rejected
+  ---
+  duration_ms: 0.13931
+  type: 'test'
+  ...
+# Subtest: initials tolerate whitespace and empty strings
+ok 107 - initials tolerate whitespace and empty strings
+  ---
+  duration_ms: 0.194754
+  type: 'test'
+  ...
+# Subtest: pending and archived documents are not published
+ok 108 - pending and archived documents are not published
+  ---
+  duration_ms: 0.188774
+  type: 'test'
+  ...
+# Subtest: dashboard derives published and feedback counts, returns latest 3 and excludes unpublished versions
+ok 109 - dashboard derives published and feedback counts, returns latest 3 and excludes unpublished versions
+  ---
+  duration_ms: 6.947733
+  type: 'test'
+  ...
+# Subtest: team question counts exclude closed and other-team questions
+ok 110 - team question counts exclude closed and other-team questions
+  ---
+  duration_ms: 0.331739
+  type: 'test'
+  ...
+# Subtest: empty dashboard input has zero counts and no recent documents
+ok 111 - empty dashboard input has zero counts and no recent documents
+  ---
+  duration_ms: 0.103406
+  type: 'test'
+  ...
+# Subtest: mixed Persian and Arabic digits normalize
+ok 112 - mixed Persian and Arabic digits normalize
+  ---
+  duration_ms: 0.061442
+  type: 'test'
+  ...
+# Subtest: reject empty question ""
+ok 113 - reject empty question ""
+  ---
+  duration_ms: 0.064777
+  type: 'test'
+  ...
+# Subtest: reject empty question " "
+ok 114 - reject empty question " "
+  ---
+  duration_ms: 0.03331
+  type: 'test'
+  ...
+# Subtest: reject empty question "\\n\\t"
+ok 115 - reject empty question "\\n\\t"
+  ---
+  duration_ms: 0.029074
+  type: 'test'
+  ...
+# Subtest: accept valid question and exact maximum length
+ok 116 - accept valid question and exact maximum length
+  ---
+  duration_ms: 0.056035
+  type: 'test'
+  ...
+# Subtest: reject overlong question
+ok 117 - reject overlong question
+  ---
+  duration_ms: 0.048994
+  type: 'test'
+  ...
+# Subtest: deny malformed runtime roles and pages without throwing
+ok 118 - deny malformed runtime roles and pages without throwing
+  ---
+  duration_ms: 0.070687
+  type: 'test'
+  ...
+# Subtest: choose latest published document by normalized date, not array order
+ok 119 - choose latest published document by normalized date, not array order
+  ---
+  duration_ms: 0.115484
+  type: 'test'
+  ...
+1..119
+# tests 119
+# suites 0
+# pass 119
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 178.85221

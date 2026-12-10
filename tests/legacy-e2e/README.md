@@ -1,0 +1,1 @@
+Historical browser tests for the removed standalone mentor workspace. The mentor code and domain tests remain in the project, but the three-role authenticated application intentionally denies those routes. These browser tests are retained for reference and are not included in Playwright's testDir.

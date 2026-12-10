@@ -1,0 +1,10 @@
+test("mentor assignment is reflected in the manager report", async ({ page }) => {
+  await switchRole(page, "منتور");
+  await page.getByRole("button", { name: "افزودن فعالیت تکمیلی" }).click();
+  await page.getByLabel("عنوان فعالیت").fill("تمرین شخصی گزارش مدیر");
+  await page.getByRole("button", { name: "ثبت فعالیت تکمیلی" }).click();
+  await expect(page.getByRole("progressbar", { name: "پیشرفت کلی مسیر" })).toHaveAttribute("value", "30");
+  await switchRole(page, "مدیر تیم"); await openReport(page);
+  await expectMetrics(page, 40, 7, 18, 39);
+  await expect(page.locator(".report-insight").nth(2).locator("strong")).toHaveText(fa(2));
+});

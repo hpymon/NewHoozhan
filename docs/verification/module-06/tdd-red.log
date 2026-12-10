@@ -1,0 +1,114 @@
+TAP version 13
+# Subtest: lifecycle counts documents with active/pending revisions and counts each rejected revision
+not ok 1 - lifecycle counts documents with active/pending revisions and counts each rejected revision
+  ---
+  duration_ms: 3.579445
+  type: 'test'
+  location: '/mnt/data/hoozhan-module06-work.TagE7e/tests/unit/lifecycle.node.mjs:7:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   active: 0,
+    +   pending: 0,
+    +   rejected: 0
+    -   active: 1,
+    -   pending: 2,
+    -   rejected: 2
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    active: 1
+    pending: 2
+    rejected: 2
+  actual:
+    active: 0
+    pending: 0
+    rejected: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/hoozhan-module06-work.TagE7e/tests/unit/lifecycle.node.mjs:10:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: latest published revision is selected by normalized date without mutating document history
+not ok 2 - latest published revision is selected by normalized date without mutating document history
+  ---
+  duration_ms: 0.676853
+  type: 'test'
+  location: '/mnt/data/hoozhan-module06-work.TagE7e/tests/unit/lifecycle.node.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    undefined !== '2.0'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '2.0'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/hoozhan-module06-work.TagE7e/tests/unit/lifecycle.node.mjs:17:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: empty knowledge catalog has zero lifecycle counters
+ok 3 - empty knowledge catalog has zero lifecycle counters
+  ---
+  duration_ms: 1.439724
+  type: 'test'
+  ...
+# Subtest: a revision registered in knowledge repository immediately becomes pending in lifecycle and does not change sources
+not ok 4 - a revision registered in knowledge repository immediately becomes pending in lifecycle and does not change sources
+  ---
+  duration_ms: 2.109476
+  type: 'test'
+  location: '/mnt/data/hoozhan-module06-work.TagE7e/tests/unit/lifecycle.node.mjs:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   active: 0,
+    +   pending: 0,
+    -   active: 1,
+    -   pending: 1,
+        rejected: 0
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    active: 1
+    pending: 1
+    rejected: 0
+  actual:
+    active: 0
+    pending: 0
+    rejected: 0
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/hoozhan-module06-work.TagE7e/tests/unit/lifecycle.node.mjs:30:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.655057

@@ -1,0 +1,1066 @@
+TAP version 13
+# Subtest: team inbox never shows unrelated records and four filters preserve counts
+ok 1 - team inbox never shows unrelated records and four filters preserve counts
+  ---
+  duration_ms: 2.241621
+  type: 'test'
+  ...
+# Subtest: recipient can answer a previously stored open question; sender cannot
+ok 2 - recipient can answer a previously stored open question; sender cannot
+  ---
+  duration_ms: 4.632742
+  type: 'test'
+  ...
+# Subtest: response rejects empty, overlong and pending-source inputs without updating status
+ok 3 - response rejects empty, overlong and pending-source inputs without updating status
+  ---
+  duration_ms: 4.907801
+  type: 'test'
+  ...
+# Subtest: only sender closes answered question and both dashboard counts reflect it
+ok 4 - only sender closes answered question and both dashboard counts reflect it
+  ---
+  duration_ms: 22.210606
+  type: 'test'
+  ...
+# Subtest: sender converts answered question once into pending document preserving exact source versions
+ok 5 - sender converts answered question once into pending document preserving exact source versions
+  ---
+  duration_ms: 4.840711
+  type: 'test'
+  ...
+# Subtest: answered closed question may still be converted as in V24
+ok 6 - answered closed question may still be converted as in V24
+  ---
+  duration_ms: 0.892686
+  type: 'test'
+  ...
+# Subtest: retry after failure writing conversation does not duplicate pending document
+ok 7 - retry after failure writing conversation does not duplicate pending document
+  ---
+  duration_ms: 0.972304
+  type: 'test'
+  ...
+# Subtest: guided answers progress and only the last two questions can be skipped
+ok 8 - guided answers progress and only the last two questions can be skipped
+  ---
+  duration_ms: 1.189498
+  type: 'test'
+  ...
+# Subtest: task parser preserves explicit solution and issue, never invents missing solution
+ok 9 - task parser preserves explicit solution and issue, never invents missing solution
+  ---
+  duration_ms: 0.875912
+  type: 'test'
+  ...
+# Subtest: file mode uses name and note without pretending to transcribe
+ok 10 - file mode uses name and note without pretending to transcribe
+  ---
+  duration_ms: 0.501625
+  type: 'test'
+  ...
+# Subtest: save rejects missing solution and invalid references without modifying catalog
+ok 11 - save rejects missing solution and invalid references without modifying catalog
+  ---
+  duration_ms: 1.168046
+  type: 'test'
+  ...
+# Subtest: experience saves pending document, exact reference and file metadata and increments count
+ok 12 - experience saves pending document, exact reference and file metadata and increments count
+  ---
+  duration_ms: 1.606296
+  type: 'test'
+  ...
+# Subtest: preferred V24 guide answers every suggested question
+ok 13 - preferred V24 guide answers every suggested question
+  ---
+  duration_ms: 13.256985
+  type: 'test'
+  ...
+# Subtest: only published content is returned verbatim
+ok 14 - only published content is returned verbatim
+  ---
+  duration_ms: 0.91536
+  type: 'test'
+  ...
+# Subtest: product and project limits are both applied
+ok 15 - product and project limits are both applied
+  ---
+  duration_ms: 0.282991
+  type: 'test'
+  ...
+# Subtest: explicit selection is restricted to that exact published version
+ok 16 - explicit selection is restricted to that exact published version
+  ---
+  duration_ms: 1.233923
+  type: 'test'
+  ...
+# Subtest: no sufficient text does not fabricate a citation
+ok 17 - no sufficient text does not fabricate a citation
+  ---
+  duration_ms: 2.127491
+  type: 'test'
+  ...
+# Subtest: empty and overlong questions are rejected
+ok 18 - empty and overlong questions are rejected
+  ---
+  duration_ms: 0.414856
+  type: 'test'
+  ...
+# Subtest: long sources use a matching excerpt, not invented text
+ok 19 - long sources use a matching excerpt, not invented text
+  ---
+  duration_ms: 3.06281
+  type: 'test'
+  ...
+# Subtest: ask persists the question and its source
+ok 20 - ask persists the question and its source
+  ---
+  duration_ms: 1.247834
+  type: 'test'
+  ...
+# Subtest: feedback requires a valid score and reason and cannot be duplicated
+ok 21 - feedback requires a valid score and reason and cannot be duplicated
+  ---
+  duration_ms: 1.727336
+  type: 'test'
+  ...
+# Subtest: clear removes conversation but not feedback or local team questions
+ok 22 - clear removes conversation but not feedback or local team questions
+  ---
+  duration_ms: 1.573758
+  type: 'test'
+  ...
+# Subtest: team escalation rejects the same team or a pending version
+ok 23 - team escalation rejects the same team or a pending version
+  ---
+  duration_ms: 0.547323
+  type: 'test'
+  ...
+# Subtest: storage errors do not silently succeed
+ok 24 - storage errors do not silently succeed
+  ---
+  duration_ms: 1.033866
+  type: 'test'
+  ...
+# Subtest: citation opens the exact revision instead of silently switching to the active one
+ok 25 - citation opens the exact revision instead of silently switching to the active one
+  ---
+  duration_ms: 0.374527
+  type: 'test'
+  ...
+# Subtest: initial scenario uses the actual V24 accident example and default question
+ok 26 - initial scenario uses the actual V24 accident example and default question
+  ---
+  duration_ms: 0.925795
+  type: 'test'
+  ...
+# Subtest: V24 question matching uses normalized keywords and premium > claim > accident priority
+ok 27 - V24 question matching uses normalized keywords and premium > claim > accident priority
+  ---
+  duration_ms: 2.79355
+  type: 'test'
+  ...
+# Subtest: unrelated or blank question hides stale answer and evidence
+ok 28 - unrelated or blank question hides stale answer and evidence
+  ---
+  duration_ms: 0.40334
+  type: 'test'
+  ...
+# Subtest: selecting a preset resets the question, no-match and evidence
+ok 29 - selecting a preset resets the question, no-match and evidence
+  ---
+  duration_ms: 0.298284
+  type: 'test'
+  ...
+# Subtest: references use the exact sample file, method, lines and commit
+ok 30 - references use the exact sample file, method, lines and commit
+  ---
+  duration_ms: 0.245315
+  type: 'test'
+  ...
+# Subtest: clipboard copy uses exact reference and reports unavailable or rejected copy
+ok 31 - clipboard copy uses exact reference and reports unavailable or rejected copy
+  ---
+  duration_ms: 0.514404
+  type: 'test'
+  ...
+# Subtest: new: exact navigation and permitted home
+ok 32 - new: exact navigation and permitted home
+  ---
+  duration_ms: 3.961525
+  type: 'test'
+  ...
+# Subtest: new: access to dashboard
+ok 33 - new: access to dashboard
+  ---
+  duration_ms: 0.205065
+  type: 'test'
+  ...
+# Subtest: new: access to chat
+ok 34 - new: access to chat
+  ---
+  duration_ms: 0.167689
+  type: 'test'
+  ...
+# Subtest: new: access to team-qa
+ok 35 - new: access to team-qa
+  ---
+  duration_ms: 0.117124
+  type: 'test'
+  ...
+# Subtest: new: access to docs
+ok 36 - new: access to docs
+  ---
+  duration_ms: 0.119097
+  type: 'test'
+  ...
+# Subtest: new: access to extract
+ok 37 - new: access to extract
+  ---
+  duration_ms: 0.250553
+  type: 'test'
+  ...
+# Subtest: new: access to code
+ok 38 - new: access to code
+  ---
+  duration_ms: 0.097335
+  type: 'test'
+  ...
+# Subtest: new: access to lifecycle
+ok 39 - new: access to lifecycle
+  ---
+  duration_ms: 0.095592
+  type: 'test'
+  ...
+# Subtest: new: access to reports
+ok 40 - new: access to reports
+  ---
+  duration_ms: 0.32307
+  type: 'test'
+  ...
+# Subtest: new: access to onboard
+ok 41 - new: access to onboard
+  ---
+  duration_ms: 0.438962
+  type: 'test'
+  ...
+# Subtest: new: access to mentor
+ok 42 - new: access to mentor
+  ---
+  duration_ms: 0.16134
+  type: 'test'
+  ...
+# Subtest: new: access to mentor-reports
+ok 43 - new: access to mentor-reports
+  ---
+  duration_ms: 0.079218
+  type: 'test'
+  ...
+# Subtest: new: access to manager
+ok 44 - new: access to manager
+  ---
+  duration_ms: 0.060631
+  type: 'test'
+  ...
+# Subtest: new: access to paths
+ok 45 - new: access to paths
+  ---
+  duration_ms: 0.05347
+  type: 'test'
+  ...
+# Subtest: new: access to approvals
+ok 46 - new: access to approvals
+  ---
+  duration_ms: 0.051837
+  type: 'test'
+  ...
+# Subtest: new: access to manager-reports
+ok 47 - new: access to manager-reports
+  ---
+  duration_ms: 0.089123
+  type: 'test'
+  ...
+# Subtest: new: access to roster
+ok 48 - new: access to roster
+  ---
+  duration_ms: 0.057355
+  type: 'test'
+  ...
+# Subtest: new: access to agents
+ok 49 - new: access to agents
+  ---
+  duration_ms: 0.057706
+  type: 'test'
+  ...
+# Subtest: new: access to agent-reports
+ok 50 - new: access to agent-reports
+  ---
+  duration_ms: 0.066308
+  type: 'test'
+  ...
+# Subtest: new: access to security
+ok 51 - new: access to security
+  ---
+  duration_ms: 0.0605
+  type: 'test'
+  ...
+# Subtest: new: access to members
+ok 52 - new: access to members
+  ---
+  duration_ms: 0.050075
+  type: 'test'
+  ...
+# Subtest: mentor: exact navigation and permitted home
+ok 53 - mentor: exact navigation and permitted home
+  ---
+  duration_ms: 0.075762
+  type: 'test'
+  ...
+# Subtest: mentor: access to dashboard
+ok 54 - mentor: access to dashboard
+  ---
+  duration_ms: 0.071617
+  type: 'test'
+  ...
+# Subtest: mentor: access to chat
+ok 55 - mentor: access to chat
+  ---
+  duration_ms: 0.074771
+  type: 'test'
+  ...
+# Subtest: mentor: access to team-qa
+ok 56 - mentor: access to team-qa
+  ---
+  duration_ms: 0.653862
+  type: 'test'
+  ...
+# Subtest: mentor: access to docs
+ok 57 - mentor: access to docs
+  ---
+  duration_ms: 0.085737
+  type: 'test'
+  ...
+# Subtest: mentor: access to extract
+ok 58 - mentor: access to extract
+  ---
+  duration_ms: 0.078006
+  type: 'test'
+  ...
+# Subtest: mentor: access to code
+ok 59 - mentor: access to code
+  ---
+  duration_ms: 0.069724
+  type: 'test'
+  ...
+# Subtest: mentor: access to lifecycle
+ok 60 - mentor: access to lifecycle
+  ---
+  duration_ms: 0.067771
+  type: 'test'
+  ...
+# Subtest: mentor: access to reports
+ok 61 - mentor: access to reports
+  ---
+  duration_ms: 0.138516
+  type: 'test'
+  ...
+# Subtest: mentor: access to onboard
+ok 62 - mentor: access to onboard
+  ---
+  duration_ms: 0.108812
+  type: 'test'
+  ...
+# Subtest: mentor: access to mentor
+ok 63 - mentor: access to mentor
+  ---
+  duration_ms: 0.06686
+  type: 'test'
+  ...
+# Subtest: mentor: access to mentor-reports
+ok 64 - mentor: access to mentor-reports
+  ---
+  duration_ms: 0.068071
+  type: 'test'
+  ...
+# Subtest: mentor: access to manager
+ok 65 - mentor: access to manager
+  ---
+  duration_ms: 0.064866
+  type: 'test'
+  ...
+# Subtest: mentor: access to paths
+ok 66 - mentor: access to paths
+  ---
+  duration_ms: 0.063705
+  type: 'test'
+  ...
+# Subtest: mentor: access to approvals
+ok 67 - mentor: access to approvals
+  ---
+  duration_ms: 0.069684
+  type: 'test'
+  ...
+# Subtest: mentor: access to manager-reports
+ok 68 - mentor: access to manager-reports
+  ---
+  duration_ms: 0.068732
+  type: 'test'
+  ...
+# Subtest: mentor: access to roster
+ok 69 - mentor: access to roster
+  ---
+  duration_ms: 0.066479
+  type: 'test'
+  ...
+# Subtest: mentor: access to agents
+ok 70 - mentor: access to agents
+  ---
+  duration_ms: 0.064376
+  type: 'test'
+  ...
+# Subtest: mentor: access to agent-reports
+ok 71 - mentor: access to agent-reports
+  ---
+  duration_ms: 0.069503
+  type: 'test'
+  ...
+# Subtest: mentor: access to security
+ok 72 - mentor: access to security
+  ---
+  duration_ms: 0.086078
+  type: 'test'
+  ...
+# Subtest: mentor: access to members
+ok 73 - mentor: access to members
+  ---
+  duration_ms: 0.077015
+  type: 'test'
+  ...
+# Subtest: team: exact navigation and permitted home
+ok 74 - team: exact navigation and permitted home
+  ---
+  duration_ms: 0.083734
+  type: 'test'
+  ...
+# Subtest: team: access to dashboard
+ok 75 - team: access to dashboard
+  ---
+  duration_ms: 0.067711
+  type: 'test'
+  ...
+# Subtest: team: access to chat
+ok 76 - team: access to chat
+  ---
+  duration_ms: 0.069013
+  type: 'test'
+  ...
+# Subtest: team: access to team-qa
+ok 77 - team: access to team-qa
+  ---
+  duration_ms: 0.069182
+  type: 'test'
+  ...
+# Subtest: team: access to docs
+ok 78 - team: access to docs
+  ---
+  duration_ms: 0.065297
+  type: 'test'
+  ...
+# Subtest: team: access to extract
+ok 79 - team: access to extract
+  ---
+  duration_ms: 0.063084
+  type: 'test'
+  ...
+# Subtest: team: access to code
+ok 80 - team: access to code
+  ---
+  duration_ms: 0.063505
+  type: 'test'
+  ...
+# Subtest: team: access to lifecycle
+ok 81 - team: access to lifecycle
+  ---
+  duration_ms: 0.062012
+  type: 'test'
+  ...
+# Subtest: team: access to reports
+ok 82 - team: access to reports
+  ---
+  duration_ms: 0.06055
+  type: 'test'
+  ...
+# Subtest: team: access to onboard
+ok 83 - team: access to onboard
+  ---
+  duration_ms: 0.061411
+  type: 'test'
+  ...
+# Subtest: team: access to mentor
+ok 84 - team: access to mentor
+  ---
+  duration_ms: 0.069353
+  type: 'test'
+  ...
+# Subtest: team: access to mentor-reports
+ok 85 - team: access to mentor-reports
+  ---
+  duration_ms: 0.061101
+  type: 'test'
+  ...
+# Subtest: team: access to manager
+ok 86 - team: access to manager
+  ---
+  duration_ms: 0.055483
+  type: 'test'
+  ...
+# Subtest: team: access to paths
+ok 87 - team: access to paths
+  ---
+  duration_ms: 0.064065
+  type: 'test'
+  ...
+# Subtest: team: access to approvals
+ok 88 - team: access to approvals
+  ---
+  duration_ms: 0.07459
+  type: 'test'
+  ...
+# Subtest: team: access to manager-reports
+ok 89 - team: access to manager-reports
+  ---
+  duration_ms: 0.073769
+  type: 'test'
+  ...
+# Subtest: team: access to roster
+ok 90 - team: access to roster
+  ---
+  duration_ms: 0.069944
+  type: 'test'
+  ...
+# Subtest: team: access to agents
+ok 91 - team: access to agents
+  ---
+  duration_ms: 0.076304
+  type: 'test'
+  ...
+# Subtest: team: access to agent-reports
+ok 92 - team: access to agent-reports
+  ---
+  duration_ms: 0.075092
+  type: 'test'
+  ...
+# Subtest: team: access to security
+ok 93 - team: access to security
+  ---
+  duration_ms: 0.061271
+  type: 'test'
+  ...
+# Subtest: team: access to members
+ok 94 - team: access to members
+  ---
+  duration_ms: 0.092938
+  type: 'test'
+  ...
+# Subtest: manager: exact navigation and permitted home
+ok 95 - manager: exact navigation and permitted home
+  ---
+  duration_ms: 0.153659
+  type: 'test'
+  ...
+# Subtest: manager: access to dashboard
+ok 96 - manager: access to dashboard
+  ---
+  duration_ms: 0.069443
+  type: 'test'
+  ...
+# Subtest: manager: access to chat
+ok 97 - manager: access to chat
+  ---
+  duration_ms: 0.078967
+  type: 'test'
+  ...
+# Subtest: manager: access to team-qa
+ok 98 - manager: access to team-qa
+  ---
+  duration_ms: 0.076213
+  type: 'test'
+  ...
+# Subtest: manager: access to docs
+ok 99 - manager: access to docs
+  ---
+  duration_ms: 0.073098
+  type: 'test'
+  ...
+# Subtest: manager: access to extract
+ok 100 - manager: access to extract
+  ---
+  duration_ms: 0.068833
+  type: 'test'
+  ...
+# Subtest: manager: access to code
+ok 101 - manager: access to code
+  ---
+  duration_ms: 0.072058
+  type: 'test'
+  ...
+# Subtest: manager: access to lifecycle
+ok 102 - manager: access to lifecycle
+  ---
+  duration_ms: 0.074821
+  type: 'test'
+  ...
+# Subtest: manager: access to reports
+ok 103 - manager: access to reports
+  ---
+  duration_ms: 1.409794
+  type: 'test'
+  ...
+# Subtest: manager: access to onboard
+ok 104 - manager: access to onboard
+  ---
+  duration_ms: 0.083604
+  type: 'test'
+  ...
+# Subtest: manager: access to mentor
+ok 105 - manager: access to mentor
+  ---
+  duration_ms: 0.065086
+  type: 'test'
+  ...
+# Subtest: manager: access to mentor-reports
+ok 106 - manager: access to mentor-reports
+  ---
+  duration_ms: 2.480525
+  type: 'test'
+  ...
+# Subtest: manager: access to manager
+ok 107 - manager: access to manager
+  ---
+  duration_ms: 0.078807
+  type: 'test'
+  ...
+# Subtest: manager: access to paths
+ok 108 - manager: access to paths
+  ---
+  duration_ms: 0.07435
+  type: 'test'
+  ...
+# Subtest: manager: access to approvals
+ok 109 - manager: access to approvals
+  ---
+  duration_ms: 0.073089
+  type: 'test'
+  ...
+# Subtest: manager: access to manager-reports
+ok 110 - manager: access to manager-reports
+  ---
+  duration_ms: 0.061841
+  type: 'test'
+  ...
+# Subtest: manager: access to roster
+ok 111 - manager: access to roster
+  ---
+  duration_ms: 0.054921
+  type: 'test'
+  ...
+# Subtest: manager: access to agents
+ok 112 - manager: access to agents
+  ---
+  duration_ms: 0.049503
+  type: 'test'
+  ...
+# Subtest: manager: access to agent-reports
+ok 113 - manager: access to agent-reports
+  ---
+  duration_ms: 0.050765
+  type: 'test'
+  ...
+# Subtest: manager: access to security
+ok 114 - manager: access to security
+  ---
+  duration_ms: 0.051436
+  type: 'test'
+  ...
+# Subtest: manager: access to members
+ok 115 - manager: access to members
+  ---
+  duration_ms: 0.0607
+  type: 'test'
+  ...
+# Subtest: admin: exact navigation and permitted home
+ok 116 - admin: exact navigation and permitted home
+  ---
+  duration_ms: 0.11448
+  type: 'test'
+  ...
+# Subtest: admin: access to dashboard
+ok 117 - admin: access to dashboard
+  ---
+  duration_ms: 0.130353
+  type: 'test'
+  ...
+# Subtest: admin: access to chat
+ok 118 - admin: access to chat
+  ---
+  duration_ms: 0.071887
+  type: 'test'
+  ...
+# Subtest: admin: access to team-qa
+ok 119 - admin: access to team-qa
+  ---
+  duration_ms: 0.069693
+  type: 'test'
+  ...
+# Subtest: admin: access to docs
+ok 120 - admin: access to docs
+  ---
+  duration_ms: 0.069052
+  type: 'test'
+  ...
+# Subtest: admin: access to extract
+ok 121 - admin: access to extract
+  ---
+  duration_ms: 0.071065
+  type: 'test'
+  ...
+# Subtest: admin: access to code
+ok 122 - admin: access to code
+  ---
+  duration_ms: 0.062833
+  type: 'test'
+  ...
+# Subtest: admin: access to lifecycle
+ok 123 - admin: access to lifecycle
+  ---
+  duration_ms: 0.0607
+  type: 'test'
+  ...
+# Subtest: admin: access to reports
+ok 124 - admin: access to reports
+  ---
+  duration_ms: 0.063665
+  type: 'test'
+  ...
+# Subtest: admin: access to onboard
+ok 125 - admin: access to onboard
+  ---
+  duration_ms: 0.063124
+  type: 'test'
+  ...
+# Subtest: admin: access to mentor
+ok 126 - admin: access to mentor
+  ---
+  duration_ms: 0.058888
+  type: 'test'
+  ...
+# Subtest: admin: access to mentor-reports
+ok 127 - admin: access to mentor-reports
+  ---
+  duration_ms: 0.057956
+  type: 'test'
+  ...
+# Subtest: admin: access to manager
+ok 128 - admin: access to manager
+  ---
+  duration_ms: 0.070895
+  type: 'test'
+  ...
+# Subtest: admin: access to paths
+ok 129 - admin: access to paths
+  ---
+  duration_ms: 0.063535
+  type: 'test'
+  ...
+# Subtest: admin: access to approvals
+ok 130 - admin: access to approvals
+  ---
+  duration_ms: 0.066079
+  type: 'test'
+  ...
+# Subtest: admin: access to manager-reports
+ok 131 - admin: access to manager-reports
+  ---
+  duration_ms: 0.060239
+  type: 'test'
+  ...
+# Subtest: admin: access to roster
+ok 132 - admin: access to roster
+  ---
+  duration_ms: 0.057866
+  type: 'test'
+  ...
+# Subtest: admin: access to agents
+ok 133 - admin: access to agents
+  ---
+  duration_ms: 0.062543
+  type: 'test'
+  ...
+# Subtest: admin: access to agent-reports
+ok 134 - admin: access to agent-reports
+  ---
+  duration_ms: 0.067691
+  type: 'test'
+  ...
+# Subtest: admin: access to security
+ok 135 - admin: access to security
+  ---
+  duration_ms: 0.069843
+  type: 'test'
+  ...
+# Subtest: admin: access to members
+ok 136 - admin: access to members
+  ---
+  duration_ms: 0.062623
+  type: 'test'
+  ...
+# Subtest: invalid role and inherited property names rejected
+ok 137 - invalid role and inherited property names rejected
+  ---
+  duration_ms: 0.137515
+  type: 'test'
+  ...
+# Subtest: initials tolerate whitespace and empty strings
+ok 138 - initials tolerate whitespace and empty strings
+  ---
+  duration_ms: 0.307637
+  type: 'test'
+  ...
+# Subtest: pending and archived documents are not published
+ok 139 - pending and archived documents are not published
+  ---
+  duration_ms: 0.286506
+  type: 'test'
+  ...
+# Subtest: dashboard derives published and feedback counts, returns latest 3 and excludes unpublished versions
+ok 140 - dashboard derives published and feedback counts, returns latest 3 and excludes unpublished versions
+  ---
+  duration_ms: 11.982301
+  type: 'test'
+  ...
+# Subtest: team question counts exclude closed and other-team questions
+ok 141 - team question counts exclude closed and other-team questions
+  ---
+  duration_ms: 0.316541
+  type: 'test'
+  ...
+# Subtest: empty dashboard input has zero counts and no recent documents
+ok 142 - empty dashboard input has zero counts and no recent documents
+  ---
+  duration_ms: 0.134269
+  type: 'test'
+  ...
+# Subtest: mixed Persian and Arabic digits normalize
+ok 143 - mixed Persian and Arabic digits normalize
+  ---
+  duration_ms: 0.070755
+  type: 'test'
+  ...
+# Subtest: reject empty question ""
+ok 144 - reject empty question ""
+  ---
+  duration_ms: 0.078176
+  type: 'test'
+  ...
+# Subtest: reject empty question " "
+ok 145 - reject empty question " "
+  ---
+  duration_ms: 0.046509
+  type: 'test'
+  ...
+# Subtest: reject empty question "\\n\\t"
+ok 146 - reject empty question "\\n\\t"
+  ---
+  duration_ms: 0.034962
+  type: 'test'
+  ...
+# Subtest: accept valid question and exact maximum length
+ok 147 - accept valid question and exact maximum length
+  ---
+  duration_ms: 0.06732
+  type: 'test'
+  ...
+# Subtest: reject overlong question
+ok 148 - reject overlong question
+  ---
+  duration_ms: 0.051747
+  type: 'test'
+  ...
+# Subtest: deny malformed runtime roles and pages without throwing
+ok 149 - deny malformed runtime roles and pages without throwing
+  ---
+  duration_ms: 0.082733
+  type: 'test'
+  ...
+# Subtest: choose latest published document by normalized date, not array order
+ok 150 - choose latest published document by normalized date, not array order
+  ---
+  duration_ms: 0.16856
+  type: 'test'
+  ...
+# Subtest: demo catalog applies filters and returns global counts separately
+ok 151 - demo catalog applies filters and returns global counts separately
+  ---
+  duration_ms: 3.393832
+  type: 'test'
+  ...
+# Subtest: demo sources only return published references
+ok 152 - demo sources only return published references
+  ---
+  duration_ms: 0.422969
+  type: 'test'
+  ...
+# Subtest: http catalog uses PHP-friendly query and maps UTC dates to Persian dates
+ok 153 - http catalog uses PHP-friendly query and maps UTC dates to Persian dates
+  ---
+  duration_ms: 1.532667
+  type: 'test'
+  ...
+# Subtest: http submit sends actual file and metadata using POST multipart
+ok 154 - http submit sends actual file and metadata using POST multipart
+  ---
+  duration_ms: 16.608025
+  type: 'test'
+  ...
+# Subtest: http revision encodes document ID, uses POST, and does not send approval state
+ok 155 - http revision encodes document ID, uses POST, and does not send approval state
+  ---
+  duration_ms: 0.35661
+  type: 'test'
+  ...
+# Subtest: missing/mismatched file is rejected before request
+ok 156 - missing/mismatched file is rejected before request
+  ---
+  duration_ms: 0.462016
+  type: 'test'
+  ...
+# Subtest: malformed PHP responses fail closed
+ok 157 - malformed PHP responses fail closed
+  ---
+  duration_ms: 0.335579
+  type: 'test'
+  ...
+# Subtest: search normalizes Persian/Arabic characters and digits
+ok 158 - search normalizes Persian/Arabic characters and digits
+  ---
+  duration_ms: 6.731811
+  type: 'test'
+  ...
+# Subtest: search ignores pending-only content
+ok 159 - search ignores pending-only content
+  ---
+  duration_ms: 0.812537
+  type: 'test'
+  ...
+# Subtest: filters intersect and pending can coexist with published
+ok 160 - filters intersect and pending can coexist with published
+  ---
+  duration_ms: 0.862121
+  type: 'test'
+  ...
+# Subtest: create is pending, trims and deduplicates tags
+ok 161 - create is pending, trims and deduplicates tags
+  ---
+  duration_ms: 0.55198
+  type: 'test'
+  ...
+# Subtest: new document rejects blank, missing payload, invalid product, or disallowed file
+ok 162 - new document rejects blank, missing payload, invalid product, or disallowed file
+  ---
+  duration_ms: 0.379233
+  type: 'test'
+  ...
+# Subtest: file-only record is metadata, not fake extracted content
+ok 163 - file-only record is metadata, not fake extracted content
+  ---
+  duration_ms: 0.358713
+  type: 'test'
+  ...
+# Subtest: version proposal leaves active version and input untouched
+ok 164 - version proposal leaves active version and input untouched
+  ---
+  duration_ms: 1.240052
+  type: 'test'
+  ...
+# Subtest: rejects second pending, duplicate, older, malformed, missing note and payload
+ok 165 - rejects second pending, duplicate, older, malformed, missing note and payload
+  ---
+  duration_ms: 0.468025
+  type: 'test'
+  ...
+# Subtest: next version uses numeric ordering, not array order
+ok 166 - next version uses numeric ordering, not array order
+  ---
+  duration_ms: 0.423309
+  type: 'test'
+  ...
+# Subtest: picker catalog includes only active published versions, not proposals
+ok 167 - picker catalog includes only active published versions, not proposals
+  ---
+  duration_ms: 0.463839
+  type: 'test'
+  ...
+# Subtest: page clamps stale index and handles empty data
+ok 168 - page clamps stale index and handles empty data
+  ---
+  duration_ms: 0.462307
+  type: 'test'
+  ...
+# Subtest: storage validation refuses invalid, duplicate, or multiple-pending data
+ok 169 - storage validation refuses invalid, duplicate, or multiple-pending data
+  ---
+  duration_ms: 1.021889
+  type: 'test'
+  ...
+# Subtest: attachment rules cap size and reject unknown extensions
+ok 170 - attachment rules cap size and reject unknown extensions
+  ---
+  duration_ms: 0.128641
+  type: 'test'
+  ...
+# Subtest: repository persists submissions and dashboard excludes pending
+ok 171 - repository persists submissions and dashboard excludes pending
+  ---
+  duration_ms: 7.590493
+  type: 'test'
+  ...
+# Subtest: repository reports quota failures instead of claiming saved
+ok 172 - repository reports quota failures instead of claiming saved
+  ---
+  duration_ms: 0.462667
+  type: 'test'
+  ...
+# Subtest: lifecycle counts documents with active/pending revisions and counts each rejected revision
+ok 173 - lifecycle counts documents with active/pending revisions and counts each rejected revision
+  ---
+  duration_ms: 3.134618
+  type: 'test'
+  ...
+# Subtest: latest published revision is selected by normalized date without mutating document history
+ok 174 - latest published revision is selected by normalized date without mutating document history
+  ---
+  duration_ms: 0.621373
+  type: 'test'
+  ...
+# Subtest: empty knowledge catalog has zero lifecycle counters
+ok 175 - empty knowledge catalog has zero lifecycle counters
+  ---
+  duration_ms: 0.214409
+  type: 'test'
+  ...
+# Subtest: a revision registered in knowledge repository immediately becomes pending in lifecycle and does not change sources
+ok 176 - a revision registered in knowledge repository immediately becomes pending in lifecycle and does not change sources
+  ---
+  duration_ms: 1.429614
+  type: 'test'
+  ...
+1..176
+# tests 176
+# suites 0
+# pass 176
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 688.440893

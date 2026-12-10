@@ -1,0 +1,60 @@
+import assert from "node:assert/strict";
+import { test } from "vitest";
+import { buildManagerDashboard } from "../../src/features/manager/model/manager-dashboard.ts";
+import { initialJourneyState, buildJourney, setTaskDone } from "../../src/features/onboarding/model/onboarding.ts";
+import { demoPeople } from "../../src/features/session/model/demo-people.ts";
+import { demoSeed } from "../../src/features/dashboard/model/demo-data.ts";
+import { saveMentorTask } from "../../src/features/mentor/model/mentor.ts";
+const p1 = demoPeople.find(p => p.id === "p1");
+const mentor = demoPeople.find(p => p.id === "p2");
+if (!p1 || !mentor) throw new Error("Missing fixture");
+test("V24 manager counts and weighted completion are calculated from shared state", () => {
+  const view = buildManagerDashboard(initialJourneyState(), demoPeople, demoSeed.documents);
+  assert.deepEqual(view.metrics, { pathCount:4, peopleCount:2, completedJourneys:0, pendingCount:2, done:7, total:17, rate:41, average:42 });
+  assert.deepEqual(view.paths.map(p=>[p.job,p.stageCount,p.taskCount]), [["Backend",4,8],["Frontend",4,8],["تحلیلگر",4,8],["تستر",4,8]]);
+  assert.deepEqual(view.people.map(p=>[p.person.id,p.count,p.total,p.percent]), [["p1",3,9,33],["p3",4,8,50]]);
+});
+test("decision queue shows only exact pending revisions; active and archived do not count", () => {
+  const docs = structuredClone(demoSeed.documents);
+  const view = buildManagerDashboard(initialJourneyState(), demoPeople, docs);
+  assert.deepEqual(view.pending.map(p=>[p.doc.id,p.version.status]), [["d1","pending"],["d5","pending"]]);
+  const doc = docs.find(d=>d.id === "d1");
+  const pending = doc?.versions.find(v=>v.status === "pending");
+  if (!pending) throw new Error("Missing pending version");
+  pending.status = "rejected";
+  const next = buildManagerDashboard(initialJourneyState(),demoPeople,docs);
+  assert.equal(next.metrics.pendingCount,1);
+  assert.equal(next.pending[0]?.doc.id,"d5");
+});
+test("new mentor assignment changes the same manager rate and average", () => {
+  const state = saveMentorTask(initialJourneyState(),demoPeople,mentor,"p1",{title:"تمرین مدیر",stageId:"s2",sources:[]},demoSeed.documents);
+  const view = buildManagerDashboard(state,demoPeople,demoSeed.documents);
+  assert.equal(view.metrics.total,18);
+  assert.equal(view.metrics.rate,39);
+  assert.equal(view.metrics.average,40);
+  const task = state.overrides.p1?.find(t=>t.title === "تمرین مدیر");
+  if (!task) throw new Error("Missing assignment");
+  const next = buildManagerDashboard(setTaskDone(state,p1,task.id,true),demoPeople,demoSeed.documents);
+  assert.equal(next.metrics.done,8);
+  assert.equal(next.metrics.rate,44);
+  assert.equal(next.metrics.average,45);
+});
+test("completed person is counted and placed after unfinished learner", () => {
+  let state = initialJourneyState();
+  for(const stage of buildJourney(state,p1).stages) for(const task of stage.tasks) state=setTaskDone(state,p1,task.id,true);
+  const view = buildManagerDashboard(state,demoPeople,demoSeed.documents);
+  assert.equal(view.metrics.completedJourneys,1);
+  assert.deepEqual(view.people.map(p=>p.person.id),["p3","p1"]);
+  assert.equal(view.metrics.rate,76);
+  assert.equal(view.metrics.average,75);
+});
+test("empty path and roster are handled without invalid percentages or fake rows", () => {
+  const state = {...initialJourneyState(),paths:{}};
+  const view = buildManagerDashboard(state,[],[]);
+  assert.deepEqual(view.metrics,{pathCount:0,peopleCount:0,completedJourneys:0,pendingCount:0,done:0,total:0,rate:0,average:0});
+  assert.deepEqual(view.paths,[]); assert.deepEqual(view.pending,[]); assert.deepEqual(view.people,[]);
+  const noPath = buildManagerDashboard(state,demoPeople,[]);
+  assert.equal(noPath.metrics.peopleCount,2);
+  assert.equal(noPath.metrics.completedJourneys,0);
+  assert.deepEqual(noPath.people,[]);
+});

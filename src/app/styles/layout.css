@@ -1,0 +1,52 @@
+.app { display:flex; min-height:100vh; }
+.sidebar,.mobile-sidebar { width:254px; flex-shrink:0; background:linear-gradient(180deg,#fff,#fcfdff); border-left:1px solid #e6eaf2; padding:22px 14px; display:flex; flex-direction:column; }
+.sidebar { position:sticky; top:0; height:100dvh; overflow-y:auto; z-index:20; }
+.brand { display:flex; align-items:center; gap:11px; padding:8px 10px 22px; color:#055b64; min-height:77px; }
+.brand img { width:55px; height:55px; object-fit:contain; filter:drop-shadow(0 5px 8px #135a6930); flex:none; }
+.brand-name,.brand-sub { display:block; } .brand-name { font-size:27px; font-weight:950; line-height:1.3; } .brand-sub { font-size:11px; color:#667e8c; font-weight:700; }
+.nav-group-label { font-size:11px; font-weight:800; color:#65768b; margin:12px 12px 7px; }
+.nav { display:flex; flex-direction:column; gap:5px; }
+.nav-item { display:flex; align-items:center; gap:12px; border-radius:13px; padding:12px 14px; color:#4b617a; font-size:14px; font-weight:800; min-height:50px; }
+.nav-item:hover { background:#edf8f7; color:#006e7d; } .nav-item.active { color:#fff; background:linear-gradient(115deg,#036775,#0e9e9a); box-shadow:0 10px 24px #057f8a30; }
+.sidebar-foot { margin-top:auto; border-radius:15px; padding:13px 12px; background:linear-gradient(125deg,#e7faf4,#f2f1ff); border:1px solid #dfeeea; font-size:12px; color:#547280; }
+.sidebar-foot strong { color:#086773; display:flex; gap:5px; align-items:center; font-size:13px; }
+.main { min-width:0; flex:1; }
+.topbar { min-height:77px; background:#ffffffec; backdrop-filter:blur(16px); border-bottom:1px solid var(--line); padding:10px 28px; position:sticky; top:0; z-index:15; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.top-right,.top-left { display:flex; align-items:center; gap:9px; min-width:0; } .top-brand { font-size:17px; font-weight:900; color:#125b6c; white-space:nowrap; } .top-sub { font-size:12px; color:#5d7087; white-space:nowrap; }
+.top-divider { width:1px; height:29px; background:#e3e8f1; margin:0 3px; }
+.circle-btn { width:42px; height:42px; border:1px solid #e0e8f1; border-radius:13px; display:grid; place-items:center; background:#fff; color:#50627a; flex:none; }
+.circle-btn:hover { color:#0a8e8a; border-color:#a6dad4; }
+.mobile-menu { display:none; }
+.role-trigger,.profile-trigger { display:flex; align-items:center; gap:9px; text-align:right; min-height:46px; border-radius:14px; white-space:nowrap; flex:none; }
+.role-trigger { padding:5px 10px 5px 13px; border:1px solid #d5e6e5; background:linear-gradient(130deg,#f8fffd,#eff8f8); color:#0c655f; }
+.role-glyph { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:#d9f0e9; color:#087b73; flex:none; }
+.role-trigger-copy { display:grid; line-height:1.55; } .role-trigger-copy small { color:#607e83; font-size:10px; } .role-trigger-copy strong { font-size:13px; }
+.profile-trigger { max-width:190px; min-width:44px; padding:3px 7px 3px 10px; border:1px solid #e0e8f1; background:#fff; color:var(--ink); }
+.role-trigger:hover,.profile-trigger:hover { border-color:#86c9bd; background:#e8f7f3; }
+.avatar { display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:linear-gradient(140deg,#c7f1e8,#c9d6ff); color:#14536d; font-weight:900; flex:none; }
+.profile-trigger-text { min-width:0; line-height:1.5; } .profile-trigger-text strong,.profile-trigger-text small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .profile-trigger-text strong { font-size:12px; } .profile-trigger-text small { font-size:10px; color:#63778e; }
+.content { padding:23px 28px 30px; max-width:1590px; margin:0 auto; } .content:focus { outline:none; }
+.skip-link { position:fixed; right:8px; top:8px; z-index:200; padding:8px 12px; border:2px solid var(--teal); border-radius:8px; background:#fff; transform:translateY(-160%); } .skip-link:focus { transform:none; }
+.dialog-overlay { position:fixed; inset:0; background:#09243999; backdrop-filter:blur(4px); z-index:50; }
+.dialog-content { position:fixed; z-index:51; top:50%; left:50%; transform:translate(-50%,-50%); width:min(680px,calc(100vw - 28px)); max-height:90dvh; overflow:auto; overscroll-behavior:contain; background:#fff; border-radius:23px; padding:22px 24px; box-shadow:0 20px 70px #0e294c55; border:1px solid var(--line); }
+.modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:13px; } .modal-head h2 { font-size:21px; overflow-wrap:anywhere; }
+.close { display:grid; place-items:center; width:36px; height:36px; border:0; border-radius:11px; background:#f0f3f8; color:#51687d; flex:none; }
+.role-dialog-intro { color:#5d7087; font-size:13px; margin:0 0 15px; }
+.role-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.role-choice { min-height:95px; border:1px solid #e0e9ef; border-radius:16px; padding:12px; background:#fff; color:var(--ink); display:flex; align-items:center; gap:10px; text-align:right; min-width:0; }
+.role-choice:hover,.role-choice.current { border-color:#119b8a; background:linear-gradient(125deg,#f3fffb,#eef8fa); }
+.role-choice:last-child { grid-column:1/-1; min-height:76px; }
+.role-choice strong,.role-choice small { display:block; } .role-choice strong { font-size:14px; } .role-choice small { font-size:12px; color:#5e7389; margin-top:2px; line-height:1.65; } .role-check { color:#088a7c; }
+.profile-head { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:18px; border:1px solid #dfe9f0; border-radius:17px; background:linear-gradient(125deg,#f2fbf9,#f6f3ff); }
+.profile-large-avatar { display:grid; place-items:center; width:64px; height:64px; border-radius:21px; background:linear-gradient(135deg,#a9e5d9,#d9d1ff); color:#075e69; font-size:24px; font-weight:900; }
+.profile-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:9px; }
+.profile-field { border:1px solid var(--line); border-radius:12px; padding:10px 13px; background:#fcfdff; min-width:0; overflow-wrap:anywhere; }
+.profile-field dt { font-size:11px; color:#677b90; } .profile-field dd { margin:3px 0 0; font-weight:800; font-size:14px; }
+.profile-access { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.mobile-sidebar { position:fixed; z-index:51; top:0; right:0; bottom:0; width:min(280px,90vw); overflow:auto; overscroll-behavior:contain; box-shadow:0 0 35px #10294c55; }
+.mobile-drawer-close { align-self:flex-end; }
+@media (max-width:1300px) { .sidebar { width:225px; } .content { padding:20px; } }
+@media (min-width:721px) and (max-width:1100px) { .sidebar { width:79px; padding:17px 10px; } .sidebar .brand-copy,.sidebar .sidebar-foot,.sidebar .nav-group-label,.sidebar .nav-label { display:none; } .sidebar .brand { padding:8px 0 20px; justify-content:center; } .sidebar .brand img { width:50px; height:50px; } .sidebar .nav-item { justify-content:center; padding:13px; } }
+@media(max-width:1050px) { .profile-trigger-text { display:none; } .profile-trigger { padding:4px; max-width:46px; } }
+@media(max-width:720px) { .desktop-sidebar { display:none; } .mobile-menu { display:grid; } .topbar { min-height:64px; padding:8px 10px; gap:6px; } .top-left,.top-right { gap:5px; } .top-sub,.top-divider,.help-trigger { display:none; } .top-brand { font-size:15px; } .circle-btn { width:35px; height:37px; border-radius:11px; } .role-trigger { min-height:38px; gap:5px; padding:4px 7px; border-radius:11px; } .role-glyph { width:25px; height:25px; border-radius:8px; } .role-glyph svg { width:16px; height:16px; } .role-trigger-copy small { display:none; } .role-trigger-copy strong { font-size:11px; } .role-trigger>svg { width:12px; } .profile-trigger { min-width:37px; min-height:38px; padding:3px; border-radius:11px; } .avatar { width:30px; height:30px; font-size:12px; } .content { padding:15px 12px 25px; } .dialog-content { padding:17px; border-radius:17px; max-height:92dvh; } .role-grid { grid-template-columns:1fr; gap:7px; } .role-choice { min-height:73px; } }
+@media(max-width:365px) { .role-glyph { display:none; } .top-brand { font-size:13px; } .top-left,.top-right { gap:4px; } .profile-grid { grid-template-columns:1fr; } }

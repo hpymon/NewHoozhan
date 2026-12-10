@@ -1,0 +1,118 @@
+import { useAuthStore } from "@/features/session/model/auth-store";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, Award, BookOpen, Check, ClipboardList, Code2, Compass, FileText, Sparkles, Users } from "lucide-react";
+import { type CSSProperties, useRef, useState } from "react";
+import { toast } from "sonner";
+import type { KnowledgeDocument } from "@/entities/knowledge/model/document";
+import { demoKnowledgeRepository } from "@/features/knowledge/api/knowledge-repository";
+import { CATALOG_SNAPSHOT_KEY } from "@/features/knowledge/ui/source-reference-links";
+import { demoPeople } from "@/features/session/model/demo-people";
+import { initials, type Person } from "@/features/session/model/roles";
+import { formatNumber as fmt } from "@/shared/lib/utils";
+import { Button } from "@/shared/ui/button";
+import { ErrorState, LoadingState } from "@/shared/ui/state";
+import { buildJourney, type JourneyStage, type JourneyState, JOURNEY_QUERY_KEY, journeyRepository, setTaskDone, toggleResourceRead } from "../model/onboarding";
+import "./onboarding.css";
+
+import { ResourcePreview } from "./resource-preview";
+const stageIcons = [Users, BookOpen, Code2, Award];
+type JourneyView = ReturnType<typeof buildJourney>;
+const percentWidth = (percent: number): CSSProperties => ({ width: `${percent}%` });
+
+function JourneyHero({ person, view, resume, accountName }: { person: Person; view: JourneyView; resume: () => void; accountName: string }) {
+  const first = accountName.trim().split(/\s+/)[0];
+  return <section className="journey-hero">
+    <div className="journey-hero-copy">
+      <span className="journey-welcome"><Sparkles size={17} aria-hidden="true" /> سفر یادگیری تو در هوژان</span>
+      <h2>{view.finished ? `تبریک ${first}!` : `سلام ${first}،`}<span>{view.finished ? "به مقصد رسیدی!" : "آماده یک سفر تازه‌ای؟"}</span></h2>
+      <p>{view.finished ? "همه کارهای مسیرت را انجام دادی. دستاوردهایت را مرور کن." : "هوژی در این سفر همراه توست؛ با هر قدم، یک مهارت تازه و شناخت عمیق‌تری از تیم و محصولت به دست می‌آوری."}</p>
+      <div className="journey-progress-panel">
+        <progress className="sr-only" aria-label="پیشرفت مسیر یادگیری" value={view.percent} max={100}>{view.percent}%</progress>
+        <div className="journey-progress-ring" style={{ "--progress": `${view.percent}%` } as CSSProperties} aria-hidden="true"><div><strong>{fmt(view.percent)}<span>٪</span></strong><small>پیشرفت</small></div></div>
+        <div className="journey-progress-info"><span className="journey-next-label">{view.finished ? "دستاورد نهایی" : "ایستگاه فعلی تو"}</span><strong>{view.finished ? "تکمیل مسیر یادگیری" : view.stages[view.activeIndex]?.title ?? "شروع مسیر"}</strong><span>{fmt(view.count)} از {fmt(view.total)} فعالیت · {fmt(view.completedStages)} از {fmt(view.stages.length)} ایستگاه تکمیل شده</span><div className="journey-mini-bar" aria-hidden="true"><span style={percentWidth(view.percent)} /></div></div>
+      </div>
+      <div className="journey-hero-actions"><button type="button" className="journey-resume" onClick={resume}>{view.finished ? "مرور دستاوردها" : "ادامه سفر یادگیری"}<ArrowLeft size={18} aria-hidden="true" /></button><div className="journey-job"><Compass size={15} aria-hidden="true" /> {person.job} · {person.team}</div></div>
+    </div>
+    <div className="journey-illustration" aria-hidden="true"><img src="/hoozhi-journey.svg" alt="" width={480} height={300} /><div className="journey-mascot-label"><span className="journey-online-dot" /><span><b>هوژی</b><small>همراه مسیر یادگیری تو</small></span></div></div>
+  </section>;
+}
+function routePaths(stages: readonly JourneyStage[], active: number) {
+  const points = stages.map((_, i) => ({ x: 1000 - (i + .5) * 1000 / stages.length, y: i % 2 ? 78 : 45 }));
+  const first = points[0], last = points.at(-1);
+  if (!first || !last) return { base: "", lit: "" };
+  const allDone = stages.every((stage) => stage.completed);
+  let base = `M 1000 ${first.y} L ${first.x} ${first.y}`;
+  let lit = base;
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    if (!a || !b) continue;
+    const mid = (a.x + b.x) / 2;
+    const segment = ` C ${mid} ${a.y} ${mid} ${b.y} ${b.x} ${b.y}`;
+    base += segment;
+    if (i <= active || allDone) lit += segment;
+  }
+  base += ` L 0 ${last.y}`;
+  if (allDone) lit += ` L 0 ${last.y}`;
+  return { base, lit };
+}
+function JourneyMap({ view, selected, select }: { view: JourneyView; selected: number; select: (index: number) => void }) {
+  const { base, lit } = routePaths(view.stages, view.activeIndex);
+  return <section className="journey-map card" aria-label="نقشه مسیر یادگیری">
+    <div className="journey-map-head"><div><span className="journey-map-eyebrow"><Compass size={16} aria-hidden="true" /> نقشه سفر</span><h2>از اولین قدم تا آمادگی برای شروع کار</h2><p>هر ایستگاه، یک تجربه تازه؛ برای دیدن فعالیت‌ها روی ایستگاه موردنظر کلیک کن.</p></div><div className="journey-legend"><span><i className="done" /> طی‌شده</span><span><i className="active" /> جاری</span><span><i className="future" /> پیش رو</span></div></div>
+    <div className="journey-map-track" style={{ "--stage-count": Math.max(1, view.stages.length) } as CSSProperties}>
+      <svg className="journey-route" viewBox="0 0 1000 114" preserveAspectRatio="none" aria-hidden="true"><path d={base} fill="none" stroke="#e1e9ed" strokeWidth={13} strokeLinecap="round" /><path d={base} fill="none" stroke="#fff" strokeWidth={3} strokeDasharray="3 8" strokeLinecap="round" /><path d={lit} fill="none" stroke="#1db5a0" strokeWidth={9} strokeLinecap="round" /><path d={lit} fill="none" stroke="#c5fff0" strokeWidth={2.5} strokeDasharray="4 10" strokeLinecap="round" /></svg>
+      {view.stages.map((stage, index) => {
+        const active = !view.finished && index === view.activeIndex;
+        const state = stage.completed ? "complete" : active ? "active" : "future";
+        const Icon = stage.completed ? Check : stageIcons[index % stageIcons.length] ?? Compass;
+        return <button key={stage.id} type="button" className={`journey-stop ${state}${selected === index ? " selected" : ""}`} aria-pressed={selected === index} aria-current={active ? "step" : undefined} onClick={() => select(index)} style={{ "--pin-top": `${index % 2 ? 49 : 16}px` } as CSSProperties}>
+          <span className="journey-pin-wrap"><span className="journey-pin"><Icon size={27} aria-hidden="true" /><span className="journey-pin-number">{fmt(index + 1)}</span></span></span>
+          <span className="journey-stop-card"><span className="journey-stop-tag">{stage.completed ? "تکمیل شده" : active ? "ایستگاه فعلی" : "در مسیر پیش رو"}{selected === index && <span className="journey-viewing">در حال مشاهده</span>}</span><strong>{stage.title}</strong><small>{fmt(stage.count)} از {fmt(stage.total)} فعالیت</small><span className="journey-stop-bar" aria-hidden="true"><i style={percentWidth(stage.percent)} /></span></span>
+        </button>;
+      })}
+    </div>
+    <div className="journey-map-foot"><span><Compass size={16} aria-hidden="true" /> مبدأ: شروع همکاری</span><span><Award size={16} aria-hidden="true" /> مقصد: آمادگی برای شروع کار</span></div>
+  </section>;
+}
+function StageDetails({ stage, state, person, docs, index, length, select, update }: { stage: JourneyStage; state: JourneyState; person: Person; docs: readonly KnowledgeDocument[]; index: number; length: number; select: (index: number) => void; update: (next: (current: JourneyState) => JourneyState) => void }) {
+  const done = new Set(state.done[person.id] ?? []), read = new Set(state.read[person.id] ?? []);
+  const resources = (ids: readonly string[]) => [...new Set(ids)].flatMap((id) => state.resources.find((resource) => resource.id === id) ?? []);
+  const suggested = resources(stage.tasks.flatMap((task) => task.resourceIds));
+  return <div className="stack">
+    <div className="journey-detail-heading"><div className="journey-detail-icon"><Compass size={25} aria-hidden="true" /></div><div className="grow"><span className="overline">ایستگاه {fmt(index + 1)} از {fmt(length)}</span><h2>{stage.title}</h2><p>{stage.subtitle}</p></div><div className="journey-detail-count"><strong>{fmt(stage.percent)}٪</strong><small>تکمیل مرحله</small></div></div>
+    <section className="card pad-lg journey-checklist" aria-label="چک‌لیست مرحله"><div className="journey-section-head"><h3 className="row"><ClipboardList size={20} aria-hidden="true" /> چک‌لیست: {stage.title}</h3><p className="mini">تسک‌های این مرحله و منابع مرتبط؛ برای دیدن مراحل دیگر از نقشه بالا استفاده کن.</p></div>
+      {stage.tasks.length ? stage.tasks.map((task) => <div key={task.id} className={`journey-task-row${done.has(task.id) ? " done" : ""}`}><label className="journey-task-check"><input type="checkbox" checked={done.has(task.id)} onChange={(event) => { const checked = event.currentTarget.checked; update((current) => setTaskDone(current, person, task.id, checked)); }} /><span className="sr-only">{task.title}</span></label><div className="grow"><strong>{task.title} {task.custom && <span className="pill purple">فعالیت تکمیلی</span>}</strong><div className="mini">{task.resourceIds.length ? `${fmt(task.resourceIds.length)} منبع پیشنهادی` : "بدون منبع پیوست"}</div><div className="row wrap journey-resource-chips">{resources(task.resourceIds).map((resource) => <ResourcePreview key={resource.id} resource={resource} docs={docs} chip />)}</div></div><span className={`pill ${done.has(task.id) ? "journey-done" : "journey-open"}`}>{done.has(task.id) ? "انجام شد" : "باز"}</span></div>) : <p className="journey-empty">تسکی برای این مرحله تعریف نشده است.</p>}
+      <div className="journey-pagination row wrap"><Button disabled={index === 0} onClick={() => select(index - 1)}><ArrowRight size={17} aria-hidden="true" /> مرحله قبل</Button><span className="pill teal">مرحله {fmt(index + 1)} از {fmt(length)}</span><Button variant="primary" disabled={index >= length - 1} onClick={() => select(index + 1)}>مرحله بعد <ArrowLeft size={17} aria-hidden="true" /></Button></div>
+    </section>
+    <section className="card pad-lg" aria-label="منابع پیشنهادی این مرحله"><div className="journey-section-head"><h3 className="row"><BookOpen size={20} aria-hidden="true" /> منابع پیشنهادی این مرحله</h3><p className="mini">منابع فقط برای کمک به انجام تسک‌ها هستند؛ خواندن آن‌ها تأیید جداگانه نمی‌خواهد.</p></div>{suggested.length ? suggested.map((resource) => <div key={resource.id} className="journey-resource-row"><span className="icon-bg journey-source-icon"><FileText size={19} aria-hidden="true" /></span><div className="grow"><strong>{resource.title}</strong><div className="mini">{resource.time} · {resource.gitKey ? "Git" : docs.find((doc) => doc.id === resource.docId)?.title ?? "منبع آموزشی"}</div></div><ResourcePreview resource={resource} docs={docs} /><Button size="sm" variant={read.has(resource.id) ? "ghost" : "secondary"} aria-pressed={read.has(resource.id)} onClick={() => update((current) => toggleResourceRead(current, person, resource.id))}>{read.has(resource.id) ? "مطالعه شده" : "مطالعه کردم"}</Button></div>) : <p className="journey-empty">برای این مرحله منبعی ثبت نشده است.</p>}</section>
+  </div>;
+}
+function JourneySidebar({ person, view }: { person: Person; view: JourneyView }) {
+  return <div className="stack"><section className="journey-side-card journey-mentor"><div className="journey-side-icon"><Users size={25} aria-hidden="true" /></div><span className="overline">در این مسیر تنها نیستی</span><h3>منتور تو</h3><div className="journey-mentor-person"><span className="avatar">{initials(person.mentor || "؟")}</span><div><strong>{person.mentor || "تعیین نشده"}</strong><small>راهنمای یادگیری و شروع کار</small></div></div><p>هر جا سؤالی داشتی، با منتورت هماهنگ کن تا با اطمینان بیشتری قدم بعدی را برداری.</p><div className="journey-seam" /><span className="mini">لیدر تیم</span><strong>{person.leader || "—"}</strong></section><section className="journey-side-card journey-achievements"><div className="row journey-pagination"><h3>دستاوردهای مسیر</h3><Award size={22} aria-hidden="true" /></div><div className="journey-medals">{view.stages.map((stage, index) => { const Icon = stage.completed ? Award : stageIcons[index % stageIcons.length] ?? Compass; return <span key={stage.id} className={`journey-medal${stage.completed ? " earned" : ""}`} title={`${stage.title}: ${stage.completed ? "به دست آمده" : "هنوز کامل نشده"}`}><Icon size={23} aria-hidden="true" /></span>; })}</div><strong>{fmt(view.completedStages)} از {fmt(view.stages.length)} نشان</strong><p>با تکمیل فعالیت‌های هر ایستگاه، نشان همان ایستگاه روشن می‌شود.</p></section></div>;
+}
+export function OnboardingPage() {
+  const accountName = useAuthStore((state) => state.session?.user.name);
+  const queryClient = useQueryClient();
+  const query = useQuery({ queryKey: JOURNEY_QUERY_KEY, queryFn: () => journeyRepository.read() });
+  const catalog = useQuery({ queryKey: CATALOG_SNAPSHOT_KEY, queryFn: () => demoKnowledgeRepository.list() });
+  const [selected, setSelected] = useState<number | null>(null);
+  const detail = useRef<HTMLDivElement>(null);
+  const person = demoPeople.find((item) => item.appRole === "new");
+  if (query.isPending || catalog.isPending) return <LoadingState />;
+  if (query.isError || catalog.isError || !query.data || !catalog.data) return <ErrorState onRetry={() => { void query.refetch(); void catalog.refetch(); }} />;
+  if (!person) return <div className="stack"><h1>مسیر من</h1><p>هیچ نیروی جدیدی ثبت نشده است.</p></div>;
+  const state = query.data, view = buildJourney(state, person);
+  if (!view.path || !view.stages.length) return <div className="stack"><h1>مسیر من</h1><p>برای این نقش هنوز مسیر تعریف نشده است.</p></div>;
+  const index = selected !== null && selected >= 0 && selected < view.stages.length ? selected : view.activeIndex;
+  const stage = view.stages[index];
+  if (!stage) return <div className="card pad">مرحله‌ای تعریف نشده است.</div>;
+  function update(transform: (current: JourneyState) => JourneyState) {
+    try { const next = transform(journeyRepository.read()); journeyRepository.write(next); queryClient.setQueryData(JOURNEY_QUERY_KEY, next); setSelected(index); toast.success("وضعیت به‌روز شد."); }
+    catch (error) { toast.error(error instanceof Error ? error.message : "ذخیره اطلاعات ناموفق بود."); }
+  }
+  return <div className="journey-page"><header className="journey-page-head"><div><span className="overline">هوژان / فضای یادگیری</span><h1>مسیر من</h1><p>{view.path.title} · مسیر آزمایشی یادگیری</p></div><span className="journey-page-pill"><Compass size={16} aria-hidden="true" /> مسیر شخصی یادگیری</span></header>
+    <JourneyHero person={person} accountName={accountName ?? person.name} view={view} resume={() => { setSelected(view.activeIndex); detail.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }} />
+    <JourneyMap view={view} selected={index} select={setSelected} />
+    <div className="journey-detail-grid" id="journey-tasks" ref={detail}><StageDetails stage={stage} state={state} person={person} docs={catalog.data} index={index} length={view.stages.length} select={setSelected} update={update} /><JourneySidebar person={person} view={view} /></div>
+  </div>;
+}
