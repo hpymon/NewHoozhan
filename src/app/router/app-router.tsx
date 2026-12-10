@@ -79,6 +79,7 @@ export function AppRouter() {
     <Route element={<RequireWorkspace />}>
       <Route index element={<HomeRedirect />} />
       <Route path=":page" element={<RolePage />} />
+      <Route path="chat/:conversationId" element={<RolePage />} />
       <Route path="*" element={<HomeRedirect />} />
     </Route>
   </Routes>;

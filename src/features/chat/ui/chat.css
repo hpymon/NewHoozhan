@@ -50,3 +50,30 @@
   .chat-panel { gap: 8px; }
   .chat-heading h1 { font-size: 25px; }
 }
+
+/* Chat-owned field styles: do not depend on the knowledge-library page stylesheet. */
+.chat-page .knowledge-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.chat-page .knowledge-full { grid-column: 1 / -1; }
+.chat-page .knowledge-field, .chat-document-dialog .knowledge-field { display: grid; gap: 5px; min-width: 0; font-size: 12px; font-weight: 700; }
+.chat-page .knowledge-field select, .chat-page .knowledge-field input, .chat-document-dialog .knowledge-field input { width: 100%; min-width: 0; min-height: 39px; padding: 8px 11px; border: 1px solid #dbe5ef; border-radius: 10px; color: var(--ink); background: #fff; font: inherit; font-size: 13px; }
+.chat-page .knowledge-field :is(select, input):focus-visible, .chat-document-dialog .knowledge-field input:focus-visible { outline: 2px solid #087c78; outline-offset: 2px; }
+.chat-page .knowledge-field select:disabled { opacity: .6; cursor: not-allowed; }
+.chat-document-dialog .knowledge-picker-list { display: grid; gap: 8px; max-height: min(45vh, 360px); overflow-y: auto; min-width: 0; padding: 2px; }
+.chat-document-dialog .knowledge-picker-row { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 10px; border: 1px solid #dfe9f3; border-radius: 12px; background: #fff; cursor: pointer; }
+.chat-document-dialog .knowledge-picker-row:hover { border-color: #88d4c9; background: #f5fffc; }
+.chat-document-dialog .knowledge-picker-row input[type="checkbox"] { flex: none; width: 16px; height: 16px; accent-color: #087c78; }
+.chat-document-dialog .knowledge-file { width: 34px; height: 38px; display: grid; place-items: center; flex: none; border-radius: 10px; background: #e5f6f1; color: #087976; }
+.chat-document-dialog .knowledge-picker-copy { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.chat-document-dialog .knowledge-picker-copy strong { font-size: 13px; }
+.chat-document-dialog .knowledge-picker-copy small { color: var(--muted); font-size: 11px; }
+.chat-document-dialog .knowledge-form-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chat-page .knowledge-error, .chat-document-dialog .knowledge-error { color: #a32d43; font-size: 12px; overflow-wrap: anywhere; }
+.chat-recent-list { display: grid; gap: 7px; max-height: 350px; overflow-y: auto; }
+.chat-recent-item { display: flex; width: 100%; min-width: 0; align-items: center; gap: 9px; text-align: right; padding: 10px; border: 1px solid #e4ebf3; border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; }
+.chat-recent-item:hover, .chat-recent-item.is-active { border-color: #88d4c9; background: #f5fffc; }
+.chat-recent-item:focus-visible { outline: 2px solid #087c78; outline-offset: 2px; }
+.chat-recent-item:disabled { opacity: .6; cursor: not-allowed; }
+.chat-recent-copy { display: grid; flex: 1; min-width: 0; gap: 3px; }
+.chat-recent-copy strong { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-recent-copy small { font-size: 11px; color: var(--muted); }
+@media (max-width: 900px) { .chat-columns { grid-template-columns: minmax(0, 1fr); } .chat-heading { flex-wrap: wrap; } }

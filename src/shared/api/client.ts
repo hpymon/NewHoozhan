@@ -6,13 +6,16 @@ export const apiClient = axios.create({
   baseURL: env.VITE_API_BASE_URL,
   timeout: 15_000,
   withCredentials: false,
-  headers: { Accept: "application/json" },
+  headers: { Accept: "application/json", "X-Organization-ID": "1" },
 });
 apiClient.interceptors.request.use((config) => {
+  config.headers.set("X-Organization-ID", "1");
   const token = useAuthStore.getState().session?.token;
-  if (token && config.url !== "/v1/auth/login" && !config.headers.has("Authorization")) {
-    config.headers.set("Authorization", `Bearer ${token}`);
-  }
+  // Login has no token yet; logout passes its captured token explicitly because
+  // the local session is cleared before the logout request is sent.
+  if (config.url === "/v1/auth/login" || config.url === "/v1/auth/logout") return config;
+  if (token) config.headers.set("Authorization", `Bearer ${token}`);
+  else config.headers.delete("Authorization");
   return config;
 });
 apiClient.interceptors.response.use((response) => response, (error: unknown) => {
