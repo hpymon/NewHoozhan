@@ -99,7 +99,7 @@ export function parseAiConversationList(response: unknown): AiConversationSummar
 }
 
 export async function fetchAiConversations(signal?: AbortSignal): Promise<AiConversationSummary[]> {
-  const { data } = await apiClient.get<unknown>("/v1/ai/conversations", { signal });
+  const { data } = await apiClient.get<unknown>("/v1/ai/conversations", { ...(signal ? { signal } : {}) });
   return parseAiConversationList(data);
 }
 
@@ -111,7 +111,7 @@ export async function fetchAiConversation(id: string, signal?: AbortSignal): Pro
   const seenCursors = new Set<number>();
   while (true) {
     const { data } = await apiClient.get<unknown>(`/v1/ai/conversations/${encodeURIComponent(id)}/messages`, {
-      signal,
+      ...(signal ? { signal } : {}),
       params: { limit: 100, after_sequence: afterSequence },
     });
     collected.push(...parseConversationMessages(data));
@@ -169,7 +169,7 @@ export async function streamAiMessage(id: string, message: string, onEvent: (eve
   const base = env.VITE_API_BASE_URL.replace(/\/$/, "");
   const url = `${base}/v1/ai/conversations/${encodeURIComponent(id)}/messages/stream`;
   const response = await fetch(url, {
-    method: "POST", signal,
+    method: "POST", ...(signal ? { signal } : {}),
     headers: { ...authenticatedHeaders, "Content-Type": "application/json", Accept: "text/event-stream" },
     body: JSON.stringify({ question: message }),
   });

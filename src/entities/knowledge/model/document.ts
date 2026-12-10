@@ -2,9 +2,11 @@ export interface DocumentVersion {
   v: string; status: "published" | "pending" | "archived" | "rejected";
   date: string; note: string; content: string; filename?: string; reviewNote?: string; reviewedBy?: string; reviewDate?: string; relatedSources?: { id: string; version: string }[];
 }
+export type RagStatus = "ready" | "pending" | "failed";
 export interface KnowledgeDocument {
   id: string; title: string; product: string; tags: string[];
   uploader: string; kind: string; versions: DocumentVersion[];
+  createdById?: string; folderId?: string; description?: string; ragStatus?: RagStatus;
 }
 export function getPublished(doc: KnowledgeDocument): DocumentVersion | undefined {
   let latest: DocumentVersion | undefined;

@@ -1,6 +1,6 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, CircleAlert, ChevronLeft, ChevronRight, Clock3, FileText, FolderOpen, Plus, Search, Trash2 } from "lucide-react";
+import { CheckCircle2, CircleAlert, ChevronLeft, ChevronRight, Clock3, FileText, FolderOpen, Plus, Search, Trash2, BookOpen, ShieldCheck } from "lucide-react";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 import { toApiError } from "@/shared/api/client";
@@ -26,7 +26,7 @@ function subscribeHeight(listener: () => void) { const query = window.matchMedia
 function getTall() { return window.matchMedia(tallQuery).matches; }
 function AddDocument({ lookups }: { lookups: CatalogLookups }) {
   const [open, setOpen] = useState(false);
-  return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button variant="primary"><Plus size={19} aria-hidden="true" /> افزودن سند</Button></DialogTrigger><DialogContent title="افزودن سند"><DocumentForm repository={knowledgeRepository} lookups={lookups} onDone={() => setOpen(false)} onCancel={() => setOpen(false)} /></DialogContent></Dialog>;
+  return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button variant="primary"><Plus size={19} aria-hidden="true" /> افزودن سند</Button></DialogTrigger><DialogContent title="افزودن سند" description="فایل و مشخصات سند جدید را وارد کنید."><DocumentForm repository={knowledgeRepository} lookups={lookups} onDone={() => setOpen(false)} onCancel={() => setOpen(false)} /></DialogContent></Dialog>;
 }
 export function KnowledgePage() {
   const [filters, setFilters] = useState<DocumentFilters>(emptyFilters);
@@ -84,6 +84,8 @@ export function KnowledgePage() {
   const view = { ...pageDocuments(filterProcessingStatus(filterDocuments(filterFolder(docs, selectedFolder), { ...filters, product: "all", status: "all" }), filters.status), page, pageSize), lookups: folderLookups(folders) };
   const total = docs.length;
   const counts = countProcessingStatuses(docs);
+  const published = docs.filter(doc => doc.versions.some(version => version.status === "published")).length;
+  const pending = docs.filter(doc => doc.versions.some(version => version.status === "pending")).length;
   return <div className="knowledge-page">
     <header className="knowledge-heading"><div><h1 ref={headingRef} tabIndex={-1}>مستندات سازمانی</h1></div><AddDocument lookups={view.lookups} /></header>
     <section className="knowledge-stats" aria-label="خلاصه کتابخانه">{([{ icon: CheckCircle2, label: ragStatusLabels.ready, value: counts.ready, tone: "teal" }, { icon: Clock3, label: ragStatusLabels.pending, value: counts.pending, tone: "gold" }, { icon: CircleAlert, label: ragStatusLabels.failed, value: counts.failed, tone: "red" }]).map(({ icon: Icon, label, value, tone }) => <div key={label} className="card knowledge-stat"><div><strong>{formatNumber(value)}</strong><p>{label}</p></div><span className={`icon-bg knowledge-${tone}`}><Icon size={25} aria-hidden="true" /></span></div>)}</section>

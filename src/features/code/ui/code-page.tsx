@@ -78,7 +78,7 @@ export function CodePage() {
     </section>
     {draft.mode === "chat" ? <div className="code-chat-fullwidth"><ChatDraftPage embedded /></div>
       : <section className="card capture-panel code-fullwidth-panel" key={`file-${resetKey}`}>
-        <FileMode draft={draft} update={setDraft} busy={busy} note={fileNote} setNote={setFileNote} actionLabel="افزودن اطلاعات فایل" />
+        <FileMode draft={draft} update={setDraft} busy={busy} note={fileNote} setNote={setFileNote} />
         {save.error && <p className="knowledge-error" role="alert">{save.error.message}</p>}
       </section>}
   </div>;
