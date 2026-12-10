@@ -1,0 +1,181 @@
+/* Local to the profile logout action and its confirmation portal. */
+.profile-logout-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 4px 5px 4px 18px;
+  border: 1px solid #efc4d0;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fff8fa 4%, #fce4eb 100%);
+  color: #8e233e;
+  box-shadow: inset 0 1px 2px #fff, 0 4px 12px #a9395410;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+  text-align: center;
+}
+.profile-logout-trigger-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff9fb, #f7ceda);
+  color: #b32d4c;
+  box-shadow: inset 0 1px 2px #fff, 0 3px 7px #a4314d24;
+}
+.profile-logout-trigger-icon svg,
+.profile-logout-confirmation-icon svg { transform: scaleX(-1); }
+.profile-logout-trigger:focus-visible {
+  outline: 3px solid #b43e53;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-logout-trigger:hover {
+    border-color: #eca9be;
+    background: linear-gradient(145deg, #fff0f5, #f9ccda);
+    box-shadow: inset 0 1px 2px #fff, 0 0 0 5px #fce7ee, 0 0 0 10px #fce7ee66, 0 8px 20px #bb426b24;
+  }
+  .profile-logout-trigger:hover .profile-logout-trigger-icon {
+    background: linear-gradient(145deg, #ffeef4, #f6b9cd);
+    box-shadow: inset 0 1px 2px #fff, 0 4px 10px #a4314d29;
+  }
+}
+.profile-logout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 52;
+  background: rgb(23 36 66 / 27%);
+  backdrop-filter: blur(1px);
+}
+.profile-logout-confirmation {
+  position: fixed;
+  z-index: 53;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 39px 20px 25px;
+  border: 1px solid #fff;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 22px 56px rgb(30 41 65 / 26%);
+  color: var(--ink);
+  text-align: center;
+}
+.profile-logout-close {
+  position: absolute;
+  top: 11px;
+  right: 13px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #758295;
+}
+.profile-logout-close:hover { background: #f0f2f6; color: #34465a; }
+.profile-logout-confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #fceef2;
+}
+.profile-logout-confirmation-icon > span {
+  display: grid;
+  place-items: center;
+  width: 79px;
+  height: 79px;
+  border-radius: 50%;
+  background: #f9d8e1;
+  color: #ba3150;
+}
+.profile-logout-title {
+  margin: 0;
+  color: #172942;
+  font-size: 21px;
+  font-weight: 850;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.profile-logout-description {
+  margin: 13px 0 0;
+  color: #66758a;
+  font-size: 13px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.profile-logout-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 28px;
+}
+.profile-logout-confirm,
+.profile-logout-cancel {
+  min-height: 49px;
+  padding: 9px 8px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+.profile-logout-confirm {
+  border-color: #ad2f49;
+  background: linear-gradient(120deg, #a92340, #b83250);
+  color: #fff;
+}
+.profile-logout-confirm:hover { background: #98243d; border-color: #98243d; }
+.profile-logout-cancel { background: #f0f1f5; color: #405066; }
+.profile-logout-cancel:hover { background: #e6e9ef; }
+.profile-logout-confirmation button:focus-visible {
+  outline: 3px solid #b43e53;
+  outline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .profile-logout-confirmation { padding: 36px 15px 18px; border-radius: 21px; }
+  .profile-logout-confirmation-icon { width: 86px; height: 86px; margin-bottom: 12px; }
+  .profile-logout-confirmation-icon > span { width: 66px; height: 66px; }
+  .profile-logout-title { font-size: 18px; }
+  .profile-logout-description { margin-top: 9px; }
+  .profile-logout-actions { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .profile-logout-trigger {
+    transition: transform 180ms ease, box-shadow 230ms ease, background 180ms ease, border-color 180ms ease;
+  }
+  .profile-logout-trigger-icon { transition: transform 200ms ease, box-shadow 230ms ease; }
+  .profile-logout-trigger-icon svg { transition: transform 200ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .profile-logout-trigger:hover { transform: translateY(-2px) scale(1.025); }
+    .profile-logout-trigger:hover .profile-logout-trigger-icon { transform: scale(1.07); }
+    .profile-logout-trigger:hover .profile-logout-trigger-icon svg { transform: translateX(-2px) scaleX(-1); }
+  }
+  .profile-logout-trigger:active { transform: scale(.98); }
+  .profile-logout-overlay[data-state="open"] { animation: profile-logout-overlay-enter 160ms ease-out both; }
+  .profile-logout-confirmation[data-state="open"] { animation: profile-logout-confirmation-enter 200ms cubic-bezier(.2,.7,.2,1) both; }
+  .profile-logout-confirm, .profile-logout-cancel, .profile-logout-close { transition: background 150ms ease, border-color 150ms ease; }
+  @keyframes profile-logout-overlay-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes profile-logout-confirmation-enter {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 7px)) scale(.97); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+}

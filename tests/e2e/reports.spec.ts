@@ -4,7 +4,7 @@ import { demoSeed } from "@/features/dashboard/model/demo-data";
 const row = (page: Page) => page.locator(".report-table tbody tr").filter({ hasText: demoSeed.documents.find((doc) => doc.id === "d1")?.title ?? "d1" });
 const metric = (page: Page, index: number) => page.locator(".report-kpi").nth(index).locator("strong");
 const fa = (n: number) => new Intl.NumberFormat("fa-IR").format(n);
-const title = "گزارش کیفیت دانش";
+const title = "گزارش کیفیت پاسخ‌ها";
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/reports");
   await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();

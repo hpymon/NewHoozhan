@@ -4,7 +4,7 @@ const summary = (page: Page) => page.getByRole("region", { name: "وضعیت ن�
 const history = (page: Page) => page.getByRole("region", { name: "تاریخچه اسناد" });
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/lifecycle");
-  await expect(page.getByRole("heading", { name: "نسخه‌ها و تغییرات دانش", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "تاریخچه مستندات", exact: true })).toBeVisible();
 });
 test("lifecycle uses the shared catalog and exposes exact active and pending revisions", async ({ page }) => {
   await expect(summary(page).locator(".lifecycle-stat")).toHaveCount(3);

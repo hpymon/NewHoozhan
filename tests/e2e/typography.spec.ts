@@ -24,7 +24,7 @@ test("Persian UI loads its own variable font and technical code remains monospac
   await expect(page.getByRole("dialog")).toHaveCSS("font-family", persianFont);
   await page.keyboard.press("Escape");
   await gotoWorkspace(page, "/code");
-  await expect(page.getByRole("heading", { name: "هوش سورس‌کد", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "پرسش از سورس کد", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "نمایش جزئیات فنی" }).click();
   await expect(page.locator(".code-sample")).toHaveCSS("font-family", /monospace/);
   await expect(page.locator(".code-source-meta")).toHaveCSS("font-family", /monospace/);

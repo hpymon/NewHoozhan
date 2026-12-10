@@ -19,7 +19,7 @@ export function LifecyclePage() {
   if (query.isError || !query.data) return <ErrorState onRetry={() => { void query.refetch(); }} />;
   const { counts, rows } = buildLifecycle(query.data);
   return <div className="lifecycle-page">
-    <header className="lifecycle-heading"><div><h1>نسخه‌ها و تغییرات دانش</h1><p className="mini">وضعیت هر سند و تفاوت نسخه فعال با نسخه در انتظار را به‌سادگی ببین.</p></div><span className="pill lifecycle-blue">مشاهده نسخه‌ها</span></header>
+    <header className="lifecycle-heading"><div><h1>تاریخچه مستندات</h1><p className="mini">وضعیت هر سند و تفاوت نسخه فعال با نسخه در انتظار را به‌سادگی ببین.</p></div><span className="pill lifecycle-blue">مشاهده نسخه‌ها</span></header>
     <section className="lifecycle-stats" aria-label="وضعیت نسخه‌ها">
       <Stat label="اسناد دارای نسخه فعال" value={counts.active} icon={CheckCircle2} tone="teal" />
       <Stat label="نسخه در انتظار مدیر" value={counts.pending} icon={Clock3} tone="gold" />

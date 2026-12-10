@@ -24,7 +24,7 @@ async function selectReference(page: Page, title: string) {
 }
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/team-qa");
-  await expect(page.getByRole("heading", { name: "پل دانش", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "تعامل درون سازمانی", exact: true })).toBeVisible();
 });
 test("new question enters the correct inbox and filters follow the selected demo account", async ({ page }) => {
   await expect(page.getByText("هنوز پرسشی در این بخش نیست.")).toBeVisible();
@@ -44,12 +44,12 @@ test("new question enters the correct inbox and filters follow the selected demo
   await expect(page.getByRole("button", { name: "ثبت پاسخ", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "اعلان‌ها" }).click();
   await expect(page.getByRole("dialog")).toContainText("۱ پرسش دریافتی در انتظار پاسخ");
-  await page.getByRole("link", { name: "صندوق پرسش‌های پل دانش" }).click();
+  await page.getByRole("link", { name: "صندوق پرسش‌های تعامل درون سازمانی" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 test("question and response preserve exact sources and conversion submits a pending document", async ({ page }) => {
   await openQuestion(page); await selectReference(page, "راهنمای ثبت حادثه خسارت");
-  await page.getByRole("dialog", { name: "پل دانش" }).getByRole("button", { name: "ارسال به تیم" }).click();
+  await page.getByRole("dialog", { name: "تعامل درون سازمانی" }).getByRole("button", { name: "ارسال به تیم" }).click();
   await expect(page.getByRole("heading", { name: sample })).toBeVisible();
   await page.getByRole("button", { name: /راهنمای ثبت حادثه خسارت.*v1.0/ }).click();
   await expect(page.getByRole("dialog")).toContainText("نسخه پایه");
@@ -75,7 +75,7 @@ test("question and response preserve exact sources and conversion submits a pend
   await expect(page.getByRole("button", { name: "تبدیل به سند دانش" })).toHaveCount(0);
   await page.getByRole("button", { name: "تأیید و بستن" }).click();
   await expect(page.locator(".bridge-question").getByText("بسته شده", { exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "کتابخانه دانش", exact: true }).click();
+  await page.getByRole("link", { name: "مستندات سازمانی", exact: true }).click();
   await expect(page.getByRole("button", { name: `جزئیات پرسش تیمی: ${sample}` })).toBeVisible();
   await page.getByRole("button", { name: `جزئیات پرسش تیمی: ${sample}` }).click();
   await page.getByRole("button", { name: "مشاهده نسخه 1.0" }).click();
@@ -94,7 +94,7 @@ test("chat escalation appears in bridge and local dashboard counts remain synchr
   await user(page).selectOption("p7");
   await page.getByRole("link", { name: "صفحه اصلی هوژان", exact: true }).click();
   await expect(page.locator(".bridge-line").filter({ hasText: "پرسش‌های دریافتیِ باز" })).toContainText("۱");
-  await page.getByRole("link", { name: "پل دانش", exact: true }).click();
+  await page.getByRole("link", { name: "تعامل درون سازمانی", exact: true }).click();
   await expect(page.getByRole("heading", { name: "xyzzy_98765" })).toBeVisible();
 });
 for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {

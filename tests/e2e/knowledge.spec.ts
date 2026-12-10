@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/docs");
-  await expect(page.getByRole("heading", { name: "کتابخانه دانش", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مستندات سازمانی", exact: true })).toBeVisible();
 });
 
 test("search, filters, empty state and reset", async ({ page }) => {
@@ -92,7 +92,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900
     page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize(viewport);
     await reloadWorkspace(page);
-    await expect(page.getByRole("heading", { name: "کتابخانه دانش", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "مستندات سازمانی", exact: true })).toBeVisible();
     await expect(page.locator("tbody tr").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await expect(page.getByRole("button", { name: "بعدی" })).toBeEnabled();

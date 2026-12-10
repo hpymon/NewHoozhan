@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/");
   await switchRole(page, "نیروی جدید");
   await expect(page).toHaveURL(/\/onboard$/);
-  await expect(page.getByRole("heading", { name: "مسیر من", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مسیر یادگیری من", exact: true })).toBeVisible();
 });
 test("progress uses assigned tasks, including mentor activities, and survives reload", async ({ page }) => {
   const progress = page.getByRole("progressbar", { name: "پیشرفت مسیر یادگیری" });
@@ -62,7 +62,7 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900
   test(`onboarding desktop ${viewport.width}x${viewport.height}: no horizontal overflow`, async ({ page }) => {
     const errors: string[] = []; page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize(viewport); await reloadWorkspace(page);
-    await expect(page.getByRole("heading", { name: "مسیر من", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "مسیر یادگیری من", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
   });
