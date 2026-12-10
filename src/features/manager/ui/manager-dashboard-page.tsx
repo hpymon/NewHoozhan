@@ -6,11 +6,9 @@ import { Link } from "react-router";
 import { getPublished, type DocumentVersion, type KnowledgeDocument } from "@/entities/knowledge/model/document";
 import { demoKnowledgeRepository } from "@/features/knowledge/api/knowledge-repository";
 import { CATALOG_SNAPSHOT_KEY } from "@/features/knowledge/ui/source-reference-links";
-import { JOURNEY_QUERY_KEY, journeyRepository } from "@/features/onboarding/model/onboarding";
-import { managedReportPeople } from "@/features/progress-reports/model/progress-report";
+import { managerSnapshot, useOnboardingScope } from "@/features/onboarding/api/onboarding-api";
 import { ReportMetric } from "@/features/reports/ui/report-primitives";
-import { demoPeople } from "@/features/session/model/demo-people";
-import { initials, selectPerson } from "@/features/session/model/roles";
+import { initials } from "@/features/session/model/roles";
 import { formatNumber as fmt } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/shared/ui/dialog";
@@ -62,26 +60,25 @@ function PendingPreview({ doc, version }: { doc: KnowledgeDocument; version: Doc
 
 export function ManagerDashboardPage() {
   const userName = useAuthStore((state) => state.session?.user.name);
-  const journey = useQuery({ queryKey: JOURNEY_QUERY_KEY, queryFn: () => journeyRepository.read() });
+  const {org,key}=useOnboardingScope();
+  const journey=useQuery({queryKey:[...key,"manager"],queryFn:()=>managerSnapshot(org)});
   const catalog = useQuery({ queryKey: CATALOG_SNAPSHOT_KEY, queryFn: () => demoKnowledgeRepository.list() });
   const limit = useSyncExternalStore(subscribeHeight, visibleRows, serverRows);
   if (journey.isError || catalog.isError) return <ErrorState onRetry={() => { void journey.refetch(); void catalog.refetch(); }} />;
   if (journey.isPending || catalog.isPending || !journey.data || !catalog.data) return <LoadingState />;
-  // V24 demo manager sees all sample people and documents. The future PHP API must enforce actual scope.
-  const manager = selectPerson(demoPeople, "manager");
-  const { metrics, paths, pending, people } = buildManagerDashboard(journey.data, managedReportPeople(demoPeople, manager), catalog.data);
+  const { metrics, paths, pending, people } = buildManagerDashboard(journey.data.state, journey.data.people, catalog.data);
   const name = userName?.trim().split(/\s+/)[0] ?? "مدیر تیم";
   return <div className="manager-workspace">
     <section className="manager-command" aria-label="مرکز فرماندهی رشد تیم">
       <div className="manager-command-copy"><div className="manager-kicker"><Compass size={17} aria-hidden="true"/> مرکز فرماندهی رشد تیم</div><h1>سلام {name}، <span className="manager-title-highlight">آینده تیم از تصمیم‌های امروز تو شکل می‌گیرد.</span></h1><p className="manager-command-description">مسیر رشد نیروها، دانش به‌روز و آمادگی تیم را در یک نگاه مدیریت کن.</p><div className="manager-actions"><Link className="btn primary" to="/paths"><Compass size={17} aria-hidden="true"/> طراحی مسیرهای شغلی</Link><Link className="btn secondary" to="/manager-reports"><ChartNoAxesCombined size={17} aria-hidden="true"/> تحلیل پیشرفت نیروها</Link></div></div>
       <CompletionRadar done={metrics.done} total={metrics.total} rate={metrics.rate}/>
     </section>
-    <section className="manager-kpis" aria-label="شاخص‌های مدیریت"><ReportMetric label="مسیرهای شغلی" value={fmt(metrics.pathCount)} icon={Compass} tone="purple"/><ReportMetric label="نیروهای جدید" value={fmt(metrics.peopleCount)} icon={Users} tone="blue"/><ReportMetric label="مسیر تکمیل‌شده" value={fmt(metrics.completedJourneys)} icon={Award} tone="teal"/><ReportMetric label="نسخه نیازمند تصمیم" value={fmt(metrics.pendingCount)} icon={Clock3} tone="gold"/></section>
+    <section className="manager-kpis" aria-label="شاخص‌های مدیریت"><ReportMetric label="مسیرهای شغلی" value={fmt(metrics.pathCount)} icon={Compass} tone="purple"/><ReportMetric label="نیروهای جدید" value={fmt(metrics.peopleCount)} icon={Users} tone="blue"/><ReportMetric label="مسیر تکمیل‌شده" value={fmt(metrics.completedJourneys)} icon={Award} tone="teal"/><ReportMetric label="نسخه نیازمند تصمیم (نمونه)" value={fmt(metrics.pendingCount)} icon={Clock3} tone="gold"/></section>
     <div className="manager-panels">
       <section className="card manager-panel" aria-label="مسیر شغلی"><header className="manager-panel-head"><div><span className="overline">طراحی رشد</span><h2>مسیر شغلی</h2></div><Link className="btn ghost sm" to="/paths">همه مسیرها</Link></header><div className="manager-panel-list">
         {paths.length ? paths.slice(0,limit).map(path => <div className="manager-list-row" key={path.id}><span className="manager-row-icon manager-row-purple"><Layers size={17} aria-hidden="true"/></span><div className="grow"><strong className="manager-row-title" title={path.job}>{path.job}</strong><small className="manager-row-meta">{fmt(path.stageCount)} ایستگاه · {fmt(path.taskCount)} تسک</small></div><Link className="btn secondary sm manager-row-action" aria-label={`تنظیم ${path.job}`} to={`/paths?${new URLSearchParams({ job: path.job }).toString()}`}>تنظیم</Link></div>) : <p className="manager-empty">مسیر شغلی تعریف نشده است.</p>}
       </div></section>
-      <section className="card manager-panel" aria-label="صندوق تصمیم مدیر"><header className="manager-panel-head"><div><span className="overline">کیفیت دانش</span><h2>صندوق تصمیم مدیر</h2></div><Link className="btn ghost sm" to="/approvals">بررسی همه</Link></header><div className="manager-panel-list">
+      <section className="card manager-panel" aria-label="صندوق تصمیم مدیر"><header className="manager-panel-head"><div><span className="overline">کیفیت دانش · داده نمونه</span><h2>صندوق تصمیم مدیر</h2></div><Link className="btn ghost sm" to="/approvals">بررسی همه</Link></header><div className="manager-panel-list">
         {pending.length ? pending.slice(0,limit).map(({doc,version}) => <div className="manager-list-row" key={doc.id}><span className="manager-row-icon manager-row-gold"><FileText size={17} aria-hidden="true"/></span><div className="grow"><strong className="manager-row-title" title={doc.title}>{doc.title}</strong><small className="manager-row-meta">نسخه <bdi>v{version.v}</bdi> · <bdi>{doc.product}</bdi></small></div><PendingPreview doc={doc} version={version}/></div>) : <p className="manager-empty">همه نسخه‌ها بررسی شده‌اند.</p>}
       </div></section>
       <section className="card manager-panel manager-team-panel" aria-label="پیشرفت نیروها"><header className="manager-panel-head"><div><span className="overline">همراهی و رشد</span><h2>پیشرفت نیروها</h2></div><Link className="btn ghost sm" to="/manager-reports">گزارش</Link></header><div className="manager-panel-list">
