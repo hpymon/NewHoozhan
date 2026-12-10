@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { dismissWelcomeTour } from "./authenticated-workspace";
 const user = { id: 1, name: "کاربر آزمایشی", is_active: true };
 const org = (role: string, id = 2) => ({ id, name: `سازمان ${id}`, is_active: true, pivot: { is_active: true, role } });
 async function mockLogin(page: Page, organizations: unknown[]) {
@@ -34,6 +35,7 @@ for (const entry of cases) test(`${entry.role}: correct dashboard, exact sidebar
   await mockLogin(page, [org(entry.role)]);
   await page.goto("/login"); await fillLogin(page);
   await expect(page).toHaveURL(new RegExp(`${entry.home}$`));
+  await dismissWelcomeTour(page);
   if (testInfo.project.name === "mobile") await page.getByRole("button", { name: "باز کردن منو" }).click();
   const nav = page.getByRole("navigation", { name: "منوی اصلی" });
   await expect(nav.getByRole("link")).toHaveText(entry.menu);
@@ -63,6 +65,7 @@ test("logout revokes the token and removes workspace access", async ({ page }) =
   });
   await page.goto("/login"); await fillLogin(page);
   await expect(page).toHaveURL(/\/dashboard$/);
+  await dismissWelcomeTour(page);
   await expect(page.getByRole("link", { name: "حساب سازمانی" })).toHaveCount(0);
   await visitInsideApp(page, "/docs");
   await expect(page).toHaveURL(/\/docs$/);
@@ -112,6 +115,7 @@ test("organization selection uses that organization's role", async ({ page }) =>
   await select.selectOption("3");
   await page.getByRole("button", { name: "ادامه به داشبورد" }).click();
   await expect(page).toHaveURL(/\/onboard$/);
+  await dismissWelcomeTour(page);
   await visitInsideApp(page, "/manager"); await expect(page).toHaveURL(/\/onboard$/);
   await page.getByRole("button", { name: "مشاهده پروفایل من" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "تغییر سازمان" }).click();
@@ -119,6 +123,9 @@ test("organization selection uses that organization's role", async ({ page }) =>
   await page.getByRole("combobox", { name: "تغییر سازمان" }).selectOption("2");
   await page.getByRole("button", { name: "انتخاب سازمان" }).click();
   await expect(page).toHaveURL(/\/manager$/);
+  await expect(page.getByTestId("welcome-tour")).toBeVisible();
+  await expect(page.getByTestId("welcome-tour-slide")).toHaveAttribute("data-slide-id", "docs");
+  await dismissWelcomeTour(page);
 });
 for (const role of ["admin", "team_manager", "manager", "unknown", ""]) test(`unsupported role (${role || "empty"}) cannot enter`, async ({ page }) => {
   await mockLogin(page, [org(role)]);

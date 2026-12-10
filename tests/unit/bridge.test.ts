@@ -62,7 +62,7 @@ describe("V24 Knowledge Bridge", () => {
     expect((await knowledge.list()).filter((item) => item.title.startsWith("پرسش تیمی:"))).toHaveLength(1);
     expect((await chat.read()).teamQuestions[0]?.status).toBe("closed");
   });
-  it("filters only the selected team's received, sent and open questions", () => {
+  it("shows all questions while sent and received stay team-specific", () => {
     const base = { product: "CLC", question: "نمونه", questionSources: [], date };
     const records: TeamQuestion[] = [
       { ...base, id: "a", from: "Analysis", to: "Core", status: "open" },
@@ -70,11 +70,14 @@ describe("V24 Knowledge Bridge", () => {
       { ...base, id: "c", from: "Analysis", to: "QA", status: "closed", answer: "پاسخ", answerDate: date, answerSources: [] },
     ];
     const all = bridgeView(records, "Core", "all");
-    expect(all.shown.map((item) => item.id)).toEqual(["a", "b"]);
-    expect(all.counts).toEqual({ open: 1, answered: 1, closed: 0 });
+    expect(all.shown.map((item) => item.id)).toEqual(["a", "b", "c"]);
+    expect(all.counts).toEqual({ open: 1, answered: 1, closed: 1 });
     expect(bridgeView(records, "Core", "received").shown.map((item) => item.id)).toEqual(["a"]);
     expect(bridgeView(records, "Core", "sent").shown.map((item) => item.id)).toEqual(["b"]);
     expect(bridgeView(records, "Core", "open").shown.map((item) => item.id)).toEqual(["a"]);
-    expect(bridgeView(records, "QA", "open").shown).toEqual([]);
+    expect(bridgeView(records, "QA", "open").shown.map((item) => item.id)).toEqual(["a"]);
+    expect(bridgeView(records, "Other", "all").shown.map((item) => item.id)).toEqual(["a", "b", "c"]);
+    expect(bridgeView(records, "Other", "received").shown).toEqual([]);
+    expect(bridgeView(records, "Core", "received").counts).toEqual(all.counts);
   });
 });

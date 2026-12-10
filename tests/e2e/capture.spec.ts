@@ -42,10 +42,8 @@ test("file mode records filename only and needs manual solution", async ({ page 
 for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
   test(`capture desktop ${viewport.width}x${viewport.height}: no horizontal overflow`, async ({ page }) => {
     const errors: string[] = []; page.on("pageerror", (error) => errors.push(error.message)); await page.setViewportSize(viewport); await reloadWorkspace(page); await expect(save(page)).toBeVisible();
-    const hero = page.locator(".capture-hero");
-    await expect(hero.getByRole("heading", { name: "تجربه را بگو؛ هوژان مرتبش می‌کند.", exact: true })).toBeVisible();
-    await expect(hero.getByText("کمترین ورود دستی", { exact: true })).toBeVisible();
-    expect(await hero.evaluate((element) => element.getBoundingClientRect().height)).toBeLessThanOrEqual(112);
+    await expect(page.locator(".capture-hero")).toHaveCount(0);
+    await expect(page.locator(".top-sub")).toHaveText("فضای هوشمند دانش، تعامل و یادگیری");
     for (const name of [/گفت‌وگو با هوژان/, /آپلود فایل/, /متن تسک \/ کامنت/]) { await page.getByRole("button", { name }).click(); expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true); }
     expect(errors).toEqual([]);
   });

@@ -11,5 +11,5 @@ export function ManagerProgressPage() {
   if (query.isError) return <ErrorState onRetry={() => { void query.refetch(); }} />;
   if (query.isPending || !query.data) return <LoadingState />;
   const manager = selectPerson(demoPeople, "manager");
-  return <ProgressReportWorkspace title="گزارش پیشرفت نیروها" people={managedReportPeople(demoPeople, manager)} state={query.data} />;
+  return <ProgressReportWorkspace title="پیشرفت نیروها" people={managedReportPeople(demoPeople, manager)} state={query.data} />;
 }

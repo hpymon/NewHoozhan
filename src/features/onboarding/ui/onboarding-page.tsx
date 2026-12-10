@@ -110,7 +110,7 @@ export function OnboardingPage() {
     try { const next = transform(journeyRepository.read()); journeyRepository.write(next); queryClient.setQueryData(JOURNEY_QUERY_KEY, next); setSelected(index); toast.success("وضعیت به‌روز شد."); }
     catch (error) { toast.error(error instanceof Error ? error.message : "ذخیره اطلاعات ناموفق بود."); }
   }
-  return <div className="journey-page"><header className="journey-page-head"><div><span className="overline">هوژان / فضای یادگیری</span><h1>مسیر یادگیری من</h1><p>{view.path.title} · مسیر آزمایشی یادگیری</p></div><span className="journey-page-pill"><Compass size={16} aria-hidden="true" /> مسیر شخصی یادگیری</span></header>
+  return <div className="journey-page"><header className="journey-page-head"><div><h1>مسیر یادگیری من</h1></div><span className="journey-page-pill"><Compass size={16} aria-hidden="true" /> مسیر شخصی یادگیری</span></header>
     <JourneyHero person={person} accountName={accountName ?? person.name} view={view} resume={() => { setSelected(view.activeIndex); detail.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }} />
     <JourneyMap view={view} selected={index} select={setSelected} />
     <div className="journey-detail-grid" id="journey-tasks" ref={detail}><StageDetails stage={stage} state={state} person={person} docs={catalog.data} index={index} length={view.stages.length} select={setSelected} update={update} /><JourneySidebar person={person} view={view} /></div>

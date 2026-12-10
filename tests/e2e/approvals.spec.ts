@@ -8,7 +8,7 @@ const standard = "استاندارد نوشتن دانش سازمانی";
 function review(page: Page, title: string) { return page.getByRole("button", { name: `بررسی نسخه ${title}`, exact: true }); }
 async function openQueue(page: Page) {
   await gotoWorkspace(page, "/approvals");
-  await expect(page.getByRole("heading", { name: "بررسی نسخه‌های جدید", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "بررسی نسخه‌ها", exact: true })).toBeVisible();
 }
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/"); await switchRole(page, "مدیر تیم");
