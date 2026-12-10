@@ -60,3 +60,43 @@
 .code-page .code-chat-fullwidth .chat-page { width: 100%; max-width: none; margin: 0; }
 .code-page .code-chat-fullwidth .chat-columns { width: 100%; min-width: 0; }
 .code-page .code-chat-fullwidth .chat-panel { min-width: 0; }
+
+/* The documents tab reuses the complete /docs module, without a nested card shell. */
+.code-page .code-fullwidth-panel { width: 100%; max-width: none; min-width: 0; }
+.code-page .code-fullwidth-panel .knowledge-page { width: 100%; max-width: none; min-width: 0; }
+
+/* Standalone tab controls: do not depend on CSS loaded by Experience Capture. */
+.code-page .code-tab-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.code-page .code-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px 19px;
+  border: 2px solid #e4eaf3;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  text-align: right;
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.code-page .code-tab > span:last-child { min-width: 0; }
+.code-page .code-tab strong, .code-page .code-tab small { display: block; }
+.code-page .code-tab strong { font-size: 15px; }
+.code-page .code-tab small { margin-top: 5px; font-size: 12px; color: var(--muted); }
+.code-page .code-tab.active { border-color: #7255c3; background: #f7f4ff; }
+.code-page .code-tab:focus-visible { outline: 3px solid #7255c3; outline-offset: 3px; }
+.code-page .code-fullwidth-panel .knowledge-embedded { width: 100%; min-width: 0; }
+.code-page .code-fullwidth-panel .knowledge-embedded .knowledge-list { min-width: 0; overflow-x: auto; }
+@media (max-width: 700px) {
+  .code-page .code-tab-list { grid-template-columns: minmax(0, 1fr); }
+  .code-page .code-tab { padding: 13px; }
+}

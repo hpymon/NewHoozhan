@@ -28,7 +28,9 @@ function AddDocument({ lookups }: { lookups: CatalogLookups }) {
   const [open, setOpen] = useState(false);
   return <Dialog open={open} onOpenChange={setOpen}><DialogTrigger asChild><Button variant="primary"><Plus size={19} aria-hidden="true" /> افزودن سند</Button></DialogTrigger><DialogContent title="افزودن سند" description="فایل و مشخصات سند جدید را وارد کنید."><DocumentForm repository={knowledgeRepository} lookups={lookups} onDone={() => setOpen(false)} onCancel={() => setOpen(false)} /></DialogContent></Dialog>;
 }
-export function KnowledgePage() {
+// Shared catalog content: the /docs route and source-code upload tab use
+// the same report, upload dialog, table, filters and document actions.
+export function KnowledgeDocumentsPanel({ embedded = false }: { embedded?: boolean }) {
   const [filters, setFilters] = useState<DocumentFilters>(emptyFilters);
   const [page, setPage] = useState(0);
   const [deleteTarget, setDeleteTarget] = useState<KnowledgeDocument | null>(null);
@@ -86,11 +88,10 @@ export function KnowledgePage() {
   const counts = countProcessingStatuses(docs);
   const published = docs.filter(doc => doc.versions.some(version => version.status === "published")).length;
   const pending = docs.filter(doc => doc.versions.some(version => version.status === "pending")).length;
-  return <div className="knowledge-page">
-    <header className="knowledge-heading"><div><h1 ref={headingRef} tabIndex={-1}>مستندات سازمانی</h1></div><AddDocument lookups={view.lookups} /></header>
+  return <div className={`knowledge-page${embedded ? " knowledge-embedded" : ""}`}>
+    <header className="knowledge-heading"><div>{embedded ? <h2 ref={headingRef} tabIndex={-1}>اسناد و فایل‌ها</h2> : <h1 ref={headingRef} tabIndex={-1}>مستندات سازمانی</h1>}</div><AddDocument lookups={view.lookups} /></header>
     <section className="knowledge-stats" aria-label="خلاصه کتابخانه">{([{ icon: CheckCircle2, label: ragStatusLabels.ready, value: counts.ready, tone: "teal" }, { icon: Clock3, label: ragStatusLabels.pending, value: counts.pending, tone: "gold" }, { icon: CircleAlert, label: ragStatusLabels.failed, value: counts.failed, tone: "red" }]).map(({ icon: Icon, label, value, tone }) => <div key={label} className="card knowledge-stat"><div><strong>{formatNumber(value)}</strong><p>{label}</p></div><span className={`icon-bg knowledge-${tone}`}><Icon size={25} aria-hidden="true" /></span></div>)}</section>
-    <header className="knowledge-heading"><div><h1>مستندات سازمانی</h1></div><AddDocument lookups={view.lookups} /></header>
-    <section className="knowledge-banner" aria-label="خلاصه مستندات سازمانی"><div className="knowledge-banner-copy"><span className="knowledge-banner-icon"><BookOpen size={27} aria-hidden="true" /></span><div><h2>دانش معتبر، همیشه در دسترس</h2><p><ShieldCheck size={15} aria-hidden="true" /> فقط نسخه منتشرشده قابل استفاده در پاسخ است.</p><small>{knowledgeRepository.mode === "demo" ? "محیط نمونه · ذخیره محلی، بدون ارسال فایل به سرور" : "مستندات سازمانی · داده سرویس"}</small></div></div><div className="knowledge-metrics"><div><FolderOpen size={18} aria-hidden="true" /><strong>{formatNumber(total)}</strong><span>کل منابع</span></div><div><CheckCircle2 size={18} aria-hidden="true" /><strong>{formatNumber(published)}</strong><span>منتشرشده</span></div><div><Clock3 size={18} aria-hidden="true" /><strong>{formatNumber(pending)}</strong><span>در انتظار مدیر</span></div></div></section>
+    {!embedded && <section className="knowledge-banner" aria-label="خلاصه مستندات سازمانی"><div className="knowledge-banner-copy"><span className="knowledge-banner-icon"><BookOpen size={27} aria-hidden="true" /></span><div><h2>دانش معتبر، همیشه در دسترس</h2><p><ShieldCheck size={15} aria-hidden="true" /> فقط نسخه منتشرشده قابل استفاده در پاسخ است.</p><small>{knowledgeRepository.mode === "demo" ? "محیط نمونه · ذخیره محلی، بدون ارسال فایل به سرور" : "مستندات سازمانی · داده سرویس"}</small></div></div><div className="knowledge-metrics"><div><FolderOpen size={18} aria-hidden="true" /><strong>{formatNumber(total)}</strong><span>کل منابع</span></div><div><CheckCircle2 size={18} aria-hidden="true" /><strong>{formatNumber(published)}</strong><span>منتشرشده</span></div><div><Clock3 size={18} aria-hidden="true" /><strong>{formatNumber(pending)}</strong><span>در انتظار مدیر</span></div></div></section>}
     <section className="card knowledge-list" aria-label="فهرست منابع"><div className="knowledge-list-heading"><h2><FolderOpen size={20} aria-hidden="true" /> فهرست منابع</h2><span className="mini" aria-live="polite">{query.isFetching ? "در حال به‌روزرسانی… · " : ""}{formatNumber(view.total)} نتیجه از {formatNumber(total)} منبع</span></div>
       <div className="knowledge-filters"><label className="knowledge-search"><Search size={18} aria-hidden="true" /><input aria-label="جست‌وجوی منابع" placeholder="عنوان یا متن منتشرشده…" value={filters.search} onChange={(e) => update("search", e.target.value)} /></label><select aria-label="فیلتر محصول" value={selectedFolder} disabled={!foldersQuery.data} onChange={(e) => update("product", e.target.value)}><option value="all">همه محصولات</option>{folders.map(folder => <option key={folder.id} value={folder.id}>{folder.name}</option>)}</select><select aria-label="فیلتر وضعیت" value={filters.status} onChange={(e) => update("status", e.target.value)}><option value="all">همه وضعیت‌ها</option>{ragStatuses.map((status) => <option key={status} value={status}>{ragStatusLabels[status]}</option>)}</select><Button size="sm" variant="ghost" onClick={() => { setFilters(emptyFilters); setPage(0); }}>پاک‌کردن</Button></div>
       {foldersQuery.isError && <p className="mini" role="alert">دریافت محصولات ناموفق بود. <Button size="sm" onClick={() => { void foldersQuery.refetch(); }}>تلاش مجدد</Button></p>}
@@ -134,4 +135,9 @@ export function KnowledgePage() {
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
   </div>;
+}
+
+// Route-level wrapper; no permissions are imposed on the shared catalog itself.
+export function KnowledgePage() {
+  return <KnowledgeDocumentsPanel />;
 }

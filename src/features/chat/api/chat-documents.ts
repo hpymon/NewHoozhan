@@ -39,8 +39,19 @@ export function parseChatDocuments(payload: unknown): ChatDocument[] {
   }));
 }
 
+/**
+ * The code page may reuse the chat source selector. Resolve its API at the
+ * request boundary, so older callers of fetchChatDocuments cannot accidentally
+ * request /documents while the user is in /code.
+ * The Knowledge page is unaffected; this function is only used by chat.
+ */
+export function chatSourceEndpoint(pathname: string): "/v1/codes" | "/v1/documents" {
+  return /^\/code(?:\/|$)/.test(pathname) ? "/v1/codes" : "/v1/documents";
+}
+
 export async function fetchChatDocuments(folderId: string, signal: AbortSignal): Promise<ChatDocument[]> {
-  const { data } = await apiClient.get<unknown>("/v1/documents", {
+  const pathname = typeof window === "undefined" ? "" : window.location.pathname;
+  const { data } = await apiClient.get<unknown>(chatSourceEndpoint(pathname), {
     signal,
     params: folderId === "all" ? {} : { folder_id: folderId },
     headers: { "X-Organization-ID": "1" },

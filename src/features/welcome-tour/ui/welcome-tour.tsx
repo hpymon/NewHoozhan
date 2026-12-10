@@ -5,10 +5,10 @@ import type { LoginSession } from "../../session/api/auth";
 import { useAuthStore } from "../../session/model/auth-store";
 import type { WorkspaceRole } from "../../session/model/permissions";
 import { slidesFor } from "../model/welcome-tour-slides";
+import { hasSeenWelcomeTour, markWelcomeTourSeen } from "../model/welcome-tour-persistence";
 import "./welcome-tour.css";
 
-// One introduction per authorized organization/role in the current login session.
-// Weak keys keep no persistent identity, credentials, or browser-storage flags.
+// In-memory fallback for browsers where persistent storage is blocked.
 const completed = new WeakMap<LoginSession, Set<string>>();
 const number = new Intl.NumberFormat("fa-IR");
 
@@ -21,7 +21,7 @@ export function WelcomeTour({ role, children }: { role: WorkspaceRole; children:
 
 function WelcomeTourDialog({ session, organizationId, role, children }: { session: LoginSession; organizationId: number; role: WorkspaceRole; children: ReactNode }) {
   const membership = `${organizationId}:${role}`;
-  const [dismissed, setDismissed] = useState(() => completed.get(session)?.has(membership) ?? false);
+  const [dismissed, setDismissed] = useState(() => hasSeenWelcomeTour(session.user.id, organizationId) || (completed.get(session)?.has(membership) ?? false));
   const [index, setIndex] = useState(0);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const slides = slidesFor(role);
@@ -33,6 +33,7 @@ function WelcomeTourDialog({ session, organizationId, role, children }: { sessio
     const seen = completed.get(session) ?? new Set<string>();
     seen.add(membership);
     completed.set(session, seen);
+    markWelcomeTourSeen(session.user.id, organizationId);
     setDismissed(true);
   }
   function advance() { setIndex((current) => Math.min(current + 1, slides.length - 1)); }

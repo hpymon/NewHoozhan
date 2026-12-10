@@ -7,7 +7,7 @@ export const demoLookups: CatalogLookups = { products };
 export const versionStatuses = ["published", "pending", "rejected", "archived"] as const;
 export const MAX_CONTENT_LENGTH = 60_000;
 export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
-export const ATTACHMENT_ACCEPT = ".pdf,.docx,.doc,.txt,.md,.png,.jpg,.jpeg";
+export const ATTACHMENT_ACCEPT = ".pdf,.docx,.doc,.xls,.xlsx,.zip,.txt,.md,.png,.jpg,.jpeg";
 const extensions = ATTACHMENT_ACCEPT.split(",");
 export const statusLabels: Record<DocumentVersion["status"], string> = {
   published: "منتشرشده", pending: "در انتظار مدیر", rejected: "ردشده", archived: "آرشیوشده",
