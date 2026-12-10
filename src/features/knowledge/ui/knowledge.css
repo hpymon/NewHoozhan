@@ -20,11 +20,11 @@
 .knowledge-search input { border: 0; background: transparent; padding: 8px 0; width: 100%; min-width: 0; font-size: 13px; color: var(--ink); }
 .knowledge-table { table-layout: fixed; border-collapse: collapse; width: 100%; text-align: right; }
 .knowledge-table th { background: #f5f8fc; color: #51677c; font-size: 11px; font-weight: 800; padding: 8px; white-space: nowrap; }
-.knowledge-table th:first-child { width: 29%; border-radius: 0 10px 10px 0; }
+.knowledge-table th:first-child { width: 30%; border-radius: 0 10px 10px 0; }
 .knowledge-table th:nth-child(2) { width: 16%; }
 .knowledge-table th:nth-child(3) { width: 15%; }
-.knowledge-table th:nth-child(4), .knowledge-table th:nth-child(5) { width: 15%; }
-.knowledge-table th:last-child { width: 10%; border-radius: 10px 0 0 10px; }
+.knowledge-table th:nth-child(4) { width: 21%; }
+.knowledge-table th:last-child { width: 18%; border-radius: 10px 0 0 10px; }
 .knowledge-table td { min-width: 0; height: 59px; padding: 7px 8px; border-bottom: 1px solid #e8edf4; vertical-align: middle; font-size: 12px; }
 .knowledge-document-cell { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .knowledge-file { width: 34px; height: 38px; display: grid; place-items: center; flex: none; border-radius: 10px; background: #e5f6f1; color: #087976; }
@@ -75,3 +75,49 @@
   .knowledge-list { padding-block: 12px; }
   .knowledge-table td { height: 53px; }
 }
+
+.knowledge-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.knowledge-stat { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 13px 19px; min-height: 90px; }
+.knowledge-stat strong { display: block; font-size: 27px; color: #173e69; line-height: 1.3; }
+.knowledge-stat p { color: var(--muted); font-size: 13px; }
+.knowledge-gold { color: #966018; background: #fff1d6; }
+.knowledge-blue { color: #326caa; background: #e6effc; }
+.knowledge-teal { color: #087c76; background: #dff5ef; }
+
+.knowledge-red { color: #9c2c41; background: #fce9ec; }
+
+.knowledge-row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.knowledge-row-actions .knowledge-delete { color: #9c2c41; }
+
+/* Delete confirmation: scoped to the documents page modal. */
+.dialog-content.knowledge-delete-dialog { width: min(420px, calc(100vw - 28px)); padding: 26px; text-align: center; }
+.knowledge-delete-dialog-icon { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 18px; background: #fce9ec; color: #a32d43; }
+.knowledge-delete-dialog-title { margin: 0 0 7px; color: var(--ink); font-size: 21px; font-weight: 800; }
+.knowledge-delete-dialog-description { margin: 0 0 17px; color: var(--muted); font-size: 13px; }
+.knowledge-delete-dialog-document { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid #e2eaf1; background: #f7fafc; border-radius: 12px; text-align: right; color: var(--ink); font-size: 13px; }
+.knowledge-delete-dialog-document svg { flex: none; color: #53758a; }
+.knowledge-delete-dialog-document strong { min-width: 0; overflow-wrap: anywhere; }
+.knowledge-delete-dialog-note { margin: 11px 0 19px; color: var(--muted); font-size: 12px; }
+.knowledge-delete-dialog .knowledge-error { margin: 0 0 12px; text-align: right; }
+.knowledge-delete-dialog-actions { display: flex; gap: 10px; }
+.knowledge-delete-dialog-actions .btn { flex: 1; min-width: 0; }
+.knowledge-delete-dialog-actions .btn.knowledge-delete-confirm { background: #b52f49; border-color: #b52f49; color: #fff; }
+.knowledge-delete-dialog-actions .btn.knowledge-delete-confirm:hover:not(:disabled) { background: #98243b; border-color: #98243b; }
+.knowledge-delete-dialog-actions .btn:disabled { opacity: .6; cursor: not-allowed; }
+.knowledge-delete-dialog-actions .btn:focus-visible { outline: 2px solid #087c78; outline-offset: 3px; }
+@media (max-width: 480px) { .dialog-content.knowledge-delete-dialog { padding: 20px; } }
+
+/* Localized, RTL attachment control in the document form. */
+.knowledge-file-picker { display: flex; align-items: center; gap: 10px; padding: 5px; min-width: 0; border: 1px solid #dbe5ef; border-radius: 10px; background: #fff; }
+.knowledge-file-picker[data-invalid="true"] { border-color: #b43e53; }
+.knowledge-file-picker .knowledge-file-picker-button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 8px 14px; color: #087976; background: #e5f6f1; border: 1px solid #cce8e3; border-radius: 8px; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.knowledge-file-picker .knowledge-file-picker-button:hover:not(:disabled) { background: #d5eeea; border-color: #8bc7bd; }
+.knowledge-file-picker .knowledge-file-picker-button:focus-visible { outline: 2px solid #087976; outline-offset: 2px; }
+.knowledge-file-picker-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; font-weight: 500; }
+.knowledge-file-picker > .btn { flex-shrink: 0; }
+
+/* Details action: match the row's delete button proportions, with a teal tint. */
+.knowledge-row-actions .btn.knowledge-details-action { color: #087976; border-color: #cce8e3; background: #e9f7f4; white-space: nowrap; }
+.knowledge-row-actions .btn.knowledge-details-action:hover:not(:disabled) { color: #05625f; border-color: #96d1c7; background: #d8f1eb; }
+.knowledge-row-actions .btn.knowledge-details-action:focus-visible { outline: 2px solid #087976; outline-offset: 2px; }
+.knowledge-row-actions .knowledge-details-action svg { flex: none; }

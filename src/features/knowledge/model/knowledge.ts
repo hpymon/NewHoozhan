@@ -1,7 +1,8 @@
 import { getPublished, normalizeDigits, type DocumentVersion, type KnowledgeDocument } from "../../../entities/knowledge/model/document.ts";
 
 export const products = ["CLC", "هوژان", "BPM"] as const;
-export interface CatalogLookups { products: readonly string[] }
+export interface FolderOption { id: string; name: string }
+export interface CatalogLookups { products: readonly string[]; folders?: readonly FolderOption[] }
 export const demoLookups: CatalogLookups = { products };
 export const versionStatuses = ["published", "pending", "rejected", "archived"] as const;
 export const MAX_CONTENT_LENGTH = 60_000;
@@ -59,9 +60,9 @@ function checkPayload(content: string, filename: string) {
   if (filename) { const error = validateAttachment(filename, 1); if (error) invalid("filename", error); }
   if (!content.trim() && !filename) invalid("content", "متن یا فایل سند را وارد کن.");
 }
-export function validateDocument(input: DocumentInput, lookups: CatalogLookups | null = demoLookups): void {
+export function validateDocument(input: DocumentInput, lookups: CatalogLookups | null = demoLookups, allowUnassignedProduct = false): void {
   if (!input.title.trim() || input.title.length > 160) invalid("title", "عنوان الزامی و حداکثر ۱۶۰ کاراکتر است.");
-  if (!input.product.trim() || input.product.length > 120 || (lookups && !lookups.products.includes(input.product))) invalid("product", "محصول معتبر انتخاب کن.");
+  if (!(allowUnassignedProduct && input.product === "") && (!input.product.trim() || input.product.length > 120 || (lookups && !lookups.products.includes(input.product)))) invalid("product", "محصول معتبر انتخاب کن.");
   if (input.tags.length > 200) invalid("tags", "برچسب‌ها حداکثر ۲۰۰ کاراکتر هستند.");
   checkPayload(input.content, input.filename);
 }
@@ -86,9 +87,9 @@ export function validateRevision(doc: KnowledgeDocument, input: VersionInput): v
   checkPayload(input.content, input.filename);
 }
 export function createDocument(input: DocumentInput, meta: DocumentMeta): KnowledgeDocument {
-  validateDocument(input);
+  validateDocument(input, demoLookups, true);
   const filename = input.filename;
-  return { id: meta.id, title: input.title.trim(), product: input.product, tags: splitTags(input.tags), uploader: meta.uploader, kind: filename ? filename.split(".").at(-1)?.toUpperCase() ?? "فایل" : "متن", versions: [{ v: "1.0", status: "pending", date: meta.date, note: "سند جدید", content: input.content.trim(), ...(filename ? { filename } : {}) }] };
+  return { id: meta.id, title: input.title.trim(), product: input.product || "—", tags: splitTags(input.tags), uploader: meta.uploader, kind: filename ? filename.split(".").at(-1)?.toUpperCase() ?? "فایل" : "متن", versions: [{ v: "1.0", status: "pending", date: meta.date, note: "سند جدید", content: input.content.trim(), ...(filename ? { filename } : {}) }] };
 }
 export function submitVersion(doc: KnowledgeDocument, input: VersionInput, date: string): KnowledgeDocument {
   validateRevision(doc, input);
