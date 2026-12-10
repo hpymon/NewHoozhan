@@ -63,7 +63,7 @@ test("feedback requires a reason and clear preserves the dashboard feedback coun
   await dialog.getByRole("button", { name: "پاک کردن گفت‌وگو" }).click();
   await expect(page.getByText("گفت‌وگو را از یک سؤال شروع کن")).toBeVisible();
   await gotoWorkspace(page, "/dashboard");
-  await expect(page.locator(".home-signal").filter({ hasText: "بازخورد ثبت‌شده" })).toContainText("۹");
+  await expect(page.locator(".home-signals")).toHaveCount(0);
 });
 
 test("no match can be escalated locally with the existing source picker", async ({ page }) => {

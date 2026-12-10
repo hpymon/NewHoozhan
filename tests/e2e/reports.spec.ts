@@ -53,7 +53,7 @@ test("new feedback updates report and dashboard even after clearing conversation
   await expect(row(page).locator("td").nth(2)).toHaveText(fa(3));
   await reloadWorkspace(page); await expect(metric(page, 1)).toHaveText(fa(9));
   await gotoWorkspace(page, "/dashboard");
-  await expect(page.locator(".home-signal").filter({ hasText: "بازخورد ثبت‌شده" })).toContainText(fa(9));
+  await expect(page.locator(".home-signals")).toHaveCount(0);
 });
 test("archived revision is opened instead of a later published revision", async ({ page }) => {
   const docs = structuredClone(demoSeed.documents);

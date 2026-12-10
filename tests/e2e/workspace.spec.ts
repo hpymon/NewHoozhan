@@ -3,19 +3,20 @@ import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/"); });
 
-test("dashboard, local question handoff, empty validation and no AI request", async ({ page }) => {
-  const requests: string[] = [];
-  page.on("request", (request) => { if (request.url().includes("/api/")) requests.push(request.url()); });
+test("dashboard question button opens the live chat without creating a conversation", async ({ page }) => {
+  const writes: string[] = [];
+  await page.route("**/api/v1/ai/conversations", route => {
+    if (route.request().method() !== "GET") writes.push(route.request().method());
+    return route.fulfill({ json: [] });
+  });
+  await page.route("**/api/v1/folders", route => route.fulfill({ json: [] }));
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { name: /سلام/ })).toBeVisible();
-  await page.getByRole("button", { name: "بپرس", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("سؤال");
-  await page.getByRole("textbox", { name: "سؤال از دانش سازمانی" }).fill("  نمونه پرسش  ");
-  await page.getByRole("button", { name: "بپرس", exact: true }).click();
+  await expect(page.locator(".home-signals, .ai-suggestions, .ai-note, .ai-prompt input")).toHaveCount(0);
+  await page.locator(".ai-command").getByRole("link", { name: "از هوژان بپرس" }).click();
   await expect(page).toHaveURL(/\/chat$/);
-  await expect(page.getByText("نمونه پرسش", { exact: true })).toBeVisible();
-  await expect(page.getByRole("log", { name: "گفت‌وگو" })).toContainText("منبع کافی نیست");
-  expect(requests).toEqual([]);
+  await expect(page.getByRole("textbox", { name: "سؤال", exact: true })).toBeVisible();
+  expect(writes).toEqual([]);
 });
 
 test("profile opens from header and restores focus on Escape", async ({ page }) => {

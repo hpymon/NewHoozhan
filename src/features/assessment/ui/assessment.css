@@ -1,0 +1,60 @@
+/* Feature-scoped: do not modify shared modal, cards, or other progress bars. */
+.assessment-progress { display:grid; gap:14px; padding-block:8px 12px; }
+.assessment-progress-heading { display:flex; align-items:center; gap:12px; color:#17364c; }
+.assessment-progress-icon { display:grid; place-items:center; width:46px; height:46px; flex:none; border-radius:14px; background:#e1f5f1; color:#087d80; }
+.assessment-progress-icon.ready { color:#148467; background:#e4f6ec; }
+.assessment-percent { margin-inline-start:auto; font-size:1.65rem; color:#087d80; font-variant-numeric:tabular-nums; }
+.assessment-track { position:relative; isolation:isolate; height:16px; border-radius:999px; background:linear-gradient(180deg,#dae6ea,#eef3f5); box-shadow:inset 0 1px 3px #26465a26; overflow:hidden; }
+.assessment-track > span { position:relative; z-index:1; display:block; height:100%; border-radius:inherit; background:linear-gradient(180deg,#36b6bd,#087d80); transition:none; }
+/* Moving diagonal stripes, inspired by the supplied GIF. Width always follows confirmed progress. */
+.assessment-track.is-generating > span { background-image:repeating-linear-gradient(135deg,#ffffff38 0 7px,transparent 7px 14px),linear-gradient(180deg,#39b9c3,#087d80); background-size:28px 28px,100% 100%; animation:assessment-progress-stripes .85s linear infinite; }
+/* Indeterminate sheen stays active at 0% or while waiting for the next real server update. */
+.assessment-track.is-generating::before { content:""; position:absolute; inset-block:0; left:0; width:30%; background:linear-gradient(90deg,transparent,#ffffff96,transparent); animation:assessment-progress-sheen 1.65s linear infinite; pointer-events:none; }
+@keyframes assessment-progress-stripes { from { background-position:0 0,0 0; } to { background-position:-28px 0,0 0; } }
+@keyframes assessment-progress-sheen { from { transform:translateX(340%); } to { transform:translateX(-110%); } }
+.assessment-caption { font-size:.82rem; color:#536b7c; text-align:center; }
+.assessment-actions { display:flex; justify-content:flex-start; padding-block-start:8px; }
+.assessment-error { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:#9c2c41; background:#fdf1f3; border:1px solid #f0d6dc; border-radius:12px; padding:10px; }
+.assessment-error > span { flex:1; min-width:140px; }
+.assessment-spin { animation:assessment-spin 1.1s linear infinite; }
+@keyframes assessment-spin { to { transform:rotate(360deg); } }
+.assessment-page h1 { margin:0; }
+@media (prefers-reduced-motion:reduce) { .assessment-spin,.assessment-track.is-generating > span,.assessment-track.is-generating::before { animation:none; } .assessment-track > span { transition:none; } .assessment-track.is-generating::before { display:none; } }
+
+/* Only the assessment surfaces use these styles. */
+.assessment-progress-icon { width:64px; height:64px; background:#f3f7f8; overflow:hidden; }
+.assessment-creation-art { display:block; width:58px; height:58px; object-fit:contain; border-radius:8px; }
+.assessment-wizard { display:grid; gap:26px; }
+.assessment-wizard-meta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid #e7eef2; }
+.assessment-wizard-step { padding:7px 14px; color:#087d80; background:#e6f5f2; border:1px solid #cfeae4; border-radius:999px; font-weight:800; }
+.assessment-wizard-fieldset { border:0; padding:0; margin:0; min-inline-size:0; }
+.assessment-wizard-question { font-weight:800; font-size:clamp(16px,2vw,20px); color:#18364b; line-height:2; padding:0; margin:0 0 22px; overflow-wrap:anywhere; width:100%; }
+.assessment-wizard-options { display:grid; gap:12px; }
+.assessment-option { display:flex; align-items:center; gap:13px; padding:14px 16px; border:1px solid #e1e8ed; border-radius:14px; background:#fbfcfd; color:#223c50; cursor:pointer; min-height:60px; transition:background .15s,border-color .15s; }
+.assessment-option:hover { border-color:#92cec7; background:#f1faf8; }
+.assessment-option.is-selected { border-color:#11988e; background:#e8f8f4; box-shadow:0 0 0 1px #11988e; }
+.assessment-option:focus-within { outline:2px solid #087d80; outline-offset:3px; }
+.assessment-option input[type="radio"] { flex:none; appearance:auto; width:20px; height:20px; margin:0; accent-color:#087d80; }
+.assessment-option-text { flex:1; min-width:0; line-height:1.9; overflow-wrap:anywhere; }
+.assessment-wizard-actions { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:16px; border-top:1px solid #e7eef2; }
+.assessment-wizard-actions .btn { min-width:110px; }
+.assessment-grading,.assessment-result { display:grid; justify-items:center; align-content:center; min-height:360px; text-align:center; gap:19px; padding-block:36px; }
+.assessment-grading h2,.assessment-result h2 { margin:0; color:#17364c; font-size:clamp(17px,2vw,22px); }
+.assessment-grading .assessment-error { max-width:100%; text-align:start; }
+.assessment-brand-loader { display:grid; place-items:center; width:100px; height:100px; border-radius:26px; background:#edf8f5; box-shadow:0 8px 24px #087d8015; }
+.assessment-brand-loader img { width:67px; height:67px; object-fit:contain; animation:assessment-breathe 1.7s ease-in-out infinite; }
+.assessment-grading-track { position:relative; width:min(100%,390px); height:10px; border-radius:999px; overflow:hidden; background:#e8eff2; }
+.assessment-grading-track > span { position:absolute; width:35%; height:100%; border-radius:999px; background:linear-gradient(90deg,#22b49c,#087d80); animation:assessment-indeterminate 1.5s ease-in-out infinite; }
+.assessment-result-icon { display:grid; place-items:center; width:58px; height:58px; border-radius:18px; background:#e1f5ed; color:#168467; }
+.assessment-result-score { position:relative; display:grid; place-items:center; width:180px; height:180px; }
+.assessment-result-score svg { position:absolute; width:100%; height:100%; }
+.assessment-score-track,.assessment-score-fill { fill:none; stroke-width:11; }
+.assessment-score-track { stroke:#e5efef; }
+.assessment-score-fill { stroke:#087d80; stroke-linecap:round; }
+.assessment-result-score > div { position:relative; display:grid; gap:3px; }
+.assessment-result-score strong { color:#087d80; font-size:2.35rem; font-variant-numeric:tabular-nums; line-height:1.2; }
+.assessment-result-score span,.assessment-result p { color:#536b7c; font-size:.85rem; }
+@keyframes assessment-breathe { 0%,100% { transform:scale(.94); opacity:.8; } 50% { transform:scale(1.05); opacity:1; } }
+@keyframes assessment-indeterminate { from { inset-inline-start:-35%; } to { inset-inline-start:100%; } }
+@media (max-width:540px) { .assessment-wizard { gap:18px; } .assessment-option { padding:12px; } .assessment-wizard-actions .btn { min-width:0; flex:1; } }
+@media (prefers-reduced-motion:reduce) { .assessment-brand-loader img,.assessment-grading-track > span { animation:none; } .assessment-grading-track > span { inset-inline-start:32%; } .assessment-option { transition:none; } }

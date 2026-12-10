@@ -6,7 +6,8 @@ function metric(page: Page, index: number) { return page.locator(".manager-kpis 
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/"); await switchRole(page, "مدیر تیم");
   await expect(page).toHaveURL(/\/manager$/);
-  await expect(page.getByRole("heading", { name: /سلام علی/ })).toBeVisible();
+  await expect(page.locator(".manager-greeting").getByRole("heading", { name: /سلام علی/ })).toBeVisible();
+  await expect(page.locator(".manager-command").getByRole("heading", { name: /سلام علی/ })).toHaveCount(0);
 });
 test("manager dashboard uses the V24 seed and exact pending-version preview", async ({ page }) => {
   for (const [index,n] of [4,2,0,2].entries()) await expect(metric(page,index)).toHaveText(fa(n));

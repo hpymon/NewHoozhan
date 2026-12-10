@@ -6,10 +6,11 @@ export const pages = {
   "team-qa": { label: "تعامل درون سازمانی", icon: "users" },
   docs: { label: "مستندات سازمانی", icon: "book" },
   extract: { label: "اشتراک تجربه", icon: "spark" },
-  code: { label: "پرسش از سورس کد", icon: "code" },
+  code: { label: "از کد بپرس", icon: "code" },
   lifecycle: { label: "تاریخچه مستندات", icon: "refresh" },
   reports: { label: "گزارش کیفیت پاسخ‌ها", icon: "chart" },
   onboard: { label: "مسیر یادگیری من", icon: "compass" },
+  assessment: { label: "ارزیابی", icon: "assessment" },
   mentor: { label: "آن‌بوردینگ نیروها", icon: "compass" },
   "mentor-reports": { label: "گزارش پیشرفت", icon: "chart" },
   manager: { label: "داشبورد مدیریت", icon: "home" },
@@ -31,7 +32,7 @@ export function isWorkspaceRole(value: unknown): value is WorkspaceRole {
   return workspaceRoles.some((role) => role === value);
 }
 export const access: Record<Role, readonly PageId[]> = {
-  new: ["onboard", "chat", "code", "team-qa", "extract"],
+  new: ["onboard", "chat", "code", "team-qa", "extract", "assessment"],
   mentor: [],
   team: ["dashboard", "docs", "chat", "code", "team-qa", "extract", "lifecycle", "reports"],
   manager: ["manager", "paths", "manager-reports", "approvals", "roster", "docs", "code", "reports"],

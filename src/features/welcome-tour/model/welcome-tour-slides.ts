@@ -13,6 +13,7 @@ const catalog: readonly SlideContent[] = [
   { id: "lifecycle", description: "تغییرات مستندات را دنبال کنید و از تفاوت نسخه‌های مختلف آن‌ها مطلع شوید.", artwork: "lifecycle.webp" },
   { id: "reports", description: "کیفیت پاسخ‌های هوژان و بازخورد کاربران را بررسی کنید و فرصت‌های بهبود را بشناسید.", artwork: "reports.svg" },
   { id: "onboard", description: "از بدو ورود به سازمان، مسیر یادگیری متناسب با نقش خود را طی کنید و برای مسئولیت‌هایتان آماده شوید.", artwork: "onboard.webp" },
+  { id: "assessment", description: "پس از تکمیل مسیر یادگیری، آزمون ارزیابی خود را آغاز کنید.", artwork: "onboard.webp" },
   { id: "paths", description: "مسیرهای یادگیری متناسب با نقش‌های شغلی را تعریف و فعالیت‌های آموزشی را مدیریت کنید.", artwork: "paths.svg" },
   { id: "manager-reports", description: "پیشرفت یادگیری نیروها را بررسی کنید و مراحل نیازمند پیگیری را بشناسید.", artwork: "manager-reports.svg" },
   { id: "approvals", description: "نسخه‌های پیشنهادی مستندات را بررسی و درباره تأیید یا رد آن‌ها تصمیم‌گیری کنید.", artwork: "approvals.svg" },

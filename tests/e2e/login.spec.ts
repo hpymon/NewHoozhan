@@ -27,9 +27,9 @@ for (const path of ["/", "/dashboard", "/manager", "/onboard", "/docs", "/paths"
   });
 }
 const cases = [
-  { role: "owner", home: "/manager", denied: "/chat", allowed: "/roster", menu: ["مسیر شغلی", "پیشرفت نیروها", "بررسی نسخه‌ها", "فهرست تیم", "مستندات سازمانی", "پرسش از سورس کد", "گزارش کیفیت پاسخ‌ها"] },
-  { role: "trainee", home: "/onboard", denied: "/docs", allowed: "/code", menu: ["مسیر یادگیری من", "از هوژان بپرس", "پرسش از سورس کد", "تعامل درون سازمانی", "اشتراک تجربه"] },
-  { role: "member", home: "/dashboard", denied: "/manager-reports", allowed: "/docs", menu: ["مستندات سازمانی", "از هوژان بپرس", "پرسش از سورس کد", "تعامل درون سازمانی", "اشتراک تجربه", "تاریخچه مستندات", "گزارش کیفیت پاسخ‌ها"] },
+  { role: "owner", home: "/manager", denied: "/chat", allowed: "/roster", menu: ["مسیر شغلی", "پیشرفت نیروها", "بررسی نسخه‌ها", "فهرست تیم", "مستندات سازمانی", "از کد بپرس", "گزارش کیفیت پاسخ‌ها"] },
+  { role: "trainee", home: "/onboard", denied: "/docs", allowed: "/code", menu: ["مسیر یادگیری من", "از هوژان بپرس", "از کد بپرس", "تعامل درون سازمانی", "اشتراک تجربه", "ارزیابی"] },
+  { role: "member", home: "/dashboard", denied: "/manager-reports", allowed: "/docs", menu: ["مستندات سازمانی", "از هوژان بپرس", "از کد بپرس", "تعامل درون سازمانی", "اشتراک تجربه", "تاریخچه مستندات", "گزارش کیفیت پاسخ‌ها"] },
 ];
 for (const entry of cases) test(`${entry.role}: correct dashboard, exact sidebar, denied routes, and protected reload`, async ({ page }, testInfo) => {
   await mockLogin(page, [org(entry.role)]);

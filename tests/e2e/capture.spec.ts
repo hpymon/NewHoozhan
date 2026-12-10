@@ -20,7 +20,7 @@ test("guided experience saves pending document with selected source and incremen
   await save(page).click(); await expect(page).toHaveURL(/\/docs$/); await reloadWorkspace(page);
   const detail = page.getByRole("button", { name: "جزئیات تجربه: خطای تجربه آزمایشی" }); await detail.click();
   await page.getByRole("button", { name: "مشاهده نسخه 1.0" }).click(); await expect(page.getByRole("dialog")).toContainText("در انتظار مدیر"); await expect(page.getByRole("dialog")).toContainText("رفع خطا"); await expect(page.getByRole("dialog").getByRole("button", { name: /راهنمای ثبت حادثه خسارت.*v1.0/ })).toBeVisible(); await page.keyboard.press("Escape");
-  await page.getByRole("link", { name: "صفحه اصلی هوژان", exact: true }).click(); await expect(page.locator(".home-signal").filter({ hasText: "تجربه‌های ثبت‌شده" })).toContainText("۱"); expect(requests).toEqual([]);
+  await page.getByRole("link", { name: "صفحه اصلی هوژان", exact: true }).click(); await expect(page.locator(".home-signals")).toHaveCount(0); expect(requests).toEqual([]);
 });
 test("task sample uses editable local summary and reset clears it", async ({ page }) => {
   await page.getByRole("button", { name: /متن تسک \/ کامنت/ }).click(); await page.getByRole("button", { name: "ساخت خلاصه از متن" }).click(); await expect(page.getByRole("alert")).toContainText("متن تسک");

@@ -10,8 +10,7 @@ test("Persian UI loads its own variable font and technical code remains monospac
   const persianFont = /Vazirmatn Variable/;
   await expect(page.locator("body")).toHaveCSS("font-family", persianFont);
   await expect(heading).toHaveCSS("font-family", persianFont);
-  await expect(page.getByRole("textbox", { name: "سؤال از دانش سازمانی" })).toHaveCSS("font-family", persianFont);
-  await expect(page.getByRole("button", { name: "بپرس", exact: true })).toHaveCSS("font-family", persianFont);
+  await expect(page.locator(".ai-command").getByRole("link", { name: "از هوژان بپرس" })).toHaveCSS("font-family", persianFont);
   const loaded = await page.evaluate(async () => {
     const sample = "هوژان؛ دانش و همکاری سازمانی ۱۲۳۴۵۶۷۸۹۰";
     const faces = await Promise.all([500, 850].map((weight) => document.fonts.load(`${weight} 15px "Vazirmatn Variable"`, sample)));
@@ -24,7 +23,7 @@ test("Persian UI loads its own variable font and technical code remains monospac
   await expect(page.getByRole("dialog")).toHaveCSS("font-family", persianFont);
   await page.keyboard.press("Escape");
   await gotoWorkspace(page, "/code");
-  await expect(page.getByRole("heading", { name: "پرسش از سورس کد", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "از کد بپرس", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "نمایش جزئیات فنی" }).click();
   await expect(page.locator(".code-sample")).toHaveCSS("font-family", /monospace/);
   await expect(page.locator(".code-source-meta")).toHaveCSS("font-family", /monospace/);

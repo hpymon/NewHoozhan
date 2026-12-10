@@ -7,7 +7,7 @@ import { demoSeed } from '../../src/features/dashboard/model/demo-data.ts';
 import { buildDashboard, getPublished, normalizeDigits, validateQuestion, MAX_QUESTION_LENGTH } from '../../src/features/dashboard/model/dashboard.ts';
 
 const expected = {
-  new: ['onboard','chat','code','team-qa','extract'], mentor: [],
+  new: ['onboard','chat','code','team-qa','extract','assessment'], mentor: [],
   team: ['dashboard','docs','chat','code','team-qa','extract','lifecycle','reports'],
   manager: ['manager','paths','manager-reports','approvals','roster','docs','code','reports'],
   admin: [],

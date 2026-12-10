@@ -30,7 +30,7 @@
 .manager-proposed-version { background:#fffaf0; }
 .manager-row-action { flex:none; white-space:nowrap; }
 .manager-command::after { content:""; position:absolute; inset:0; z-index:-1; background-image:linear-gradient(#c0f1ee0a 1px,transparent 1px),linear-gradient(90deg,#c0f1ee0a 1px,transparent 1px); background-size:35px 35px; mask-image:linear-gradient(to left,#000,transparent); }
-.manager-command h1 { font-size:clamp(23px,2.2vw,34px); line-height:1.55; margin:5px 0; color:#fff; }
+.manager-command h2 { font-size:clamp(23px,2.2vw,34px); line-height:1.55; margin:5px 0; color:#a7f2db; }
 .manager-radar svg { display:block; width:100%; height:166px; }
 .manager-panel h2 { font-size:17px; margin:0; line-height:1.45; }
 .manager-person-meter i { display:block; height:100%; background:linear-gradient(90deg,#0fbaa4,#087f8d); border-radius:999px; }
@@ -46,7 +46,7 @@
   .manager-panel { padding:11px 12px; }
   .manager-panel-list { margin-top:4px; }
   .manager-list-row { padding:6px 0; min-height:44px; }
-  .manager-command h1 { font-size:25px; line-height:1.4; }
+  .manager-command h2 { font-size:25px; line-height:1.4; }
   .manager-radar svg { height:136px; }
   .manager-panel h2 { font-size:16px; }
   .manager-actions .btn { min-height:35px; font-size:12px; }
@@ -67,3 +67,5 @@
   .manager-panels,.manager-version-pair { grid-template-columns:minmax(0,1fr); }
   .manager-bottom { flex-wrap:wrap; }
 }
+
+.manager-workspace .manager-greeting h1 { font-size:clamp(23px,2.1vw,30px); color:#162d45; line-height:1.4; }

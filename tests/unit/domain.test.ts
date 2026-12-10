@@ -12,7 +12,7 @@ describe("role-based navigation", () => {
   it("keeps protected areas out of team and manager navigation", () => {
     expect(canAccess("team", "agents")).toBe(false);
     expect(canAccess("manager", "members")).toBe(false);
-    expect(sidebarFor("new")).toEqual(["onboard", "chat", "code", "team-qa", "extract"]);
+    expect(sidebarFor("new")).toEqual(["onboard", "chat", "code", "team-qa", "extract", "assessment"]);
     expect(access.mentor).toEqual([]);
     expect(access.admin).toEqual([]);
     expect(Object.keys(pages)).not.toContain("profile");

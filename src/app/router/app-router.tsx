@@ -24,6 +24,7 @@ const LifecyclePage = lazy(() => import("@/features/lifecycle/ui/lifecycle-page"
 const ReportsPage = lazy(() => import("@/features/reports/ui/reports-page").then((module) => ({ default: module.ReportsPage })));
 
 const OnboardingPage = lazy(() => import("@/features/onboarding/ui/onboarding-page").then((module) => ({ default: module.OnboardingPage })));
+const AssessmentPage = lazy(() => import("@/features/assessment/ui/assessment-page").then((module) => ({ default: module.AssessmentPage })));
 
 
 
@@ -54,6 +55,7 @@ function RolePage() {
   if (page === "lifecycle") return <Suspense fallback={<LoadingState />}><LifecyclePage /></Suspense>;
   if (page === "reports") return <Suspense fallback={<LoadingState />}><ReportsPage /></Suspense>;
   if (page === "onboard") return <Suspense fallback={<LoadingState />}><OnboardingPage /></Suspense>;
+  if (page === "assessment") return <Suspense fallback={<LoadingState />}><AssessmentPage /></Suspense>;
   if (page === "manager") return <Suspense fallback={<LoadingState />}><ManagerDashboardPage /></Suspense>;
   if (page === "paths") return <Suspense fallback={<LoadingState />}><PathsPage /></Suspense>;
   if (page === "approvals") return <Suspense fallback={<LoadingState />}><ApprovalsPage /></Suspense>;

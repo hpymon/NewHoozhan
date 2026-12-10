@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MessageCircle, Upload } from "lucide-react";
+import { Upload } from "lucide-react";
 import { ChatDraftPage } from "@/features/chat/ui/chat-draft-page";
 import { CodeDocumentsPanel } from "./code-documents-panel";
 import "./code.css";
@@ -7,7 +7,7 @@ import "./code.css";
 type CodeMode = "chat" | "file";
 
 const modes = [
-  { id: "chat", title: "گفت‌وگو با هوژان", description: "چت زنده، منابع دانش و تاریخچه مکالمات", icon: MessageCircle, tone: "purple" },
+  { id: "chat", title: "کاوش در کد", description: "چت زنده، منابع دانش و تاریخچه مکالمات", icon: null, tone: "purple" },
   { id: "file", title: "آپلود فایل", description: "مدیریت و بارگذاری فایل‌های سورس‌کد", icon: Upload, tone: "teal" },
 ] as const;
 
@@ -16,7 +16,7 @@ export function CodePage() {
 
   return <div className="code-page stack">
     <header className="code-page-head">
-      <div><span className="overline">هوژان / عضو تیم</span><h1>پرسش از سورس کد</h1></div>
+      <div><h1>از کد بپرس</h1></div>
     </header>
     <section className="code-tab-list" aria-label="روش تعامل با هوژان">
       {modes.map(({ id, title, description, icon: Icon, tone }) => <button
@@ -26,7 +26,7 @@ export function CodePage() {
         aria-pressed={mode === id}
         onClick={() => setMode(id)}
       >
-        <span className={`icon-bg ${tone}`}><Icon size={24} aria-hidden="true" /></span>
+        <span className={`icon-bg ${tone}`}>{Icon ? <Icon size={24} aria-hidden="true" /> : <img src="/code-explore.svg" alt="" width={30} height={30} />}</span>
         <span><strong>{title}</strong><small>{description}</small></span>
       </button>)}
     </section>

@@ -4,7 +4,7 @@ const question = (page: Page) => page.getByRole("textbox", { name: "سؤال ا�
 const analyze = (page: Page) => page.getByRole("button", { name: "تحلیل نمونه", exact: true });
 const answer = (page: Page) => page.getByRole("region", { name: "پاسخ کوتاه و قابل فهم" });
 const showEvidence = (page: Page) => page.getByRole("button", { name: "نمایش جزئیات فنی" });
-test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/code"); await expect(page.getByRole("heading", { name: "پرسش از سورس کد", exact: true })).toBeVisible(); });
+test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/code"); await expect(page.getByRole("heading", { name: "از کد بپرس", exact: true })).toBeVisible(); });
 
 test("presets display exact sample reference and technical details", async ({ page }) => {
   await expect(answer(page)).toContainText("a7f3c9d");
@@ -63,3 +63,13 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900
     expect(errors).toEqual([]);
   });
 }
+
+test("code exploration title and icon are scoped to the code workspace", async ({ page }) => {
+  const tab = page.getByRole("button", { name: /کاوش در کد/ });
+  await expect(tab).toHaveAttribute("aria-pressed", "true");
+  await expect(tab.locator('img[src="/code-explore.svg"]')).toBeVisible();
+  await expect(page.getByRole("heading", { name: "کاوش در کد", exact: true })).toBeVisible();
+  await expect(page.locator(".code-page-head .overline")).toHaveCount(0);
+  await page.getByRole("navigation", { name: "منوی اصلی" }).getByRole("link", { name: "از هوژان بپرس", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "گفت‌وگو با هوژان", exact: true })).toBeVisible();
+});

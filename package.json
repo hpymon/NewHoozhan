@@ -15,7 +15,7 @@
     "format": "biome format --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:offline": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/domain.node.mjs tests/unit/workspace-auth.node.mjs",
+    "test:offline": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/unit/domain.node.mjs tests/unit/workspace-auth.node.mjs tests/unit/assessment.node.mjs",
     "test:e2e": "playwright test",
     "test:all": "npm run typecheck && npm run lint && npm run test:offline && npm test && npm run build && npm run test:e2e",
     "test:syntax": "node scripts/check-syntax.cjs"

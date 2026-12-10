@@ -7,13 +7,13 @@ const org = (role, id=1) => ({ id, is_active: true, pivot: { is_active: true, ro
 const session = (organizations, userRole) => ({ token: 'test-token', user: { is_active: true, role: userRole }, organizations });
 const expected = {
   manager: ['paths','manager-reports','approvals','roster','docs','code','reports'],
-  new: ['onboard','chat','code','team-qa','extract'],
+  new: ['onboard','chat','code','team-qa','extract','assessment'],
   team: ['docs','chat','code','team-qa','extract','lifecycle','reports'],
 };
 const expectedLabels = {
-  manager: ['مسیر شغلی','پیشرفت نیروها','بررسی نسخه‌ها','فهرست تیم','مستندات سازمانی','پرسش از سورس کد','گزارش کیفیت پاسخ‌ها'],
-  new: ['مسیر یادگیری من','از هوژان بپرس','پرسش از سورس کد','تعامل درون سازمانی','اشتراک تجربه'],
-  team: ['مستندات سازمانی','از هوژان بپرس','پرسش از سورس کد','تعامل درون سازمانی','اشتراک تجربه','تاریخچه مستندات','گزارش کیفیت پاسخ‌ها'],
+  manager: ['مسیر شغلی','پیشرفت نیروها','بررسی نسخه‌ها','فهرست تیم','مستندات سازمانی','از کد بپرس','گزارش کیفیت پاسخ‌ها'],
+  new: ['مسیر یادگیری من','از هوژان بپرس','از کد بپرس','تعامل درون سازمانی','اشتراک تجربه','ارزیابی'],
+  team: ['مستندات سازمانی','از هوژان بپرس','از کد بپرس','تعامل درون سازمانی','اشتراک تجربه','تاریخچه مستندات','گزارش کیفیت پاسخ‌ها'],
 };
 test('the common dashboard has the new display label', () => {
   assert.equal(pages.dashboard.label, 'میز کار من');

@@ -4,7 +4,7 @@ import { gotoWorkspace } from "./authenticated-workspace";
 
 const cases: { role: WorkspaceRole; home: string; ids: string[] }[] = [
   { role: "team", home: "/dashboard", ids: ["chat", "team-qa", "docs", "extract", "code", "lifecycle", "reports"] },
-  { role: "new", home: "/onboard", ids: ["chat", "team-qa", "extract", "code", "onboard"] },
+  { role: "new", home: "/onboard", ids: ["chat", "team-qa", "extract", "code", "onboard", "assessment"] },
   { role: "manager", home: "/manager", ids: ["docs", "code", "reports", "paths", "manager-reports", "approvals", "roster"] },
 ];
 for (const entry of cases) {
