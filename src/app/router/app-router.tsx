@@ -47,7 +47,6 @@ function RolePage() {
   const { page } = useParams();
   if (!isPageId(page) || !canAccess(role, page)) return <HomeRedirect />;
   if (page === "dashboard") return <Suspense fallback={<LoadingState />}><DashboardPage /></Suspense>;
-  if (page === "chat") return <Suspense fallback={<LoadingState />}><ChatDraftPage /></Suspense>;
   if (page === "team-qa") return <Suspense fallback={<LoadingState />}><BridgePage /></Suspense>;
   if (page === "docs") return <Suspense fallback={<LoadingState />}><KnowledgePage /></Suspense>;
   if (page === "extract") return <Suspense fallback={<LoadingState />}><CapturePage /></Suspense>;
@@ -61,6 +60,14 @@ function RolePage() {
   if (page === "manager-reports") return <Suspense fallback={<LoadingState />}><ManagerProgressPage /></Suspense>;
   if (page === "roster") return <Suspense fallback={<LoadingState />}><RosterPage /></Suspense>;
   return <PendingPage page={page} role={role} />;
+}
+
+// Keep /chat and /chat/:conversationId on a single route so changing the URL
+// does not unmount ChatDraftPage and abort the in-flight SSE request.
+function ChatConversationPage() {
+  const role = useOutletContext<WorkspaceRole>();
+  if (!canAccess(role, "chat")) return <HomeRedirect />;
+  return <Suspense fallback={<LoadingState />}><ChatDraftPage /></Suspense>;
 }
 
 // A valid backend session and an authorized organization are required before mounting any workspace.
@@ -78,8 +85,8 @@ export function AppRouter() {
     <Route path="/login" element={<Suspense fallback={<LoadingState />}><LoginPage /></Suspense>} />
     <Route element={<RequireWorkspace />}>
       <Route index element={<HomeRedirect />} />
+      <Route path="chat/:conversationId?" element={<ChatConversationPage />} />
       <Route path=":page" element={<RolePage />} />
-      <Route path="chat/:conversationId" element={<RolePage />} />
       <Route path="*" element={<HomeRedirect />} />
     </Route>
   </Routes>;

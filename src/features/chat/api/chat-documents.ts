@@ -1,12 +1,14 @@
 import { z } from "zod";
 import { apiClient } from "@/shared/api/client";
 
+const identifierSchema = z.union([z.string().min(1), z.number().int()]);
 const documentSchema = z.object({
-  id: z.union([z.string().min(1), z.number().int()]),
+  // Conversation document_ids must contain published VERSION IDs, not document IDs.
+  published_version: z.object({ id: identifierSchema }).passthrough().nullish(),
   title: z.string(),
   description: z.string().nullish(),
   version: z.union([z.string(), z.number()]).optional(),
-});
+}).passthrough();
 
 export interface ChatDocument {
   id: string;
@@ -15,7 +17,7 @@ export interface ChatDocument {
   version: string;
 }
 
-// Supports both direct lists and common API pagination envelopes.
+// Only published_version.id is valid for conversation.document_ids.
 export function parseChatDocuments(payload: unknown): ChatDocument[] {
   const parsed = z.union([
     z.array(documentSchema),
@@ -28,11 +30,11 @@ export function parseChatDocuments(payload: unknown): ChatDocument[] {
   const documents = Array.isArray(parsed) ? parsed :
     Array.isArray(parsed.data) ? parsed.data :
     "items" in parsed.data ? parsed.data.items : parsed.data.data;
-  return documents.map((doc) => ({
-    id: String(doc.id),
+
+  return documents.filter((doc) => doc.published_version != null).map((doc) => ({
+    id: String(doc.published_version!.id),
     title: doc.title,
     description: doc.description ?? "",
-    // SelectedSource expects an id/version pair. Older API responses may omit version.
     version: doc.version === undefined ? "1" : String(doc.version),
   }));
 }

@@ -32,3 +32,31 @@
 .code-copy-reference { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 14px; }
 
 @media (max-width: 1200px) { .code-hero { padding: 13px; } .code-hero h2 { font-size: 16px; } }
+
+/* The two mode selectors mirror Experience Capture, without the task/comment mode. */
+.code-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.code-mode { display: flex; align-items: center; gap: 11px; border: 2px solid #e4eaf3; background: #fff; border-radius: 16px; padding: 18px; text-align: right; min-width: 0; cursor: pointer; }
+.code-mode.active { border-color: #32b7a7; background: linear-gradient(140deg, #f4fdfa, #f6f9ff); }
+.code-mode strong, .code-mode small { display: block; }
+.code-mode strong { font-size: 15px; }
+.code-mode small { font-size: 12px; color: var(--muted); margin-top: 5px; }
+.code-mode-panel { display: grid; gap: 13px; min-width: 0; }
+.code-file-zone { display: grid; justify-items: center; gap: 9px; padding: 21px; border: 2px dashed #b6deda; border-radius: 18px; background: linear-gradient(125deg, #f3fbfa, #f7f5ff); text-align: center; min-width: 0; }
+.code-file-zone input { width: 100%; max-width: 100%; font-size: 12px; }
+.code-file-zone p { overflow-wrap: anywhere; }
+@media (max-width: 700px) { .code-modes { grid-template-columns: 1fr; } .code-mode { padding: 12px; } .code-question-form { flex-wrap: wrap; } }
+
+/* Reuse the complete Experience Capture form, with only two available modes. */
+.code-two-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.code-fullwidth-panel { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; }
+.code-fullwidth-panel .capture-conversation { min-height: 400px; height: min(58vh, 640px); }
+.code-summary-toggle { padding: 8px 0; border: 0; background: transparent; color: #7255c3; font: inherit; font-size: 13px; text-align: right; cursor: pointer; }
+.code-summary-toggle:focus-visible { outline: 2px solid #7255c3; outline-offset: 3px; }
+
+@media (max-width: 700px) { .code-two-modes { grid-template-columns: minmax(0, 1fr); } }
+
+/* Full chat module is embedded directly; no summary sidebar or guided-chat shell. */
+.code-page .code-chat-fullwidth { width: 100%; max-width: none; min-width: 0; }
+.code-page .code-chat-fullwidth .chat-page { width: 100%; max-width: none; margin: 0; }
+.code-page .code-chat-fullwidth .chat-columns { width: 100%; min-width: 0; }
+.code-page .code-chat-fullwidth .chat-panel { min-width: 0; }

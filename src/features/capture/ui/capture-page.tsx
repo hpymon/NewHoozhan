@@ -22,7 +22,7 @@ const modes = [
   { id: "task", title: "متن تسک / کامنت", description: "از شرح تسک و کامنت‌ها شروع کن", icon: ClipboardList, tone: "gold" },
 ] as const;
 interface ModeProps { draft: CaptureDraft; update: (next: CaptureDraft) => void; busy: boolean }
-function GuidedChat({ draft, update, busy, onSave }: ModeProps & { onSave: () => void }) {
+export function GuidedChat({ draft, update, busy, onSave }: ModeProps & { onSave: () => void }) {
   const question = captureQuestions[draft.index];
   const [answerError, setAnswerError] = useState("");
   const frame = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ function GuidedChat({ draft, update, busy, onSave }: ModeProps & { onSave: () =>
     {question ? <><form className="chat-form" onSubmit={answer}><input aria-label="پاسخ سؤال" placeholder="پاسخت را همین‌جا بنویس..." value={draft.values[draft.index] ?? ""} maxLength={2000} onChange={(event) => update({ ...draft, values: setCaptureValue(draft.values, draft.index, event.target.value) })} required disabled={busy} /><Button variant="primary" type="submit" disabled={busy}><Send size={17} aria-hidden="true" /> ادامه</Button></form>{answerError && <p className="knowledge-error" role="alert">{answerError}</p>}<div className="row wrap">{draft.index >= 3 && <Button size="sm" disabled={busy} onClick={() => { setAnswerError(""); update(skipCapture(draft)); }}>رد کردن سؤال</Button>}{draft.index > 0 && <Button size="sm" variant="ghost" disabled={busy} onClick={() => { setAnswerError(""); update({ ...draft, index: draft.index - 1 }); }}>سؤال قبل</Button>}</div></> : <div className="row wrap"><Button variant="primary" disabled={busy} onClick={onSave}>ثبت تجربه</Button><Button disabled={busy} onClick={() => update({ ...draft, index: 4 })}>ویرایش پاسخ‌ها</Button></div>}
   </>;
 }
-function FileMode({ draft, update, busy, note, setNote }: ModeProps & { note: string; setNote: (value: string) => void }) {
+export function FileMode({ draft, update, busy, note, setNote }: ModeProps & { note: string; setNote: (value: string) => void }) {
   const [error, setError] = useState("");
   return <>
     <div><h2 className="row"><Upload size={20} aria-hidden="true" /> فایل تجربه را اضافه کن</h2><p className="mini">فایل یا متن تجربه را اضافه کن. پردازش خودکار فایل در حال حاضر در دسترس نیست.</p></div>
