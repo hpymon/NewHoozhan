@@ -1,7 +1,11 @@
 import { gotoWorkspace, reloadWorkspace } from "./authenticated-workspace";
 import { expect, test, type Page } from "@playwright/test";
-const sample = "سؤال نمونه پل دانش";
-const user = (page: Page) => page.getByRole("combobox", { name: "کاربر نمایشی" });
+const sample = "سؤال نمونه تعامل درون سازمانی";
+// Test-only demo identity selection; the application no longer exposes a selector.
+async function selectFixturePerson(page: Page, id: string) {
+  await page.evaluate((value) => sessionStorage.setItem("hoozhan:demo:team-person", value), id);
+  await reloadWorkspace(page);
+}
 async function openQuestion(page: Page) {
   await page.getByRole("button", { name: "پرسش جدید" }).click();
   const dialog = page.getByRole("dialog");
@@ -26,7 +30,9 @@ test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/team-qa");
   await expect(page.getByRole("heading", { name: "تعامل درون سازمانی", exact: true })).toBeVisible();
 });
-test("new question enters the correct inbox and filters follow the selected demo account", async ({ page }) => {
+test("all questions stay visible without a demo-user selector; team actions stay restricted", async ({ page }) => {
+  await expect(page.getByRole("combobox", { name: "کاربر نمایشی" })).toHaveCount(0);
+  await expect(page.locator(".bridge-team")).toHaveCount(0);
   await expect(page.getByText("هنوز پرسشی در این بخش نیست.")).toBeVisible();
   await sendQuestion(page);
   await page.getByRole("button", { name: "دریافتی", exact: true }).click();
@@ -34,12 +40,15 @@ test("new question enters the correct inbox and filters follow the selected demo
   await page.getByRole("button", { name: "ارسالی", exact: true }).click();
   await expect(page.getByRole("heading", { name: sample })).toBeVisible();
   await expect(page.getByRole("button", { name: "ثبت پاسخ", exact: true })).toHaveCount(0);
-  await user(page).selectOption("p8");
-  await expect(page.getByText("هنوز پرسشی در این بخش نیست.")).toBeVisible();
-  await user(page).selectOption("p7");
+  await selectFixturePerson(page, "p8");
+  await expect(page.getByRole("heading", { name: sample })).toBeVisible();
+  await expect(page.getByRole("button", { name: "ثبت پاسخ", exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "در انتظار پاسخ", exact: true }).click();
+  await expect(page.getByRole("heading", { name: sample })).toBeVisible();
+  await selectFixturePerson(page, "p7");
   await expect(page.getByRole("button", { name: "مشاهده پروفایل من" })).toHaveAttribute("title", "پروفایل مریم محمدی");
   await reloadWorkspace(page);
-  await expect(user(page)).toHaveValue("p7");
+  await expect(page.getByRole("combobox", { name: "کاربر نمایشی" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: sample })).toBeVisible();
   await expect(page.getByRole("button", { name: "ثبت پاسخ", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "اعلان‌ها" }).click();
@@ -54,7 +63,7 @@ test("question and response preserve exact sources and conversion submits a pend
   await page.getByRole("button", { name: /راهنمای ثبت حادثه خسارت.*v1.0/ }).click();
   await expect(page.getByRole("dialog")).toContainText("نسخه پایه");
   await page.keyboard.press("Escape");
-  await user(page).selectOption("p7");
+  await selectFixturePerson(page, "p7");
   await page.getByRole("button", { name: "ثبت پاسخ", exact: true }).click();
   await page.getByRole("dialog").getByRole("button", { name: "ثبت پاسخ", exact: true }).click();
   await expect(page.getByRole("dialog").getByRole("alert")).toContainText("پاسخ الزامی");
@@ -63,7 +72,7 @@ test("question and response preserve exact sources and conversion submits a pend
   await page.getByRole("dialog").getByRole("button", { name: "ثبت پاسخ", exact: true }).click();
   await expect(page.getByText("پاسخ آزمایشی تیم Core", { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: "تبدیل به سند دانش" })).toHaveCount(0);
-  await user(page).selectOption("p4");
+  await selectFixturePerson(page, "p4");
   await expect(page.locator(".bridge-question")).toContainText("آرش کاظمی");
   await page.getByRole("button", { name: "اعلان‌ها" }).click();
   await expect(page.getByRole("dialog")).toContainText("۱ پرسش ارسالی پاسخ داده شده");
@@ -91,7 +100,7 @@ test("chat escalation appears in bridge and local dashboard counts remain synchr
   await page.getByRole("dialog").getByRole("combobox", { name: "تیم مقصد" }).selectOption("Core");
   await page.getByRole("dialog").getByRole("button", { name: "ارسال به تیم" }).click();
   await expect(page.getByRole("heading", { name: "xyzzy_98765" })).toBeVisible();
-  await user(page).selectOption("p7");
+  await selectFixturePerson(page, "p7");
   await page.getByRole("link", { name: "صفحه اصلی هوژان", exact: true }).click();
   await expect(page.locator(".bridge-line").filter({ hasText: "پرسش‌های دریافتیِ باز" })).toContainText("۱");
   await page.getByRole("link", { name: "تعامل درون سازمانی", exact: true }).click();

@@ -38,7 +38,7 @@ export function ReportsPage() {
   const paged = paginateReport(rows, page, size);
   const topReason = reasons[0], topDocument = rows[0];
   return <div className="report-workspace">
-    <header className="report-head"><div><span className="overline"><ChartNoAxesCombined size={15} aria-hidden="true" /> مرکز تحلیل و گزارش‌ها</span><h1>گزارش کیفیت پاسخ‌ها</h1><p>اثربخشی پاسخ‌ها، رضایت کاربران و نسخه‌های نیازمند بهبود.</p></div></header>
+    <header className="report-head"><div><h1>گزارش کیفیت پاسخ‌ها</h1></div></header>
     <section className="report-kpis" aria-label="مرکز تحلیل و گزارش‌ها"><ReportMetric label="میانگین امتیاز" value={rating(metrics.average)} icon={Star} tone="gold" /><ReportMetric label="بازخورد ثبت‌شده" value={formatNumber(metrics.total)} icon={MessageCircle} tone="blue" /><ReportMetric label="پاسخ مفید" value={formatNumber(metrics.good)} sub="۴ یا ۵ ستاره" icon={CheckCircle2} tone="teal" /><ReportMetric label="نیازمند بهبود" value={formatNumber(metrics.bad)} sub="۱ یا ۲ ستاره" icon={TriangleAlert} tone="coral" /></section>
     <div className="report-panels">
       <section className="card report-panel report-analysis" aria-label="رضایت کاربران"><div className="report-panel-head"><h2><ChartNoAxesCombined size={19} aria-hidden="true" /> رضایت کاربران</h2></div>

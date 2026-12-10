@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/features/session/model/auth-store";
-import { AlertTriangle, Check, CircleCheck, CodeXml, GitCommitHorizontal, Layers, MessageCircle, Sparkles } from "lucide-react";
+import { AlertTriangle, Check, CircleCheck, GitCommitHorizontal, Layers, MessageCircle, Sparkles } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { create } from "zustand";
@@ -54,8 +54,7 @@ export function CodePage() {
     event.preventDefault(); const next = submitCodeQuestion(state, draft); setState(next); setDraft(next.question);
   }
   return <div className="code-page stack">
-    <header className="code-page-head"><div><span className="overline">هوژان / عضو تیم</span><h1>پرسش از سورس کد</h1><p>به‌جای پنل پیچیده تحلیل کد، سؤال بپرس و در صورت نیاز فایل و متد منبع را باز کن.</p></div><span className="pill code-gold">خروجی نمونه</span></header>
-    <section className="code-hero"><span className="code-hero-icon"><CodeXml size={27} aria-hidden="true" /></span><div className="code-hero-copy"><h2>کد چه کاری انجام می‌دهد؟</h2><p>پرسش ساده، پاسخ قابل‌فهم، و یک دکمه برای دیدن شواهد فنی.</p></div></section>
+    <header className="code-page-head"><div><h1>پرسش از سورس کد</h1></div><span className="pill code-gold">خروجی نمونه</span></header>
     <section className="card pad-lg"><div className="card-head"><div><h2 className="code-section-title"><MessageCircle size={20} aria-hidden="true" /> چه چیزی از کد می‌خواهی بدانی؟</h2><p className="code-section-hint">یکی از نمونه‌ها را انتخاب کن؛ تحلیل واقعی پس از اتصال Git در Agent Studio فعال خواهد شد.</p></div></div>
       <div className="code-chips">{scenarios.map((scenario) => <button type="button" className={`code-chip ${state.scenario === scenario ? "active" : ""}`} aria-pressed={state.scenario === scenario} key={scenario} onClick={() => select(scenario)}>{codeCases[scenario].name}</button>)}</div>
       <form className="code-question-form" onSubmit={analyze}><input aria-label="سؤال از کد" value={draft} onChange={(event) => setDraft(event.target.value)} /><Button variant="primary" type="submit"><Sparkles size={18} aria-hidden="true" /> تحلیل نمونه</Button></form>

@@ -55,9 +55,8 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900
   test(`code desktop ${viewport.width}x${viewport.height}: no horizontal overflow`, async ({ page }) => {
     const errors: string[] = []; page.on("pageerror", (error) => errors.push(error.message));
     await page.setViewportSize(viewport); await reloadWorkspace(page); await expect(answer(page)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "کد چه کاری انجام می‌دهد؟", exact: true })).toBeVisible();
-    // The compact introduction must not push the question and answer down the desktop workspace.
-    expect(await page.locator(".code-hero").evaluate((element) => element.getBoundingClientRect().height)).toBeLessThanOrEqual(112);
+    await expect(page.getByRole("heading", { name: "کد چه کاری انجام می‌دهد؟", exact: true })).toHaveCount(0);
+    await expect(page.locator(".code-hero")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     await showEvidence(page).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

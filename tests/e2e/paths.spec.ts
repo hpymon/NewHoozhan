@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 async function openBackend(page: Page) {
   await gotoWorkspace(page, "/paths?job=Backend");
-  await expect(page.getByRole("heading", { name: "مسیرهای شغلی", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "مسیر شغلی", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "مسیر شروع توسعه‌دهنده Backend" })).toBeVisible();
 }
 test.beforeEach(async ({ page }) => {
@@ -90,13 +90,13 @@ test("template editor is restricted to manager, and a requested job selects the 
   await expect(page.getByRole("heading", { name: "مسیر شروع توسعه‌دهنده Frontend" })).toBeVisible();
   await switchRole(page, "عضو تیم"); await gotoWorkspace(page, "/paths?job=Backend");
   await expect(page).toHaveURL(/\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "مسیرهای شغلی" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "مسیر شغلی" })).toHaveCount(0);
 });
 for (const viewport of [{ width: 1366, height: 768 }, { width: 1440, height: 900 }, { width: 1920, height: 1080 }]) {
   test(`paths desktop ${viewport.width}x${viewport.height}: no page overflow`, async ({ page }) => {
     const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
     await page.setViewportSize(viewport); await reloadWorkspace(page);
-    await expect(page.getByRole("heading", { name: "مسیرهای شغلی", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "مسیر شغلی", exact: true })).toBeVisible();
     await expect(page.locator(".path-task-row")).toHaveCount(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);

@@ -110,10 +110,10 @@ export function createChatRepository(storage: () => StorageAdapter, documents: (
       const item = read().teamQuestions.find((question) => question.id === id);
       const person = teamPerson(personId);
       if (!item || !person || !isQuestionSender(item, person) || !item.answer || item.status === "open" || item.docId) throw new Error("این پرسش برای تبدیل به سند در دسترس نیست.");
-      if (!saveBridgeDocument) throw new Error("کتابخانه دانش در دسترس نیست.");
+      if (!saveBridgeDocument) throw new Error("مستندات سازمانی در دسترس نیست.");
       const docId = `bridge-${item.id}`;
       const uploader = person.name;
-      await saveBridgeDocument({ id: docId, title: `پرسش تیمی: ${item.question.slice(0, 65)}`, product: item.product, tags: ["پل دانش", item.to], uploader, kind: "متن", versions: [{ v: "1.0", status: "pending", date: meta().date, note: `پاسخ تیم ${item.to}`, relatedSources: [...item.questionSources, ...(item.answerSources ?? [])], content: `پرسش: ${item.question}\nپاسخ: ${item.answer}` }] });
+      await saveBridgeDocument({ id: docId, title: `پرسش تیمی: ${item.question.slice(0, 65)}`, product: item.product, tags: ["تعامل درون سازمانی", item.to], uploader, kind: "متن", versions: [{ v: "1.0", status: "pending", date: meta().date, note: `پاسخ تیم ${item.to}`, relatedSources: [...item.questionSources, ...(item.answerSources ?? [])], content: `پرسش: ${item.question}\nپاسخ: ${item.answer}` }] });
       const state = read();
       write({ ...state, teamQuestions: state.teamQuestions.map((question) => question.id === id ? { ...question, docId } : question) });
     },
