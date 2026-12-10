@@ -4,7 +4,7 @@ const summary = (page: Page) => page.locator(".capture-summary");
 const save = (page: Page) => summary(page).getByRole("button", { name: "ثبت تجربه", exact: true });
 const problem = (page: Page) => summary(page).getByRole("textbox", { name: "مشکل *", exact: true });
 const solution = (page: Page) => summary(page).getByRole("textbox", { name: "راه‌حل *", exact: true });
-test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/extract"); await expect(page.getByRole("heading", { name: "تجربه‌نگار", exact: true })).toBeVisible(); });
+test.beforeEach(async ({ page }) => { await gotoWorkspace(page, "/extract"); await expect(page.getByRole("heading", { name: "اشتراک تجربه", exact: true })).toBeVisible(); });
 test("guided experience saves pending document with selected source and increments dashboard", async ({ page }) => {
   const requests: string[] = []; page.on("request", (request) => { if (request.url().includes("/api/") && !request.url().includes("/api/v1/auth/")) requests.push(request.url()); });
   await expect(summary(page).getByRole("combobox", { name: "محصول", exact: true })).toBeVisible();
@@ -26,7 +26,7 @@ test("task sample uses editable local summary and reset clears it", async ({ pag
   await page.getByRole("button", { name: /متن تسک \/ کامنت/ }).click(); await page.getByRole("button", { name: "ساخت خلاصه از متن" }).click(); await expect(page.getByRole("alert")).toContainText("متن تسک");
   await page.getByRole("button", { name: "قرار دادن نمونه" }).click(); await page.getByRole("button", { name: "ساخت خلاصه از متن" }).click(); await expect(solution(page)).toHaveValue(/قبل از ثبت درخواست/);
   await expect(summary(page).getByRole("textbox", { name: "تسک", exact: true })).toHaveValue("RITS-5401");
-  await page.getByRole("link", { name: "صفحه اصلی هوژان", exact: true }).click(); await page.getByRole("link", { name: "تجربه‌نگار", exact: true }).click();
+  await page.getByRole("link", { name: "صفحه اصلی هوژان", exact: true }).click(); await page.getByRole("link", { name: "اشتراک تجربه", exact: true }).click();
   await expect(solution(page)).toHaveValue(/قبل از ثبت درخواست/);
   await solution(page).fill(""); await save(page).click(); await expect(summary(page).getByRole("alert")).toContainText("مشکل و راه‌حل");
   await page.getByRole("button", { name: "شروع دوباره" }).click(); await expect(problem(page)).toHaveValue(""); await expect(page.getByRole("button", { name: /گفت‌وگو با هوژان/ })).toHaveAttribute("aria-pressed", "true");

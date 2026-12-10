@@ -11,10 +11,13 @@ const expected = {
   team: ['docs','chat','code','team-qa','extract','lifecycle','reports'],
 };
 const expectedLabels = {
-  manager: ['مسیر شغلی','پیشرفت نیروها','بررسی نسخه‌ها','فهرست تیم','کتابخانه دانش','هوش سورس‌کد','گزارش کیفیت دانش'],
-  new: ['مسیر من','از هوژان بپرس','هوش سورس‌کد','پل دانش','تجربه‌نگار'],
-  team: ['کتابخانه دانش','از هوژان بپرس','هوش سورس‌کد','پل دانش','تجربه‌نگار','نسخه‌ها و تغییرات','گزارش کیفیت دانش'],
+  manager: ['مسیر شغلی','پیشرفت نیروها','بررسی نسخه‌ها','فهرست تیم','مستندات سازمانی','پرسش از سورس کد','گزارش کیفیت پاسخ‌ها'],
+  new: ['مسیر یادگیری من','از هوژان بپرس','پرسش از سورس کد','تعامل درون سازمانی','اشتراک تجربه'],
+  team: ['مستندات سازمانی','از هوژان بپرس','پرسش از سورس کد','تعامل درون سازمانی','اشتراک تجربه','تاریخچه مستندات','گزارش کیفیت پاسخ‌ها'],
 };
+test('the common dashboard has the new display label', () => {
+  assert.equal(pages.dashboard.label, 'میز کار من');
+});
 for (const [serverRole, localRole, home] of [['owner','manager','manager'],['trainee','new','onboard'],['member','team','dashboard']]) {
   test(`${serverRole}: selected membership controls the exact menu and home`, () => {
     const role = workspaceRoleFor(session([org(serverRole)]), 1);

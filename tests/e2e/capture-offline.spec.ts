@@ -8,7 +8,7 @@ const solution = (page: Page) => summary(page).getByRole("textbox", { name: "ر�
 
 test.beforeEach(async ({ page }) => {
   await gotoWorkspace(page, "/extract");
-  await expect(page.getByRole("heading", { name: "تجربه‌نگار", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "اشتراک تجربه", exact: true })).toBeVisible();
   // Simulate the OS/browser offline signal while the loopback Vite server remains
   // reachable. No repository, storage, QueryClient or API response is mocked.
   const online = await page.evaluate(() => {
