@@ -139,3 +139,16 @@ test("shows a friendly error for rejected credentials", async ({ page }) => {
   await page.goto("/login"); await fillLogin(page);
   await expect(page.getByRole("alert")).toHaveText("ایمیل یا رمز عبور درست نیست.");
 });
+test("tester shortcuts fill credentials without exposing them in the banner", async ({ page }) => {
+  await page.goto("/login");
+  const banner = page.getByRole("complementary", { name: "ورود آزمایشی" });
+  await expect(banner.getByRole("button")).toHaveText(["مدیر تیم", "عضو تیم", "نیروی جدید"]);
+  await expect(banner).not.toContainText("@hoozhan-ekm.ir");
+  await banner.getByRole("button", { name: "مدیر تیم" }).click();
+  await expect(page.getByLabel("ایمیل سازمانی")).toHaveValue("s.parchini@hoozhan-ekm.ir");
+  await expect(page.getByLabel("رمز عبور", { exact: true })).toHaveValue("hoozhan123");
+  await banner.getByRole("button", { name: "عضو تیم" }).click();
+  await expect(page.getByLabel("ایمیل سازمانی")).toHaveValue("a.katani@hoozhan-ekm.ir");
+  await banner.getByRole("button", { name: "نیروی جدید" }).click();
+  await expect(page.getByLabel("ایمیل سازمانی")).toHaveValue("f.movaghari@hoozhan-ekm.ir");
+});

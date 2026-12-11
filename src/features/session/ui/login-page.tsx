@@ -20,6 +20,8 @@ export function LoginPage() {
   const [error, setError] = useState("");
   const request = useRef<AbortController | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
+  const passwordInput = useRef<HTMLInputElement>(null);
   const selected = session?.organizations.find((org) => org.id === organizationId);
   const role = workspaceRoleFor(session, organizationId);
   const needsOrganization = Boolean(session?.organizations.length && !selected);
@@ -62,6 +64,12 @@ export function LoginPage() {
       request.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
+  }
+
+  function fillTestAccount(email: string) {
+    if (!emailInput.current || !passwordInput.current) return;
+    emailInput.current.value = email;
+    passwordInput.current.value = "hoozhan123";
   }
 
   function submitOrganization(event: FormEvent<HTMLFormElement>) {
@@ -110,11 +118,11 @@ export function LoginPage() {
             <form className="login-form" onSubmit={submitLogin}>
               <div className="login-field">
                 <label htmlFor="login-email">ایمیل سازمانی</label>
-                <div className="login-input"><Mail size={18} aria-hidden="true" /><input id="login-email" name="email" type="email" dir="ltr" autoComplete="username" placeholder="name@company.com" required disabled={busy} /></div>
+                <div className="login-input"><Mail size={18} aria-hidden="true" /><input ref={emailInput} id="login-email" name="email" type="email" dir="ltr" autoComplete="username" placeholder="name@company.com" required disabled={busy} /></div>
               </div>
               <div className="login-field">
                 <label htmlFor="login-password">رمز عبور</label>
-                <div className="login-input"><LockKeyhole size={18} aria-hidden="true" /><input id="login-password" name="password" type={visible ? "text" : "password"} dir="ltr" autoComplete="current-password" required disabled={busy} />
+                <div className="login-input"><LockKeyhole size={18} aria-hidden="true" /><input ref={passwordInput} id="login-password" name="password" type={visible ? "text" : "password"} dir="ltr" autoComplete="current-password" required disabled={busy} />
                   <button type="button" className="login-eye" onClick={() => setVisible(!visible)} aria-label={visible ? "پنهان کردن رمز عبور" : "نمایش رمز عبور"} disabled={busy}>{visible ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}</button>
                 </div>
               </div>
@@ -155,6 +163,11 @@ export function LoginPage() {
           <img src="/knowledge-orbit.svg" alt="" width={350} height={225} />
         </aside>
       </div>
+      {!session && <aside className="login-test-banner" aria-label="ورود آزمایشی">
+        <button type="button" onClick={() => fillTestAccount("s.parchini@hoozhan-ekm.ir")} disabled={busy}>مدیر تیم</button>
+        <button type="button" onClick={() => fillTestAccount("a.katani@hoozhan-ekm.ir")} disabled={busy}>عضو تیم</button>
+        <button type="button" onClick={() => fillTestAccount("f.movaghari@hoozhan-ekm.ir")} disabled={busy}>نیروی جدید</button>
+      </aside>}
     </main>
   );
 }
