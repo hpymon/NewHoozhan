@@ -1,60 +1,146 @@
-# هوژان — Hoozhan Stable v0.1.0
+# Hoozhan | Frontend
 
-نسخه به‌روزشده فرانت‌اند با ورود API، مسیرهای محافظت‌شده و سه نقش واقعی بک‌اند `owner` (مدیر تیم)، `trainee` (نیروی جدید) و `member` (عضو تیم). طراحی داشبوردهای قبلی و داده‌های نمونه ماژول‌ها حفظ شده‌اند. قرارداد نقش‌ها، راهنمای اتصال و نتیجه بررسی‌های این تغییر در `docs/AUTH-RBAC.md` قرار دارد.
+**Organizational Knowledge Management & Employee Onboarding Platform**
 
-## پیش‌نیازهای اجرا (Windows)
+Hoozhan helps teams organize their knowledge, access documents, ask AI-powered questions, and guide new employees through structured learning paths.
 
-| نرم‌افزار | ضرورت |
-|---|---|
-| Node.js >= 22.12.0 (ترجیحاً LTS سازگار) | الزامی؛ همراه npm |
-| Microsoft Edge به‌روز | مرور و تست Playwright Desktop |
-| Visual Studio Code | پیشنهادی برای توسعه |
-| Git | اختیاری برای مدیریت سورس |
-| PHP CLI | فقط برای تست اختیاری قرارداد multipart؛ برای اجرای فرانت لازم نیست |
+This repository contains the Persian, right-to-left (RTL) web application. It provides role-based dashboards and connects users to the Hoozhan backend and AI capabilities.
 
-دانلود: https://nodejs.org/en/download ؛ https://code.visualstudio.com/download ؛ https://www.microsoft.com/edge/download ؛ https://git-scm.com/downloads
+## Features
 
-نیازی به Docker، Python، XAMPP، پایگاه داده یا نصب دستی کتابخانه‌های React نیست. نصب اولیه وابستگی‌های npm به دسترسی رجیستری سازمانی یا اینترنت نیاز دارد؛ زمان اجرای دموی نصب‌شده، فونت و داده‌های نمونه محلی هستند. افزونه‌های اختیاری VS Code: Biome، Tailwind CSS IntelliSense، Playwright Test for VSCode.
+| Feature | Description |
+| --- | --- |
+| Authentication | Sign in through the backend API and access protected pages. |
+| Role-based dashboards | Display the workspace and navigation appropriate to each user's role. |
+| Organizational knowledge | Browse, add, and view organizational documents and their details. |
+| Knowledge organization | Organize knowledge by product and browse document resources and version history. |
+| Code sources | Work with software project resources and code-related conversations. |
+| AI conversations | Ask questions about organizational knowledge and source material. |
+| Learning paths | Define structured training paths with stages, tasks, and learning resources. |
+| Job-based onboarding | Access relevant learning paths based on an employee's job title. |
+| Employee onboarding | Study resources, complete learning tasks, and follow personal progress. |
+| Employee progress dashboard | Help managers follow employees' learning activities and progress. |
+| AI assessments | Generate and view quizzes to support knowledge assessment. |
+| Persian RTL interface | Provide Persian navigation, dashboards, and learning workflows. |
 
-## راه‌اندازی
+> API authentication is connected. Integration of the remaining modules is incremental; some screens may still use local or sample data. Quiz submission, scoring, and integration of quiz results into the manager's progress dashboard are not yet confirmed as complete.
 
-۱. ZIP نسخه به‌روزشده را استخراج کنید. پوشه حاوی `package.json` و `package-lock.json` را در VS Code باز کنید.
-۲. در Terminal همان پوشه:
+## Technology Stack
 
-```powershell
-node -v
-npm.cmd -v
-npm.cmd ci --ignore-scripts
-npm.cmd run dev
+| Technology | Purpose |
+| --- | --- |
+| React | User interface and reusable components |
+| TypeScript | Type-safe frontend development |
+| Vite | Development server and production build |
+| Tailwind CSS | Styling and layout |
+| Biome | Code formatting and linting |
+| Vitest | Automated unit tests |
+| Playwright | Desktop browser and end-to-end tests |
+| Node.js / npm / Yarn | Development runtime and dependency management |
+| REST API / Laravel | Integration with the Hoozhan backend |
+| AI / RAG | AI conversations, knowledge retrieval, and quiz generation |
+| Python / PostgreSQL | External AI service and its database |
+
+The Laravel backend uses PostgreSQL for application data. Neither database nor the Python service needs to be installed to run the frontend itself.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    User[Web Browser] --> Frontend[React Frontend]
+    Frontend -->|REST API| Backend[Laravel Backend API]
+    Backend --> DB[(PostgreSQL)]
+    Backend -->|REST API| AI[External AI Service - Python]
+    AI --> AIDB[(PostgreSQL - AI Service)]
 ```
 
-۳. آدرس http://localhost:5173 را باز کنید. اگر پورت درگیر است، `npm.cmd run dev -- --port 5174` و سپس http://localhost:5174. برای توقف سرور در ترمینال Ctrl+C.
+The frontend handles the user experience. Laravel manages authentication, permissions, and application data. A separate Python service provides AI capabilities. This diagram shows the intended service boundaries; API integration is being completed module by module.
 
-نصب با `npm ci` باید از فایل قفل همراه ZIP انجام شود. از نصب دوباره نسخه‌های جدید، `npm audit fix --force` یا حذف فایل قفل بدون بررسی تیم خودداری کنید. برای مشاهده تغییرات، Ctrl+F5 را در مرورگر بزنید نه VS Code.
+## User Roles
 
-## کنترل کیفیت و Build
+| Role | Main responsibility |
+| --- | --- |
+| `owner` | Manage the team workspace, knowledge resources, learning paths, and employee progress. |
+| `member` | Access organizational knowledge, AI conversations, and available learning activities. |
+| `trainee` | Follow assigned learning paths, study resources, complete tasks, and take quizzes. |
 
-```powershell
-npm.cmd run lint
-npm.cmd run typecheck
-npm.cmd run test
-npm.cmd run build
+The frontend uses roles returned by the backend to determine access to pages. Backend permissions remain the source of truth for access to organizational data.
+
+## Employee Onboarding
+
+```text
+Learning Path
+  - Stage
+      - Task
+          - Learning Resources (Documents)
+```
+
+Managers define learning paths for job roles. Employees follow relevant paths, study resources, and complete tasks. AI assessments support learning; full quiz result reporting is being integrated.
+
+## Getting Started
+
+### Requirements
+
+- Node.js 22.12+ (compatible LTS version recommended).
+- npm or Yarn, according to the repository's committed lockfile.
+- A modern browser; Microsoft Edge for the configured desktop E2E tests.
+- Access to the Hoozhan backend API for connected features.
+
+### Installation
+
+From the project root, install dependencies using the committed lockfile:
+
+```bash
+# If the repository uses yarn.lock
+yarn install
+```
+
+For a checkout using `package-lock.json`, use `npm ci --ignore-scripts` instead. Do not mix package managers or replace the lockfile without reviewing the dependency changes.
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173).
+
+On Windows PowerShell, use `npm.cmd` instead of `npm` if script execution is restricted.
+
+## API Documentation
+
+| Service | Documentation |
+| --- | --- |
+| Hoozhan Backend API | [Swagger UI](https://api.hoozhan-ekm.ir/docs) |
+| External AI Service | [Swagger UI](https://ai.hoozhan-ekm.ir/docs#/) |
+| Local Backend API | [Swagger UI](http://localhost:8000/docs) |
+
+Configure the API addresses using the project's existing frontend configuration. Use the backend API for authenticated application operations. Keep private AI service credentials on the server; never expose API keys in frontend code.
+
+## Development & Testing
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run preview
+```
+
+The production build is generated in `dist/`.
+
+Additional desktop and build checks (run after building):
+
+```bash
 node scripts/check-bundle.mjs
-npm.cmd audit
-npm.cmd run test:e2e -- --project=desktop --workers=1
+npm run test:e2e -- --project=desktop --workers=1
 ```
 
-آزمون‌های نقش و ورود به‌روزرسانی شده‌اند؛ تعداد آزمون‌های نسخه Stable قبلی دیگر معیار این نسخه نیست. تست مرورگر از Edge نصب‌شده و پورت 4173 استفاده می‌کند. پیش از اجرای آن، Build لازم است. بررسی‌های موبایل جزو معیار پذیرش این نسخه نیستند. خروجی Build در `dist/` تولید می‌شود و در ZIP سورس قرار ندارد. برای مشاهده Build محلی: `npm.cmd run preview`.
+Desktop E2E tests use Microsoft Edge and port `4173`. The original Stable release did not include mobile testing in its acceptance criteria.
 
-## گردش کار و قرارداد بک‌اند
+## Security
 
-- `docs/HANDOFF-BACKEND.md`: راهنمای شروع تیم PHP، نقاط اتصال، گردش‌کارهای بین ماژولی و ترتیب پیشنهادی توسعه.
-- `docs/api/Hoozhan_Backend_API_Requirements_V24_Rev_0.6_Module_14.docx`: قرارداد پیشنهادی اصلی شامل ۷۰ عملیات؛ طبقه‌بندی فقط محصول است.
-- `docs/api/knowledge-v1.md`: جزئیات چهار عملیات HTTP موجود ولی غیرفعال.
-- `docs/QA-REPORT.md`: نتیجه تست‌های واقعی کاربر تا ماژول ۱۴. این گزارش وضعیت «در انتظار پذیرش» را در مستندهای قبلی جایگزین می‌کند؛ قرارداد API تغییر نکرده است.
-- `docs/module-*.md` و `docs/superpowers/`: سابقه توسعه و تست مرحله‌ای؛ برای تصمیم‌های جاری، قرارداد 0.6 و گزارش تحویل اولویت دارند. اشاره‌های قدیمی به پروژه به‌عنوان فیلد طبقه‌بندی یا نسخه‌های قبلی، تاریخی‌اند.
-- `RELEASE-MANIFEST.json`: فهرست SHA-256 فایل‌های بسته، شامل فایل قفل واقعی محیط پذیرفته‌شده.
-
-## نکته امنیتی
-
-ورود به API واقعی متصل است و ورود به صفحات فقط با نشست فعال و نقش دریافتی از سرور امکان‌پذیر است. توکن فقط در حافظه نگهداری می‌شود؛ با Refresh یا باز کردن تب جدید باید دوباره وارد شوید. نقش‌های مجاز از پاسخ Backend خوانده می‌شوند و تغییر نقش نمایشی حذف شده است. در صورت نبود نقش معتبر، دسترسی داده نمی‌شود. داده‌های عملیاتی ماژول‌ها هنوز نمونه و محلی هستند؛ کنترل دسترسی واقعی منابع و جداسازی سازمان‌ها باید در Backend اعمال شود. از ورود اطلاعات محرمانه خودداری کنید. جزئیات پاسخ مورد انتظار و محدودیت تست در `docs/AUTH-RBAC.md` آمده است.
+- Protected pages require an authenticated session and a valid backend role.
+- The original authentication implementation stores the access token in memory; refreshing or opening a new tab requires signing in again unless session persistence has since been updated.
+- The backend must enforce organization isolation and resource permissions independently of frontend access checks.
+- Do not commit credentials or expose confidential data in demo screens that still use local storage or sample data.
