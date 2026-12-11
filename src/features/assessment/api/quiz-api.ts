@@ -1,12 +1,10 @@
-// Quiz requests go to the AI service directly, separately from the document API.
-// Never place a server API key in the browser bundle.
-const base = "https://ai.hoozhan-ekm.ir/quizzes";
-const quizApiKey = "EW3hjC55KzXV2bUCZ23nVSmwB2bwp6zoWTguF0n6ZJDA3Kr8";
+// Quiz API uses the same authenticated client and base URL as the rest of the app.
+const base = "/v1/quizzes";
 type AnswerValue = string | number;
 export interface QuizQuestion { id: AnswerValue | null; text: string; options: string[]; optionValues: AnswerValue[] }
 export interface QuizAnswer { question_id: AnswerValue; selected_option: AnswerValue }
 export type QuizResult = { status: "pending" } | { status: "ready"; percent: number };
-export interface QuizProgress { total: number; completed: number; questions: QuizQuestion[] }
+export interface QuizProgress { total: number; completed: number; questions: QuizQuestion[]; status?: "generating" | "ready" | "failed"; error?: string }
 export class QuizRequestError extends Error {
   readonly status: number | null;
   constructor(message: string, status: number | null = null) { super(message); this.name = "QuizRequestError"; this.status = status; }
@@ -74,32 +72,87 @@ export function buildQuizAnswers(questions: readonly QuizQuestion[], selected: R
 }
 export function parseQuizProgress(value: unknown): QuizProgress {
   const body = payload(value);
+  const rawStatus = body?.status;
+  const state = typeof rawStatus === "string" ? rawStatus.toLowerCase() : undefined;
+  if (state !== undefined && !["generating", "ready", "failed"].includes(state)) {
+    throw new QuizRequestError("وضعیت ساخت آزمون در پاسخ سرویس معتبر نیست.");
+  }
   const counts = record(body?.progress) ?? body;
-  const { total, completed } = counts ?? {};
+  const rawTotal = counts?.total;
+  const rawCompleted = counts?.completed;
+  const questions = parseQuestions(body?.questions);
+  // Explicit status can arrive without progress counters. For ready, use the
+  // actual number of questions instead of falsely showing zero completed.
+  const total = rawTotal === undefined && state ? (state === "ready" ? questions.length : 0) : rawTotal;
+  const completed = rawCompleted === undefined && state ? (state === "ready" ? total : 0) : rawCompleted;
   if (typeof total !== "number" || typeof completed !== "number" || !Number.isSafeInteger(total) || !Number.isSafeInteger(completed) || total < 0 || completed < 0 || completed > total) {
     throw new QuizRequestError("مقادیر total و completed در پاسخ سرویس آزمون معتبر نیستند.");
   }
-  return { total, completed, questions: parseQuestions(body?.questions) };
+  if (state === "failed") {
+    const detail = body?.error ?? body?.message;
+    return { status: "failed", total, completed, questions, error: typeof detail === "string" && detail.trim() ? detail : "ساخت آزمون ناموفق بود." };
+  }
+  return { total, completed, questions, ...(state ? { status: state as "generating" | "ready" } : {}) };
 }
 export function isQuizReady(progress: QuizProgress | undefined): boolean {
-  return !!progress && progress.total > 0 && progress.completed === progress.total;
+  if (!progress || progress.status === "failed" || progress.status === "generating") return false;
+  if (progress.status === "ready") return true;
+  return progress.total > 0 && progress.completed === progress.total;
 }
 export function progressPercent(progress: QuizProgress | undefined): number {
-  if (!progress || progress.total === 0) return 0;
-  return isQuizReady(progress) ? 100 : Math.min(99.9, progress.completed / progress.total * 100);
+  if (!progress) return 0;
+  if (isQuizReady(progress)) return 100;
+  if (progress.total === 0) return 0;
+  return Math.min(99.9, progress.completed / progress.total * 100);
 }
+// React Query starts the next /run request after the preceding one has settled.
+// A successful non-ready response triggers the next request without waiting. Network/API failures retry after a small
+// backoff so an unavailable service is not hammered in a tight loop.
 export function pollingDelay(progress: QuizProgress | undefined, error: unknown): number | false {
   if (isQuizReady(progress)) return false;
-  if (!error) return 2000;
-  if (error instanceof QuizRequestError && (error.status === null || (error.status < 500 && error.status !== 408 && error.status !== 429))) return false;
-  return 5000;
+  if (error) return 5000;
+  return 0;
+}
+export function isQuizPollingErrorRecoverable(_error: unknown): boolean {
+  return true;
 }
 async function request(userId: number, path: string, method: "GET" | "POST", fetcher: typeof fetch, signal?: AbortSignal, body?: unknown, allowEmpty = false): Promise<unknown> {
   if (!Number.isSafeInteger(userId) || userId <= 0) throw new QuizRequestError("شناسه کاربر واردشده معتبر نیست.");
-  const timeout = AbortSignal.timeout(15000);
+  const isQuizRun = method === "POST" && /\/quizzes\/[^/]+\/run$/.test(path);
+  // Production requests go through the shared Axios client, which attaches the
+  // logged-in user's Bearer token and X-Organization-ID: 1 automatically.
+  // The injectable fetcher is retained for isolated contract tests.
+  if (fetcher === fetch) {
+    const { apiClient } = await import("../../../shared/api/client");
+    try {
+      const response = await apiClient.request<unknown>({
+        url: path,
+        method,
+        headers: { "X-User-ID": String(userId) },
+        ...(body === undefined ? {} : { data: body }),
+        ...(signal ? { signal } : {}),
+        ...(isQuizRun ? { timeout: 60000 } : {}),
+      });
+      if (allowEmpty && (response.status === 202 || response.status === 204 || response.data === "")) return undefined;
+      if (typeof response.data === "string") {
+        try { return JSON.parse(response.data) as unknown; }
+        catch { throw new QuizRequestError("پاسخ سرویس آزمون JSON معتبر نیست."); }
+      }
+      return response.data;
+    } catch (error) {
+      if (error instanceof QuizRequestError) throw error;
+      const response = (error as { response?: { status?: number; data?: unknown } })?.response;
+      if (method === "POST" && response?.status === 422 && record(record(response.data)?.error)?.code === "document_not_found") {
+        throw new QuizRequestError("نسخه یکی از مستندات در سرویس هوش مصنوعی یافت نشد. پردازش و ثبت نسخه در سرویس RAG را بررسی کنید.", 422);
+      }
+      if (typeof response?.status === "number") throw new QuizRequestError(`دریافت اطلاعات آزمون ناموفق بود (HTTP ${response.status}).`, response.status);
+      throw error;
+    }
+  }
+  const timeout = AbortSignal.timeout(isQuizRun ? 60000 : 15000);
   const result = await fetcher(path, {
     method, credentials: "omit", cache: "no-store", redirect: "error",
-    headers: { Accept: "application/json", "X-User-ID": String(userId), "x-api-key": quizApiKey, ...(method === "POST" ? { "Content-Type": "application/json" } : {}) },
+    headers: { Accept: "application/json", "X-User-ID": String(userId), "X-Organization-ID": "1", ...(method === "POST" ? { "Content-Type": "application/json" } : {}) },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
@@ -120,15 +173,14 @@ async function request(userId: number, path: string, method: "GET" | "POST", fet
   }
   try { return await result.json(); } catch { throw new QuizRequestError("پاسخ سرویس آزمون JSON معتبر نیست."); }
 }
-// Integration contract assumed until the AI OpenAPI is available:
-// POST /quizzes {document_ids: published version IDs} -> {id|quiz_id}; GET /quizzes/{id} -> {total,completed}.
+// API contract: POST /v1/quizzes creates the quiz; POST /v1/quizzes/{id}/run checks generation status.
 // Keep contract-specific changes here, not in onboarding or shared API modules.
 export async function createQuiz(userId: number, versionIds: readonly string[], fetcher: typeof fetch = fetch): Promise<string> {
   if (!versionIds.length) throw new QuizRequestError("برای ساخت آزمون، مسیر یادگیری باید منبع مستند داشته باشد.");
-  return parseQuizId(await request(userId, base, "POST", fetcher, undefined, { title: "آزمون ارزیابی", document_ids: versionIds, difficulty: "hard" }));
+  return parseQuizId(await request(userId, base, "POST", fetcher, undefined, { title: "آزمون ارزیابی", document_ids: versionIds, question_count: 10, difficulty: "hard" }));
 }
 export async function getQuiz(userId: number, id: string, signal?: AbortSignal, fetcher: typeof fetch = fetch): Promise<QuizProgress> {
-  return parseQuizProgress(await request(userId, `${base}/${encodeURIComponent(validId(id))}`, "GET", fetcher, signal));
+  return parseQuizProgress(await request(userId, `${base}/${encodeURIComponent(validId(id))}/run`, "POST", fetcher, signal));
 }
 
 // Submit requires an answers dictionary keyed by question ID (confirmed by the API 422 dict_type error).

@@ -2,7 +2,7 @@ import { AlertCircle, ArrowLeft } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
 import { formatNumber as fmt } from "@/shared/lib/utils";
-import { isQuizReady, progressPercent, type QuizProgress } from "../api/quiz-api";
+import { isQuizPollingErrorRecoverable, isQuizReady, progressPercent, type QuizProgress } from "../api/quiz-api";
 import { displayedProgressPercent, interpolateProgress, progressAnimationDuration } from "../model/progress-animation";
 import "./assessment.css";
 
@@ -33,12 +33,14 @@ function useAnimatedPercent(target: number): number {
   return Math.min(target, shown);
 }
 
-export function AssessmentProgress({ progress, error, busy, retry, onStart }: {
-  progress: QuizProgress | undefined; error: unknown; busy: boolean; retry: () => void; onStart?: () => void;
+export function AssessmentProgress({ progress, error, polling, onStart }: {
+  progress: QuizProgress | undefined; error: unknown; polling: boolean; onStart?: () => void;
 }) {
   const animatedPercent = useAnimatedPercent(progressPercent(progress));
   const percent = displayedProgressPercent(animatedPercent);
-  const ready = isQuizReady(progress) && percent === 100 && !error;
+  const retryingAutomatically = polling && Boolean(error) && isQuizPollingErrorRecoverable(error);
+  const failure = polling ? null : error;
+  const ready = isQuizReady(progress) && percent === 100;
   return <div className="assessment-progress" dir="rtl">
     <div className="assessment-progress-heading">
       <span className={`assessment-progress-icon${ready ? " ready" : ""}`}>
@@ -47,9 +49,10 @@ export function AssessmentProgress({ progress, error, busy, retry, onStart }: {
       <strong aria-live="polite">{ready ? "آزمون آماده است" : "در حال ایجاد آزمون"}</strong>
       <b className="assessment-percent">{fmt(percent)}٪</b>
     </div>
-    <div className={`assessment-track${!ready && !error ? " is-generating" : ""}`} role="progressbar" aria-label="پیشرفت ایجاد آزمون" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${animatedPercent}%` }} /></div>
+    <div className={`assessment-track${!ready && (!failure || retryingAutomatically) ? " is-generating" : ""}`} role="progressbar" aria-label="پیشرفت ایجاد آزمون" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}><span style={{ width: `${animatedPercent}%` }} /></div>
     {progress && <div className="assessment-caption">{fmt(progress.completed)} از {fmt(progress.total)} تکمیل شده</div>}
-    {Boolean(error) && <div role="alert" className="assessment-error"><AlertCircle size={18} aria-hidden="true" /><span>{error instanceof Error ? error.message : "ارتباط با سرویس آزمون ناموفق بود."}</span><Button size="sm" disabled={busy} onClick={retry}>تلاش مجدد</Button></div>}
-    {ready && onStart && <div className="assessment-actions"><Button variant="primary" onClick={onStart}>شروع ارزیابی <ArrowLeft size={17} aria-hidden="true" /></Button></div>}
+    {retryingAutomatically && <div role="status" className="assessment-caption">درخواست بررسی وضعیت موقتاً ناموفق بود؛ تلاش خودکار ادامه دارد.</div>}
+    {Boolean(failure) && !retryingAutomatically && <div role="alert" className="assessment-error"><AlertCircle size={18} aria-hidden="true" /><span>{failure instanceof Error ? failure.message : "ارتباط با سرویس آزمون ناموفق بود."}</span></div>}
+    {ready && onStart && <div className="assessment-actions"><Button variant="primary" onClick={onStart}>مشاهده آزمون <ArrowLeft size={17} aria-hidden="true" /></Button></div>}
   </div>;
 }

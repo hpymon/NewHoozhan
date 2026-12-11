@@ -71,8 +71,8 @@ export function AssessmentLaunch({ disabled, pathId, documentIds }: { disabled: 
   return <Dialog open={open} onOpenChange={changeOpen}>
     <DialogTrigger asChild><Button variant="primary" disabled={disabled || creating}>ارزیابی <Award size={17} aria-hidden="true" /></Button></DialogTrigger>
     <DialogContent title="ایجاد آزمون" description="">
-      <AssessmentProgress progress={quiz ? status.data : undefined} error={quiz ? status.error : creation.error} busy={creating || status.isFetching}
-        retry={() => { if (quiz) void status.refetch(); else create(); }} onStart={() => { setOpen(false); navigate("/assessment"); }} />
+      <AssessmentProgress progress={quiz ? status.data : undefined} error={quiz ? status.error : creation.error} polling={Boolean(quiz)}
+        onStart={() => { setOpen(false); navigate("/assessment"); }} />
     </DialogContent>
   </Dialog>;
 }
