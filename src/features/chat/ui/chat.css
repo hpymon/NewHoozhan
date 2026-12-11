@@ -30,6 +30,7 @@
 .chat-rating-stars { display: flex; gap: 3px; direction: ltr; justify-content: flex-end; border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .chat-rating-stars button { border: 0; background: none; color: #8899ab; font-size: 28px; line-height: 1.2; padding: 2px; }
 .chat-rating-stars button.selected, .chat-rating-stars button:hover { color: #a96a10; }
+.chat-rating-stars button:focus-visible { outline: 2px solid #087c78; outline-offset: 2px; border-radius: 6px; }
 .chat-gold { background: #fff3da; color: #825416; border-color: #f3dfb2; }
 .chat-purple { background: #f2efff; border-color: #e4ddff; color: #6853a2; }
 .chat-form { display: flex; gap: 9px; }

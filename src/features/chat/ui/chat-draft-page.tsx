@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Bot, ChevronDown, History, MessageCircle, Plus, Send } from "lucide-react";
+import { ArrowLeft, Bot, ChevronDown, History, MessageCircle, Plus, Send, Star } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { MAX_QUESTION_LENGTH } from "@/features/dashboard/model/dashboard";
@@ -21,6 +21,16 @@ function renderAssistantText(content: string) {
       ? <span className="chat-parenthetical" key={index}>{part}</span>
       : part
   );
+}
+
+function AnswerRating() {
+  const [stars, setStars] = useState(0);
+  return <section className="chat-feedback" aria-label="امتیاز پاسخ">
+    <div className="chat-feedback-head"><strong className="row"><Star size={18} aria-hidden="true" /> این پاسخ چقدر کمک کرد؟</strong></div>
+    <fieldset className="chat-rating-stars" aria-label="امتیاز پاسخ">
+      {[1, 2, 3, 4, 5].map((number) => <button key={number} type="button" aria-label={`${number} ستاره`} aria-pressed={stars === number} className={stars >= number ? "selected" : ""} onClick={() => setStars(number)}>★</button>)}
+    </fieldset>
+  </section>;
 }
 
 export function ChatDraftPage({ embedded = false, sourceType = "document" }: { embedded?: boolean; sourceType?: AiConversationSourceType }) {
@@ -147,7 +157,7 @@ export function ChatDraftPage({ embedded = false, sourceType = "document" }: { e
       <div className="card-head chat-card-head"><div><h2 className="row">{embedded ? <img src="/code-explore.svg" alt="" width={23} height={23} /> : <MessageCircle size={20} aria-hidden="true" />} {embedded ? "کاوش در کد" : "گفت‌وگو با هوژان"}</h2><p className="mini">{conversationId ? `شناسه گفت‌وگو: ${conversationId}` : "گفت‌وگوی جدید با ارسال اولین سؤال ساخته می‌شود."}</p></div></div>
       {!conversationId && <><div className="knowledge-form-grid"><label className="knowledge-field knowledge-full">محدوده محصول<select value={product} onChange={(event) => { setProduct(event.target.value); setSources([]); setFolderChosen(true); }} disabled={foldersQuery.isPending || foldersQuery.isError}><option value="all">همه محصولات</option>{foldersQuery.data?.map((folder) => <option key={folder.id} value={folder.id}>{folder.name}</option>)}</select></label>{foldersQuery.isPending && <p className="mini" role="status">در حال دریافت محصولات...</p>}{foldersQuery.isError && <div className="knowledge-error" role="alert">دریافت محدوده محصولات ناموفق بود. <button type="button" onClick={() => { void foldersQuery.refetch(); }}>تلاش مجدد</button></div>}</div><ChatDocumentSourceField documents={documentsQuery.data ?? []} isLoading={documentsQuery.isPending && folderChosen} isError={documentsQuery.isError} hasSelectedFolder={folderChosen} onRetry={() => { void documentsQuery.refetch(); }} value={sources} onChange={setSources} /></>}
       <div className="chat-frame" ref={threadRef} role="log" aria-label="گفت‌وگو" aria-live="polite">
-        {conversationId && historyQuery.isPending && !showingPending ? <LoadingState /> : conversationId && historyQuery.isError && !showingPending ? <ErrorState onRetry={() => { void historyQuery.refetch(); }} /> : messages.length ? messages.map((message) => <div className={`chat-bubble ${message.role === "user" ? "chat-me" : ""}`} key={message.id}><div className="row"><strong>{message.role === "user" ? "شما" : <><Bot size={17} aria-hidden="true" /> هوژان</>}</strong></div><p style={{ whiteSpace: "pre-wrap" }}>{message.role === "assistant" ? renderAssistantText(message.content || (sending ? "در حال پاسخ‌گویی..." : "")) : message.content}</p>{showingPending && streamEvents.length > 0 && message.role === "assistant" && messages[messages.length - 1]?.id === message.id && <div className="chat-stream-live">
+        {conversationId && historyQuery.isPending && !showingPending ? <LoadingState /> : conversationId && historyQuery.isError && !showingPending ? <ErrorState onRetry={() => { void historyQuery.refetch(); }} /> : messages.length ? messages.map((message) => <div className={`chat-bubble ${message.role === "user" ? "chat-me" : ""}`} key={message.id}><div className="row"><strong>{message.role === "user" ? "شما" : <><Bot size={17} aria-hidden="true" /> هوژان</>}</strong></div><p style={{ whiteSpace: "pre-wrap" }}>{message.role === "assistant" ? renderAssistantText(message.content || (sending ? "در حال پاسخ‌گویی..." : "")) : message.content}</p>{message.role === "assistant" && Boolean(message.content.trim()) && !sending && <AnswerRating />}{showingPending && streamEvents.length > 0 && message.role === "assistant" && messages[messages.length - 1]?.id === message.id && <div className="chat-stream-live">
           <button className="chat-stream-toggle" type="button" onClick={() => setStreamOpen((open) => !open)} aria-expanded={streamOpen}>
             <span className={`chat-stream-pulse${streamEvents.some((entry) => entry.type === "done") ? " is-done" : ""}`} aria-hidden="true" />
             <span>{streamEvents.some((entry) => entry.type === "done") ? "پاسخ کامل شد" : streamTokenCount > 0 ? "در حال تولید پاسخ" : streamEvents.some((entry) => entry.type === "sources") ? "منابع پاسخ دریافت شد" : "جریان پاسخ برقرار شد"}</span>

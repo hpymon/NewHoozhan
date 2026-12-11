@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "@/features/session/model/auth-store";
-import { getQuiz, isQuizReady, pollingDelay, type QuizProgress } from "../api/quiz-api";
+import { getQuiz, pollingDelay, type QuizProgress } from "../api/quiz-api";
 import { activeQuizKey, quizStatusKey, type ActiveQuiz } from "./assessment";
 
 export function useAssessmentScope() {
