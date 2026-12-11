@@ -6,7 +6,7 @@ import { MAX_QUESTION_LENGTH } from "@/features/dashboard/model/dashboard";
 import type { SelectedSource } from "@/features/knowledge/ui/source-picker";
 import { Button } from "@/shared/ui/button";
 import { ErrorState, LoadingState } from "@/shared/ui/state";
-import { createAiConversation, fetchAiConversation, fetchAiConversations, streamAiMessage, type AiStreamEvent, type AiMessage } from "../api/ai-conversations";
+import { createAiConversation, fetchAiConversation, fetchAiConversations, streamAiMessage, type AiStreamEvent, type AiMessage, type AiConversationSourceType } from "../api/ai-conversations";
 import { fetchChatFolders } from "../api/chat-folders";
 import { fetchChatDocuments } from "../api/chat-documents";
 import { ChatDocumentSourceField } from "./chat-document-source-field";
@@ -23,7 +23,7 @@ function renderAssistantText(content: string) {
   );
 }
 
-export function ChatDraftPage({ embedded = false }: { embedded?: boolean }) {
+export function ChatDraftPage({ embedded = false, sourceType = "document" }: { embedded?: boolean; sourceType?: AiConversationSourceType }) {
   const { conversationId: routeConversationId } = useParams<{ conversationId?: string }>();
   const [searchParams] = useSearchParams();
   const conversationId = embedded ? (searchParams.get("conversationId") || undefined) : routeConversationId;
@@ -35,7 +35,7 @@ export function ChatDraftPage({ embedded = false }: { embedded?: boolean }) {
       : (id ? `/chat/${encodeURIComponent(id)}` : "/chat")
   );
   const queryClient = useQueryClient();
-  const recentQuery = useQuery({ queryKey: ["chat", "ai-conversations", 1], queryFn: ({ signal }) => fetchAiConversations(signal) });
+  const recentQuery = useQuery({ queryKey: ["chat", "ai-conversations", sourceType, 1], queryFn: ({ signal }) => fetchAiConversations(signal, sourceType) });
   const foldersQuery = useQuery({ queryKey: ["chat", "folders", 1], queryFn: ({ signal }) => fetchChatFolders(signal) });
   const [product, setProduct] = useState("all");
   const [folderChosen, setFolderChosen] = useState(false);
@@ -83,9 +83,9 @@ export function ChatDraftPage({ embedded = false }: { embedded?: boolean }) {
     try {
       if (!id) {
         // An empty array is intentional when no documents were selected.
-        id = await createAiConversation(sources.map((source) => source.id), text);
+        id = await createAiConversation(sources.map((source) => source.id), text, sourceType);
         if (controller.signal.aborted) return;
-        void queryClient.invalidateQueries({ queryKey: ["chat", "ai-conversations", 1] });
+        void queryClient.invalidateQueries({ queryKey: ["chat", "ai-conversations", sourceType, 1] });
         setPendingConversationId(id);
         setPendingMessages([]);
         navigateToConversation(id);
@@ -107,7 +107,7 @@ export function ChatDraftPage({ embedded = false }: { embedded?: boolean }) {
           if (event.type === "done") setStreamOpen(false);
         }
       }, controller.signal);
-      void queryClient.invalidateQueries({ queryKey: ["chat", "ai-conversations", 1] });
+      void queryClient.invalidateQueries({ queryKey: ["chat", "ai-conversations", sourceType, 1] });
       await queryClient.invalidateQueries({ queryKey: ["chat", "ai-conversation", targetId] });
       // Prefer the server's persisted history after streaming ends.
       const persisted = await fetchAiConversation(targetId, controller.signal);

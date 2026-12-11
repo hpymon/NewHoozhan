@@ -27,9 +27,11 @@ export function conversationTitleFromQuestion(firstQuestion: string): string {
   if (!normalized) throw new Error("برای ایجاد مکالمه، اولین سؤال الزامی است.");
   return normalized.length > 100 ? `${normalized.slice(0, 100).trimEnd()}…` : normalized;
 }
-export async function createAiConversation(documentIds: string[], firstQuestion: string): Promise<string> {
+export type AiConversationSourceType = "document" | "code";
+
+export async function createAiConversation(documentIds: string[], firstQuestion: string, sourceType: AiConversationSourceType = "document"): Promise<string> {
   const title = conversationTitleFromQuestion(firstQuestion);
-  const { data } = await apiClient.post<unknown>("/v1/ai/conversations", { document_ids: documentIds, title });
+  const { data } = await apiClient.post<unknown>("/v1/ai/conversations", { document_ids: documentIds, title, source_type: sourceType });
   return parseConversationId(data);
 }
 function parseRole(raw: unknown): AiMessage["role"] | null {
@@ -98,8 +100,8 @@ export function parseAiConversationList(response: unknown): AiConversationSummar
   });
 }
 
-export async function fetchAiConversations(signal?: AbortSignal): Promise<AiConversationSummary[]> {
-  const { data } = await apiClient.get<unknown>("/v1/ai/conversations", { ...(signal ? { signal } : {}) });
+export async function fetchAiConversations(signal?: AbortSignal, sourceType: AiConversationSourceType = "document"): Promise<AiConversationSummary[]> {
+  const { data } = await apiClient.get<unknown>("/v1/ai/conversations", { params: { source_type: sourceType }, ...(signal ? { signal } : {}) });
   return parseAiConversationList(data);
 }
 

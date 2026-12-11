@@ -6,7 +6,8 @@ import { getPublished, type KnowledgeDocument } from "@/entities/knowledge/model
 import { filterDocuments, pageDocuments, pendingVersion, type DocumentInput, type VersionInput, type FolderOption } from "@/features/knowledge/model/knowledge";
 import type { KnowledgeRepository } from "@/features/knowledge/api/knowledge-contract";
 import { validateCodeAttachment } from "./code-upload-validation";
-import { listResponse, unwrapDocument, mapCreatorNames } from "@/features/knowledge/api/documents-mapping";
+import { mapCreatorNames } from "@/features/knowledge/api/documents-mapping";
+import { codeListResponse, unwrapCode } from "./codes-response";
 import { appendFolder, filterFolder, folderLookups, mapFolders, withFolderName } from "@/features/knowledge/api/folders-mapping";
 const base = "/v1/codes";
 const currentUser = () => useAuthStore.getState().session?.user;
@@ -43,7 +44,7 @@ async function createCode(input: DocumentInput, file?: File): Promise<KnowledgeD
   // apiClient adds Authorization: Bearer <token> and X-Organization-ID: 1.
   const { data } = await apiClient.post<unknown>("/v1/codes", body, { headers: headers() });
   const doc = {
-    ...unwrapDocument(data, currentUser(), true),
+    ...unwrapCode(data, currentUser(), true),
     ...(input.product.trim() ? { folderId: input.product } : {}),
   };
   recent.set(scope(doc.id), doc);
@@ -82,7 +83,7 @@ async function loadSnapshot(signal?: AbortSignal): Promise<KnowledgeDocument[]> 
     const listed = new Map<string, KnowledgeDocument>();
     let last = 1;
     for (let index = 1; index <= last; index++) {
-      const result = listResponse((await apiClient.get<unknown>(base, { headers: h, params: { page: index, per_page: 50 }, ...(signal ? { signal } : {}) })).data, currentUser());
+      const result = codeListResponse((await apiClient.get<unknown>(base, { headers: h, params: { page: index }, ...(signal ? { signal } : {}) })).data, currentUser());
       for (const doc of result.items) listed.set(doc.id, doc);
       last = result.last;
     }
@@ -93,5 +94,5 @@ async function loadSnapshot(signal?: AbortSignal): Promise<KnowledgeDocument[]> 
     return docs;
 }
 async function getDetail(id: string, signal?: AbortSignal): Promise<KnowledgeDocument> {
-  return reconcile(unwrapDocument((await apiClient.get<unknown>(`${base}/${encodeURIComponent(id)}`, { headers: headers(), ...(signal ? { signal } : {}) })).data, currentUser()));
+  return reconcile(unwrapCode((await apiClient.get<unknown>(`${base}/${encodeURIComponent(id)}`, { headers: headers(), ...(signal ? { signal } : {}) })).data, currentUser()));
 }

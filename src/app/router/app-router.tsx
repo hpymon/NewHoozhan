@@ -69,7 +69,7 @@ function RolePage() {
 function ChatConversationPage() {
   const role = useOutletContext<WorkspaceRole>();
   if (!canAccess(role, "chat")) return <HomeRedirect />;
-  return <Suspense fallback={<LoadingState />}><ChatDraftPage /></Suspense>;
+  return <Suspense fallback={<LoadingState />}><ChatDraftPage sourceType="document" /></Suspense>;
 }
 
 // A valid backend session and an authorized organization are required before mounting any workspace.

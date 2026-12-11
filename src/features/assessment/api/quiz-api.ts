@@ -1,6 +1,7 @@
-// The only client for AI quizzes. The local server proxy supplies the secret;
-// this module deliberately does not import the global API client or auth headers.
-const base = "/assessment-api/quizzes";
+// Quiz requests go to the AI service directly, separately from the document API.
+// Never place a server API key in the browser bundle.
+const base = "https://ai.hoozhan-ekm.ir/quizzes";
+const quizApiKey = "EW3hjC55KzXV2bUCZ23nVSmwB2bwp6zoWTguF0n6ZJDA3Kr8";
 type AnswerValue = string | number;
 export interface QuizQuestion { id: AnswerValue | null; text: string; options: string[]; optionValues: AnswerValue[] }
 export interface QuizAnswer { question_id: AnswerValue; selected_option: AnswerValue }
@@ -98,7 +99,7 @@ async function request(userId: number, path: string, method: "GET" | "POST", fet
   const timeout = AbortSignal.timeout(15000);
   const result = await fetcher(path, {
     method, credentials: "omit", cache: "no-store", redirect: "error",
-    headers: { Accept: "application/json", "X-User-ID": String(userId), ...(method === "POST" ? { "Content-Type": "application/json" } : {}) },
+    headers: { Accept: "application/json", "X-User-ID": String(userId), "x-api-key": quizApiKey, ...(method === "POST" ? { "Content-Type": "application/json" } : {}) },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
   });
@@ -124,7 +125,7 @@ async function request(userId: number, path: string, method: "GET" | "POST", fet
 // Keep contract-specific changes here, not in onboarding or shared API modules.
 export async function createQuiz(userId: number, versionIds: readonly string[], fetcher: typeof fetch = fetch): Promise<string> {
   if (!versionIds.length) throw new QuizRequestError("برای ساخت آزمون، مسیر یادگیری باید منبع مستند داشته باشد.");
-  return parseQuizId(await request(userId, base, "POST", fetcher, undefined, { document_ids: versionIds, difficulty: "hard" }));
+  return parseQuizId(await request(userId, base, "POST", fetcher, undefined, { title: "آزمون ارزیابی", document_ids: versionIds, difficulty: "hard" }));
 }
 export async function getQuiz(userId: number, id: string, signal?: AbortSignal, fetcher: typeof fetch = fetch): Promise<QuizProgress> {
   return parseQuizProgress(await request(userId, `${base}/${encodeURIComponent(validId(id))}`, "GET", fetcher, signal));

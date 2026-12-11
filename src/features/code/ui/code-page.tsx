@@ -31,7 +31,7 @@ export function CodePage() {
       </button>)}
     </section>
     {mode === "chat"
-      ? <div className="code-chat-fullwidth"><ChatDraftPage embedded /></div>
+      ? <div className="code-chat-fullwidth"><ChatDraftPage embedded sourceType="code" /></div>
       : <section className="code-fullwidth-panel" aria-label="فایل‌های سورس‌کد">
           <CodeDocumentsPanel embedded />
         </section>}
